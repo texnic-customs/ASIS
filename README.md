@@ -8,7 +8,9 @@
 | --- | --- | --- |
 | Android 8 и новее | [**ASIS 1.1.8 · APK**](https://github.com/texnic-customs/ASIS/releases/download/v1.1.8/ASIS-1.1.8.apk) | [На телефон](#install) |
 | Galaxy Watch с Wear OS | [**ASIS Watch 1.1.8 · APK**](https://github.com/texnic-customs/ASIS/releases/download/v1.1.8/ASIS-Watch-1.1.8.apk) | [На часы](#watch) |
-| Windows x64 | [**ASIS 1.1.7 · EXE**](https://github.com/texnic-customs/ASIS/releases/download/v1.1.7/ASIS-1.1.7-Windows-x64.exe) | [На компьютер](#windows) |
+| Windows x64 | [**ASIS 1.1.8 · EXE**](https://github.com/texnic-customs/ASIS/releases/download/v1.1.8/ASIS-1.1.8-Windows-x64.exe) | [На компьютер](#windows) |
+
+На телефоне актуальна сборка **122**, на часах **121**. Для установки поверх первой версии 1.1.8 скачайте основной APK из таблицы. [Предыдущая сборка телефона](https://github.com/texnic-customs/ASIS/releases/download/v1.1.8/ASIS-1.1.8-121.apk) сохранена для архива.
 
 ASIS устанавливается отдельно от Яндекс Музыки. Доступ к каталогу, полным трекам и качеству звука зависит от региона, подписки и конкретной записи.
 
@@ -57,6 +59,29 @@ ASIS устанавливается отдельно от Яндекс Музы�
 </p>
 
 </details>
+
+### Темы и виджеты
+
+В **Настройках → Оформление** пролистайте карточки по горизонтали. Нажмите на фон, выберите затемнение и решите, нужны ли движущиеся частицы. Цвет кнопок можно менять отдельно. «Стандартная» возвращает исходное оформление.
+
+Чтобы добавить плеер на Samsung, зажмите пустое место рабочего стола и откройте **Виджеты → ASIS**. Выберите размер и перетащите плеер на рабочий стол. Если растянуть или сузить виджет, набор кнопок изменится вместе с ним.
+
+| Виджет | Что доступно |
+| --- | --- |
+| Мини-плеер 3×1 | Трек, исполнитель, воспроизведение или пауза, следующий трек. На узкой сетке обложка уступает место названию. |
+| Плеер 4×2 | Дополнительно «Моя волна», поиск и «Мне нравится». |
+| Большой плеер 4×3 | Крупная обложка, альбом, предыдущий трек, лайк, прошедшее время и длительность. |
+
+Виджеты повторяют фон и акцент приложения. Снег и лепестки на рабочем столе неподвижны. При обычной скорости время ведёт системный счётчик. На другой скорости позиция обновляется при действиях с плеером.
+
+
+<p align="center">
+  <a href="docs/widgets-eclipse.png"><img width="31%" src="docs/widgets-eclipse.png" alt="Виджеты ASIS. Красная луна"></a>
+  <a href="docs/widgets-akane.png"><img width="31%" src="docs/widgets-akane.png" alt="Виджеты ASIS. Аканэ Курокава"></a>
+  <a href="docs/widgets-winter.png"><img width="31%" src="docs/widgets-winter.png" alt="Виджеты ASIS. Новый год"></a>
+</p>
+
+*Три размера на тестовом экране Android. Нажмите на снимок, чтобы рассмотреть кнопки.*
 
 ### Плеер и коллекция
 
@@ -121,9 +146,19 @@ ASIS устанавливается отдельно от Яндекс Музы�
   <a href="docs/windows-home.jpg"><img src="docs/windows-home.jpg" width="100%" alt="Главная на компьютере"></a>
 </p>
 
-1. [Скачайте ASIS для Windows x64](https://github.com/texnic-customs/ASIS/releases/download/v1.1.7/ASIS-1.1.7-Windows-x64.exe) и сохраните EXE в отдельную папку с правом записи. Установщик не нужен.
-2. У EXE нет цифровой подписи издателя. Перед запуском сверьте SHA-256 с суммой на [странице выпуска](https://github.com/texnic-customs/ASIS/releases/tag/v1.1.7).
+1. [Скачайте ASIS для Windows x64](https://github.com/texnic-customs/ASIS/releases/download/v1.1.8/ASIS-1.1.8-Windows-x64.exe) и сохраните EXE в отдельную папку с правом записи. Установщик не нужен.
+2. У EXE нет цифровой подписи издателя. Перед запуском сверьте SHA-256 с суммой на [странице выпуска](https://github.com/texnic-customs/ASIS/releases/tag/v1.1.8).
 3. Запустите файл и войдите в Яндекс. Для окна входа нужен Microsoft Edge WebView2.
+
+В разделе **Оформление** появились «Аканэ Курокава», «Вечерняя сакура», «Красная луна» и «Новый год». Можно отключить частицы и выбрать затемнение. Кнопка **Текст** открывает слова рядом с обложкой. В узком окне слова занимают её место.
+
+После обновления сохраняется прежняя громкость. В разделе **Звук** нажмите **100 %**, чтобы убрать ослабление плеера. На новой установке этот уровень уже выбран. Для сравнения громкости двух приложений проверьте их уровни в микшере Windows и настройки выравнивания.
+
+<p align="center">
+  <a href="docs/windows-lyrics-118.png"><img src="docs/windows-lyrics-118.png" width="100%" alt="Тема Аканэ Курокава и текст справа от обложки"></a>
+</p>
+
+*Плеер версии 1.1.8 с демонстрационным треком. [Галерея тем и снегопад](docs/windows-winter-118.png).*
 
 Управляйте плеером мультимедийными клавишами. Чтобы музыка продолжала играть после закрытия окна, включите «Сворачивать в трей при закрытии». В настройках звука доступны эквалайзер, плавные переходы и выбор качества.
 
@@ -210,4 +245,4 @@ ASIS хранит правки на этом устройстве отдельн
 
 [Создать обращение](https://github.com/texnic-customs/ASIS/issues/new/choose) · [Все выпуски](https://github.com/texnic-customs/ASIS/releases) · [Руководство 1.1.5 в PDF](docs/guide.pdf)
 
-[Приватность](PRIVACY.md) · [Лицензии](PRIVACY.md#licenses) · [Исходники Android и часов](https://github.com/texnic-customs/ASIS-Snapshots/tree/v1.1.8) · [Исходники Windows](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v1.1.7)
+[Приватность](PRIVACY.md) · [Лицензии](PRIVACY.md#licenses) · [Телефон, сборка 122](https://github.com/texnic-customs/ASIS-Snapshots/tree/android-v1.1.8-122) · [Часы и архивная сборка 121](https://github.com/texnic-customs/ASIS-Snapshots/tree/v1.1.8) · [Исходники Windows](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v1.1.8)

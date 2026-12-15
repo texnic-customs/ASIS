@@ -1,6 +1,6 @@
 # ASIS 1.1.8 · Данные и настройки
 
-Android и Galaxy Watch, сборка 121 · Windows x64 1.1.7 · 16.12.2026
+Телефон 122 · Galaxy Watch 121 · Windows x64 1.1.8 · 16.12.2026
 
 [К проекту](README.md) · [Android](#android) · [Windows](#windows) · [Выпуск 1.1.8](https://github.com/texnic-customs/ASIS/releases/tag/v1.1.8)
 
@@ -34,7 +34,11 @@ ASIS читает текст из буфера обмена после нажа�
 <a id="android"></a>
 ## Android
 
-[Код Android 1.1.8](https://github.com/texnic-customs/ASIS-Snapshots/tree/v1.1.8) · [Скачать APK](https://github.com/texnic-customs/ASIS/releases/download/v1.1.8/ASIS-1.1.8.apk)
+[Телефон, сборка 122](https://github.com/texnic-customs/ASIS-Snapshots/tree/android-v1.1.8-122) · [Часы и архивная сборка 121](https://github.com/texnic-customs/ASIS-Snapshots/tree/v1.1.8) · [Скачать APK](https://github.com/texnic-customs/ASIS/releases/download/v1.1.8/ASIS-1.1.8.apk)
+
+### Виджеты на телефоне
+
+Фоны встроены в APK. При добавлении виджета системный рабочий стол получает подписи, уменьшенную обложку, состояние плеера и кнопки управления. Эти данные видны тому, кто видит ваш рабочий стол. В виджет не передаются токен аккаунта, адрес аудиопотока и путь к файлу. Для обложки ASIS может обратиться к тому же источнику изображения, что и плеер. Для временных файлов вместо названия используется «Аудио с устройства». Виджет можно удалить долгим нажатием на рабочем столе.
 
 ### Когда возникает запрос
 
@@ -122,7 +126,7 @@ ASIS запрашивает право предлагать установку �
 
 Чтобы реже повторять одну запись под разными ID, «Моя волна» проверяет локальную историю добавлений за семь суток. Для сопоставления копий используются ID и хеш пары «исполнитель и название». При обновлении с 1.1.5 для прошлых добавлений доступны только ID.
 
-[Код Windows 1.1.7](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v1.1.7) · [Скачать EXE](https://github.com/texnic-customs/ASIS/releases/download/v1.1.7/ASIS-1.1.7-Windows-x64.exe)
+[Код Windows 1.1.8](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v1.1.8) · [Скачать EXE](https://github.com/texnic-customs/ASIS/releases/download/v1.1.8/ASIS-1.1.8-Windows-x64.exe)
 
 ### Вход и хранение на компьютере
 
@@ -163,7 +167,7 @@ GitHub получает содержимое формы при открытии 
 <a id="licenses"></a>
 ## Исходники и лицензии
 
-[Android и часы 1.1.8](https://github.com/texnic-customs/ASIS-Snapshots/tree/v1.1.8) · [Windows 1.1.7](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v1.1.7)
+[Телефон, сборка 122](https://github.com/texnic-customs/ASIS-Snapshots/tree/android-v1.1.8-122) · [Часы и архивная сборка 121](https://github.com/texnic-customs/ASIS-Snapshots/tree/v1.1.8) · [Windows 1.1.8](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v1.1.8)
 
 - В основе приложений [Tune для Android](https://github.com/tune-music/tune-android/tree/8fd189237fc5ca2054a7b52f5c9867e7dbd4e16a) и [Tune Native](https://github.com/tune-music/tune-native).
 - [Лицензия Android](https://github.com/texnic-customs/ASIS-Snapshots/blob/v1.1.8/LICENSE) · [Лицензии шрифтов](https://github.com/texnic-customs/ASIS-Snapshots/tree/v1.1.8/app/src/main/assets/fonts)
