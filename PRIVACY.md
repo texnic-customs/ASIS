@@ -143,3 +143,14 @@ GitHub получает содержимое формы при открытии 
 ## Политики сервисов
 
 Сведения здесь описывают работу клиента. Порядок хранения данных на стороне сервисов определяют их операторы. См. [политику Яндекса](https://yandex.ru/legal/confidential/ru/) и [политику GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+
+<a id="licenses"></a>
+## Исходники и лицензии
+
+[Android 1.1.6](https://github.com/texnic-customs/ASIS-Snapshots/tree/android-v1.1.6-mini) · [Windows 1.1.6](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v1.1.6) · [Первая сборка Android 1.1.6](https://github.com/texnic-customs/ASIS-Snapshots/tree/v1.1.6)
+
+- В основе приложений [Tune для Android](https://github.com/tune-music/tune-android/tree/8fd189237fc5ca2054a7b52f5c9867e7dbd4e16a) и [Tune Native](https://github.com/tune-music/tune-native).
+- [Лицензия Android](https://github.com/texnic-customs/ASIS-Snapshots/blob/android-v1.1.6-mini/LICENSE) · [Лицензии шрифтов](https://github.com/texnic-customs/ASIS-Snapshots/tree/android-v1.1.6-mini/app/src/main/assets/fonts)
+- Каталоги записей предоставляют [F_ckCensor](https://github.com/S4YN3X/F_ckCensor), [FkCensorData](https://github.com/fcensor-data/FkCensorData), [Tune Catalog](https://github.com/tune-music/tune-catalog-data).
+
+Права на музыку, тексты и обложки принадлежат их правообладателям.
