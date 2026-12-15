@@ -1,6 +1,6 @@
 # ASIS 1.1.6 · Данные и настройки
 
-Android, сборка 116 · Windows x64 · 15.12.2026
+Android, сборка 117 · Windows x64 · 15.12.2026
 
 [К проекту](README.md) · [Android](#android) · [Windows](#windows) · [Выпуск 1.1.6](https://github.com/texnic-customs/ASIS/releases/tag/v1.1.6)
 
@@ -18,7 +18,7 @@ ASIS выбирает источник звука на устройстве. В�
 <a id="android"></a>
 ## Android
 
-[Код Android 1.1.6](https://github.com/texnic-customs/ASIS-Snapshots/tree/v1.1.6) · [Скачать APK](https://github.com/texnic-customs/ASIS/releases/download/v1.1.6/ASIS-1.1.6.apk)
+[Код Android 1.1.6](https://github.com/texnic-customs/ASIS-Snapshots/tree/android-v1.1.6-mini) · [Скачать APK](https://github.com/texnic-customs/ASIS/releases/download/v1.1.6/ASIS-1.1.6.apk)
 
 ### Когда возникает запрос
 

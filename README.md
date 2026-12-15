@@ -15,9 +15,9 @@ ASIS объединяет музыку из вашего аккаунта Янд
   <tr>
     <td width="50%" valign="top">
       <h3>Android</h3>
-      <p>Телефоны и Fold, Android 8 и новее. Сборка 116.</p>
+      <p>Телефоны и Fold, Android 8 и новее.</p>
       <p><a href="https://github.com/texnic-customs/ASIS/releases/download/v1.1.6/ASIS-1.1.6.apk"><strong>Скачать APK для Android ↓</strong></a></p>
-      <p><a href="#install">Установка</a> &nbsp; · &nbsp; <a href="https://github.com/texnic-customs/ASIS-Snapshots/tree/v1.1.6">Исходники Android</a></p>
+      <p><a href="#install">Установка</a> &nbsp; · &nbsp; <a href="https://github.com/texnic-customs/ASIS-Snapshots/tree/android-v1.1.6-mini">Исходники Android</a></p>
     </td>
     <td width="50%" valign="top">
       <h3>Windows</h3>
@@ -31,6 +31,8 @@ ASIS объединяет музыку из вашего аккаунта Янд
 [Выпуск v1.1.6 на GitHub](https://github.com/texnic-customs/ASIS/releases/tag/v1.1.6) · [Что изменилось](CHANGELOG.md) · [Что уходит в сеть](PRIVACY.md)
 
 ### Новое в 1.1.6
+
+**Мини-обновление Android.** По умолчанию заголовок «Моя волна» теперь без рамки. Если нравится подсветка, включите **Настройки → Оформление → Окантовка «Моей волны»**. Нажатие на заголовок открывает настройки волны в обоих вариантах.
 
 | | |
 | --- | --- |
