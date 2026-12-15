@@ -2,11 +2,33 @@
 
 [Главная страница](README.md) · [Android](#android) · [Windows](#windows) · [Выпуски на GitHub](https://github.com/texnic-customs/ASIS/releases)
 
+## 1.1.7 · 15.12.2026
+
+[Выпуск v1.1.7](https://github.com/texnic-customs/ASIS/releases/tag/v1.1.7) · [Вставка текста](README.md#lyrics) · [Настройка FLAC](README.md#flac)
+
+Если слова песни не нашлись, их можно вставить из буфера, проверить и сохранить. Поддерживаются обычный текст и LRC. Свой вариант можно отредактировать или убрать. Правки остаются на устройстве.
+
+<a id="android"></a>
+### Android · Сборка 119
+
+- В «Моей волне» можно предпочитать FLAC или пропускать песни без подтверждённого FLAC.
+- В плеере появился формат записи. В «Мои FLAC» можно проверить офлайн-загрузки и слушать их отдельным списком.
+- Пункт «Сохранить .flac» в меню песни экспортирует доступный FLAC без перекодирования.
+
+<a id="windows"></a>
+### Windows x64
+
+- В настройках качества появились «Сначала FLAC» и «Только FLAC».
+- Для проверенной записи можно посмотреть разрядность и частоту дискретизации. Команда «Сохранить FLAC» сохраняет доступный файл отдельно.
+- В редакторе слов можно отменить изменения кнопкой «Отмена» или клавишей Esc.
+
+[Код Android](https://github.com/texnic-customs/ASIS-Snapshots/tree/v1.1.7) · [Код Windows](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v1.1.7)
+
 ## 1.1.6 · 15.12.2026
 
 [Выпуск v1.1.6](https://github.com/texnic-customs/ASIS/releases/tag/v1.1.6) · [Как настроить волну](README.md#calibration) · [Какие данные передаются](PRIVACY.md)
 
-<a id="android"></a>
+<a id="android-116"></a>
 ### Android · Сборка 117
 
 [Скачать APK](https://github.com/texnic-customs/ASIS/releases/download/v1.1.6/ASIS-1.1.6.apk) · [Исходники Android](https://github.com/texnic-customs/ASIS-Snapshots/tree/android-v1.1.6-mini)
@@ -25,7 +47,7 @@
 
 **Подбор музыки.** При пополнении очереди ASIS быстрее находит недавние прослушивания и реже сравнивает одних и тех же исполнителей при подборе следующего трека.
 
-<a id="windows"></a>
+<a id="windows-116"></a>
 ### Windows · Портативная версия x64
 
 [Скачать EXE](https://github.com/texnic-customs/ASIS/releases/download/v1.1.6/ASIS-1.1.6-Windows-x64.exe) · [Исходники Windows](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v1.1.6) · [Первый запуск](README.md#windows)

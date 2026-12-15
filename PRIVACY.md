@@ -1,8 +1,8 @@
-# ASIS 1.1.6 · Данные и настройки
+# ASIS 1.1.7 · Данные и настройки
 
-Android, сборка 117 · Windows x64 · 15.12.2026
+Android, сборка 119 · Windows x64 · 15.12.2026
 
-[К проекту](README.md) · [Android](#android) · [Windows](#windows) · [Выпуск 1.1.6](https://github.com/texnic-customs/ASIS/releases/tag/v1.1.6)
+[К проекту](README.md) · [Android](#android) · [Windows](#windows) · [Выпуск 1.1.7](https://github.com/texnic-customs/ASIS/releases/tag/v1.1.7)
 
 ASIS выбирает источник звука на устройстве. Вход, рекомендации, оценки и часть истории обслуживает Яндекс. Даже если плеер взял аудиофайл с устройства, Яндекс может получить событие прослушивания по ID исходной песни. Загружать сам файл для такой операции не требуется.
 
@@ -15,10 +15,16 @@ ASIS выбирает источник звука на устройстве. В�
 | Защита токена | Android Keystore и AES-256-GCM | Windows DPAPI для текущего пользователя |
 | Обновление | Проверка SHA-256, пакета, версии и подписи APK | Проверка размера и SHA-256. У EXE нет цифровой подписи |
 
+### Вставка текста песни
+
+ASIS читает текст из буфера обмена после нажатия кнопки вставки. До сохранения слова остаются черновиком. Кнопка «Отмена» оставляет прежнюю версию. Сохранённые слова привязаны к аккаунту и треку на этом устройстве. Для показа своего текста ASIS не отправляет его в Яндекс, GitHub или сервисы поиска текстов.
+
+Чтобы удалить сохранённые слова, откройте меню трека на Android и выберите «Убрать свой текст». На Windows нажмите «Убрать» в панели текста. После подтверждения снова действуют обычные настройки поиска. Буфер обмена устройства очищается отдельно.
+
 <a id="android"></a>
 ## Android
 
-[Код Android 1.1.6](https://github.com/texnic-customs/ASIS-Snapshots/tree/android-v1.1.6-mini) · [Скачать APK](https://github.com/texnic-customs/ASIS/releases/download/v1.1.6/ASIS-1.1.6.apk)
+[Код Android 1.1.7](https://github.com/texnic-customs/ASIS-Snapshots/tree/v1.1.7) · [Скачать APK](https://github.com/texnic-customs/ASIS/releases/download/v1.1.7/ASIS-1.1.7.apk)
 
 ### Когда возникает запрос
 
@@ -106,7 +112,7 @@ ASIS запрашивает право предлагать установку �
 
 Чтобы реже повторять одну запись под разными ID, «Моя волна» проверяет локальную историю добавлений за семь суток. Для сопоставления копий используются ID и хеш пары «исполнитель и название». При обновлении с 1.1.5 для прошлых добавлений доступны только ID.
 
-[Код Windows 1.1.6](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v1.1.6) · [Скачать EXE](https://github.com/texnic-customs/ASIS/releases/download/v1.1.6/ASIS-1.1.6-Windows-x64.exe)
+[Код Windows 1.1.7](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v1.1.7) · [Скачать EXE](https://github.com/texnic-customs/ASIS/releases/download/v1.1.7/ASIS-1.1.7-Windows-x64.exe)
 
 ### Вход и хранение на компьютере
 
@@ -147,10 +153,10 @@ GitHub получает содержимое формы при открытии 
 <a id="licenses"></a>
 ## Исходники и лицензии
 
-[Android 1.1.6](https://github.com/texnic-customs/ASIS-Snapshots/tree/android-v1.1.6-mini) · [Windows 1.1.6](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v1.1.6) · [Первая сборка Android 1.1.6](https://github.com/texnic-customs/ASIS-Snapshots/tree/v1.1.6)
+[Android 1.1.7](https://github.com/texnic-customs/ASIS-Snapshots/tree/v1.1.7) · [Windows 1.1.7](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v1.1.7)
 
 - В основе приложений [Tune для Android](https://github.com/tune-music/tune-android/tree/8fd189237fc5ca2054a7b52f5c9867e7dbd4e16a) и [Tune Native](https://github.com/tune-music/tune-native).
-- [Лицензия Android](https://github.com/texnic-customs/ASIS-Snapshots/blob/android-v1.1.6-mini/LICENSE) · [Лицензии шрифтов](https://github.com/texnic-customs/ASIS-Snapshots/tree/android-v1.1.6-mini/app/src/main/assets/fonts)
+- [Лицензия Android](https://github.com/texnic-customs/ASIS-Snapshots/blob/v1.1.7/LICENSE) · [Лицензии шрифтов](https://github.com/texnic-customs/ASIS-Snapshots/tree/v1.1.7/app/src/main/assets/fonts)
 - Каталоги записей предоставляют [F_ckCensor](https://github.com/S4YN3X/F_ckCensor), [FkCensorData](https://github.com/fcensor-data/FkCensorData), [Tune Catalog](https://github.com/tune-music/tune-catalog-data).
 
 Права на музыку, тексты и обложки принадлежат их правообладателям.
