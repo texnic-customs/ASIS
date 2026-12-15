@@ -1,8 +1,8 @@
-# ASIS 1.1.7 · Данные и настройки
+# ASIS 1.1.8 · Данные и настройки
 
-Android, сборка 119 · Windows x64 · 15.12.2026
+Android и Galaxy Watch, сборка 121 · Windows x64 1.1.7 · 16.12.2026
 
-[К проекту](README.md) · [Android](#android) · [Windows](#windows) · [Выпуск 1.1.7](https://github.com/texnic-customs/ASIS/releases/tag/v1.1.7)
+[К проекту](README.md) · [Android](#android) · [Windows](#windows) · [Выпуск 1.1.8](https://github.com/texnic-customs/ASIS/releases/tag/v1.1.8)
 
 ASIS выбирает источник звука на устройстве. Вход, рекомендации, оценки и часть истории обслуживает Яндекс. Даже если плеер взял аудиофайл с устройства, Яндекс может получить событие прослушивания по ID исходной песни. Загружать сам файл для такой операции не требуется.
 
@@ -15,6 +15,16 @@ ASIS выбирает источник звука на устройстве. В�
 | Защита токена | Android Keystore и AES-256-GCM | Windows DPAPI для текущего пользователя |
 | Обновление | Проверка SHA-256, пакета, версии и подписи APK | Проверка размера и SHA-256. У EXE нет цифровой подписи |
 
+### Galaxy Watch
+
+Во время привязки ASIS показывает на двух устройствах шестизначный код. Сверьте его и подтвердите вход на телефоне только для своих часов. Через Google Play Services Wearable Data Layer на часы передаётся зашифрованная копия токена текущего аккаунта Яндекса. Это даёт часам доступ к аккаунту без повторного ввода пароля. Код служит для проверки запроса и действует до двух минут.
+
+В режиме «Часы» приложение обращается к музыкальным сервисам с часов. В режиме «Телефон» часы отправляют команды плееру на связанном телефоне и получают его состояние, включая название, позицию, уровень громкости и миниатюру обложки. Если обложка хранится локально, передаётся уменьшенная картинка без пути к файлу. Очереди воспроизведения у устройств раздельные.
+
+«Отключить пульт» в настройках телефона прекращает управление телефоном. Чтобы удалить сеанс с часов, откройте на них «Меню → Настройки → Выйти». Сделайте это перед передачей часов другому человеку.
+
+При нажатии «Установить APK на часы» телефон запрашивает публичный выпуск своей версии на GitHub. Проверяются размер, SHA-256, пакет, назначение для часов, версия и сертификат. Установочный файл сохраняется в выбранное пользователем место. Передачу на часы выполняет выбранное пользователем приложение.
+
 ### Вставка текста песни
 
 ASIS читает текст из буфера обмена после нажатия кнопки вставки. До сохранения слова остаются черновиком. Кнопка «Отмена» оставляет прежнюю версию. Сохранённые слова привязаны к аккаунту и треку на этом устройстве. Для показа своего текста ASIS не отправляет его в Яндекс, GitHub или сервисы поиска текстов.
@@ -24,7 +34,7 @@ ASIS читает текст из буфера обмена после нажа�
 <a id="android"></a>
 ## Android
 
-[Код Android 1.1.7](https://github.com/texnic-customs/ASIS-Snapshots/tree/v1.1.7) · [Скачать APK](https://github.com/texnic-customs/ASIS/releases/download/v1.1.7/ASIS-1.1.7.apk)
+[Код Android 1.1.8](https://github.com/texnic-customs/ASIS-Snapshots/tree/v1.1.8) · [Скачать APK](https://github.com/texnic-customs/ASIS/releases/download/v1.1.8/ASIS-1.1.8.apk)
 
 ### Когда возникает запрос
 
@@ -153,10 +163,10 @@ GitHub получает содержимое формы при открытии 
 <a id="licenses"></a>
 ## Исходники и лицензии
 
-[Android 1.1.7](https://github.com/texnic-customs/ASIS-Snapshots/tree/v1.1.7) · [Windows 1.1.7](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v1.1.7)
+[Android и часы 1.1.8](https://github.com/texnic-customs/ASIS-Snapshots/tree/v1.1.8) · [Windows 1.1.7](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v1.1.7)
 
 - В основе приложений [Tune для Android](https://github.com/tune-music/tune-android/tree/8fd189237fc5ca2054a7b52f5c9867e7dbd4e16a) и [Tune Native](https://github.com/tune-music/tune-native).
-- [Лицензия Android](https://github.com/texnic-customs/ASIS-Snapshots/blob/v1.1.7/LICENSE) · [Лицензии шрифтов](https://github.com/texnic-customs/ASIS-Snapshots/tree/v1.1.7/app/src/main/assets/fonts)
+- [Лицензия Android](https://github.com/texnic-customs/ASIS-Snapshots/blob/v1.1.8/LICENSE) · [Лицензии шрифтов](https://github.com/texnic-customs/ASIS-Snapshots/tree/v1.1.8/app/src/main/assets/fonts)
 - Каталоги записей предоставляют [F_ckCensor](https://github.com/S4YN3X/F_ckCensor), [FkCensorData](https://github.com/fcensor-data/FkCensorData), [Tune Catalog](https://github.com/tune-music/tune-catalog-data).
 
 Права на музыку, тексты и обложки принадлежат их правообладателям.
