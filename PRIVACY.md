@@ -1,8 +1,8 @@
-# ASIS 1.1.16 · Данные и настройки
+# ASIS 1.1.17 · Данные и настройки
 
-Телефон 131 · Galaxy Watch 131 · Windows x64 1.1.16 · 16.12.2026
+Телефон 132 · Galaxy Watch 132 · Windows x64 1.1.17 · 16.12.2026
 
-[К проекту](README.md) · [Android](#android) · [Windows](#windows) · [Выпуск 1.1.16](https://github.com/texnic-customs/ASIS/releases/tag/v1.1.16)
+[К проекту](README.md) · [Android](#android) · [Windows](#windows) · [Выпуск 1.1.17](https://github.com/texnic-customs/ASIS/releases/tag/v1.1.17)
 
 ASIS выбирает источник звука на устройстве. Вход, рекомендации, оценки и часть истории обслуживает Яндекс. Даже если плеер взял аудиофайл с устройства, Яндекс может получить событие прослушивания по ID исходной песни. Загружать сам файл для такой операции не требуется.
 
@@ -16,7 +16,9 @@ ASIS выбирает источник звука на устройстве. В�
 | Защита токена | Android Keystore и AES-256-GCM | Windows DPAPI для текущего пользователя |
 | Обновление | Проверка SHA-256, пакета, версии и подписи APK | Проверка размера и SHA-256. У EXE нет цифровой подписи |
 
-### Настройки и обработка данных в 1.1.16
+### Настройки и обработка данных в 1.1.17
+
+- **Калибровка.** Выбранные песни сохраняются для текущего аккаунта на устройстве. Выбор песни не ставит лайк в Яндекс Музыке. При поиске по каталогу запрос получает Яндекс. Если записи нет на устройстве, для прослушивания отрывка нужен сетевой запрос.
 
 - **Поиск настроек.** ASIS ищет по названиям и синонимам на устройстве. Строка поиска настроек не отправляется в сеть. Скрытие зависимого параметра сохраняет его значение.
 
@@ -69,7 +71,7 @@ ASIS читает текст из буфера обмена после нажа�
 <a id="android"></a>
 ## Android
 
-[Android и Galaxy Watch, сборка 131](https://github.com/texnic-customs/ASIS-Snapshots/tree/v1.1.16) · [Скачать APK](https://github.com/texnic-customs/ASIS/releases/download/v1.1.16/ASIS-1.1.16.apk) · [APK часов](https://github.com/texnic-customs/ASIS/releases/download/v1.1.16/ASIS-Watch-1.1.16.apk)
+[Android и Galaxy Watch, сборка 132](https://github.com/texnic-customs/ASIS-Snapshots/tree/v1.1.17) · [Скачать APK](https://github.com/texnic-customs/ASIS/releases/download/v1.1.17/ASIS-1.1.17.apk) · [APK часов](https://github.com/texnic-customs/ASIS/releases/download/v1.1.17/ASIS-Watch-1.1.17.apk)
 
 ### Виджеты на телефоне
 
@@ -142,7 +144,7 @@ ASIS передаёт в системное меню Android текст. Ссы�
 
 ### Как учитываются прослушивания
 
-«Настройки» → «Рекомендации» → «Калибровка Моей волны» позволяет отключить «Учитывать, как я слушаю». Для этой функции ASIS хранит отдельно по аккаунтам до 200 событий за 14 дней. Они включают время, результат прослушивания, ID песни, исполнителей, похожих артистов и жанры. Более старые события исключаются при обработке профиля. Песни и тексты для такого анализа не передаются. Кнопка «Сбросить обучение» очищает этот набор событий. Прослушивания в Яндексе, обычная история ASIS, лайки и ориентиры сохраняются.
+В разделе «Настройки → Моя волна» на телефоне можно отключить «Учитывать, как я слушаю». Для этой функции ASIS хранит отдельно по аккаунтам до 200 событий за 14 дней. Они включают время, результат прослушивания, ID песни, исполнителей, похожих артистов и жанры. Более старые события исключаются при обработке профиля. Песни и тексты для такого анализа не передаются. Кнопка «Сбросить обучение» очищает этот набор событий. Прослушивания в Яндексе, обычная история ASIS, лайки и ориентиры сохраняются.
 
 **Повторы личных записей.** Чтобы одна и та же песня не возвращалась после каждого перезапуска волны, ASIS проверяет недавние запуски на телефоне. Когда онлайн-волна добавляет личную запись в очередь, приложение сохраняет время и хеш имени исполнителя с названием песни. Если этих сведений не хватает, используется хеш ID. Отметки хранятся отдельно для каждого аккаунта, действуют семь суток и удаляются при следующей записи списка после истечения срока. ASIS не отправляет этот список в Яндекс или GitHub.
 
@@ -177,7 +179,7 @@ ASIS передаёт в системное меню Android текст. Ссы�
 
 Чтобы реже повторять одну запись под разными ID, «Моя волна» проверяет локальную историю добавлений за семь суток. Для сопоставления копий используются ID и хеш пары «исполнитель и название». При обновлении с 1.1.5 для прошлых добавлений доступны только ID.
 
-[Код Windows 1.1.16](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v1.1.16) · [Скачать EXE](https://github.com/texnic-customs/ASIS/releases/download/v1.1.16/ASIS-1.1.16-Windows-x64.exe)
+[Код Windows 1.1.17](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v1.1.17) · [Скачать EXE](https://github.com/texnic-customs/ASIS/releases/download/v1.1.17/ASIS-1.1.17-Windows-x64.exe)
 
 ### Вход и хранение на компьютере
 
@@ -220,10 +222,10 @@ GitHub получает содержимое формы при открытии 
 <a id="licenses"></a>
 ## Исходники и лицензии
 
-[Android и Galaxy Watch, сборка 131](https://github.com/texnic-customs/ASIS-Snapshots/tree/v1.1.16) · [Windows 1.1.16](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v1.1.16)
+[Android и Galaxy Watch, сборка 132](https://github.com/texnic-customs/ASIS-Snapshots/tree/v1.1.17) · [Windows 1.1.17](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v1.1.17)
 
 - В основе приложений [Tune для Android](https://github.com/tune-music/tune-android/tree/8fd189237fc5ca2054a7b52f5c9867e7dbd4e16a) и [Tune Native](https://github.com/tune-music/tune-native).
-- [Лицензия Android](https://github.com/texnic-customs/ASIS-Snapshots/blob/v1.1.16/LICENSE) · [Лицензии шрифтов](https://github.com/texnic-customs/ASIS-Snapshots/tree/v1.1.16/app/src/main/assets/fonts)
+- [Лицензия Android](https://github.com/texnic-customs/ASIS-Snapshots/blob/v1.1.17/LICENSE) · [Лицензии шрифтов](https://github.com/texnic-customs/ASIS-Snapshots/tree/v1.1.17/app/src/main/assets/fonts)
 - [Vosk Android](https://github.com/alphacep/vosk-api) и [малые модели русского и английского языков](https://alphacephei.com/vosk/models) распространяются по лицензии [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0).
 - Каталоги записей предоставляют [F_ckCensor](https://github.com/S4YN3X/F_ckCensor), [FkCensorData](https://github.com/fcensor-data/FkCensorData), [Tune Catalog](https://github.com/tune-music/tune-catalog-data).
 
