@@ -1,8 +1,8 @@
-# ASIS 1.1.15 · Данные и настройки
+# ASIS 1.1.16 · Данные и настройки
 
-Телефон 130 · Galaxy Watch 130 · Windows x64 1.1.15 · 16.12.2026
+Телефон 131 · Galaxy Watch 131 · Windows x64 1.1.16 · 16.12.2026
 
-[К проекту](README.md) · [Android](#android) · [Windows](#windows) · [Выпуск 1.1.15](https://github.com/texnic-customs/ASIS/releases/tag/v1.1.15)
+[К проекту](README.md) · [Android](#android) · [Windows](#windows) · [Выпуск 1.1.16](https://github.com/texnic-customs/ASIS/releases/tag/v1.1.16)
 
 ASIS выбирает источник звука на устройстве. Вход, рекомендации, оценки и часть истории обслуживает Яндекс. Даже если плеер взял аудиофайл с устройства, Яндекс может получить событие прослушивания по ID исходной песни. Загружать сам файл для такой операции не требуется.
 
@@ -16,7 +16,9 @@ ASIS выбирает источник звука на устройстве. В�
 | Защита токена | Android Keystore и AES-256-GCM | Windows DPAPI для текущего пользователя |
 | Обновление | Проверка SHA-256, пакета, версии и подписи APK | Проверка размера и SHA-256. У EXE нет цифровой подписи |
 
-### Настройки и обработка данных в 1.1.15
+### Настройки и обработка данных в 1.1.16
+
+- **Поиск настроек.** ASIS ищет по названиям и синонимам на устройстве. Строка поиска настроек не отправляется в сеть. Скрытие зависимого параметра сохраняет его значение.
 
 - **Тексты.** При отсутствии синхронных строк Яндекса по умолчанию включён поиск в LRCLIB. Сервис получает название и имена исполнителей, в том числе по отдельности для дуэтов. Запись песни и данные входа для поиска не отправляются. NetEase подключается отдельно. На Android и часах явно сохранённое отключение действует и после обновления.
 - **Синхронизация слов.** Распознавание в телефоне и Windows обрабатывает звук плеера локально. Для установки моделей ASIS обращается к GitHub, на ПК компоненты Vosk загружаются также с files.pythonhosted.org. Микрофон не нужен. Результат и настройка распознавания остаются на устройстве.
@@ -67,7 +69,7 @@ ASIS читает текст из буфера обмена после нажа�
 <a id="android"></a>
 ## Android
 
-[Android и Galaxy Watch, сборка 130](https://github.com/texnic-customs/ASIS-Snapshots/tree/v1.1.15) · [Скачать APK](https://github.com/texnic-customs/ASIS/releases/download/v1.1.15/ASIS-1.1.15.apk) · [APK часов](https://github.com/texnic-customs/ASIS/releases/download/v1.1.15/ASIS-Watch-1.1.15.apk)
+[Android и Galaxy Watch, сборка 131](https://github.com/texnic-customs/ASIS-Snapshots/tree/v1.1.16) · [Скачать APK](https://github.com/texnic-customs/ASIS/releases/download/v1.1.16/ASIS-1.1.16.apk) · [APK часов](https://github.com/texnic-customs/ASIS/releases/download/v1.1.16/ASIS-Watch-1.1.16.apk)
 
 ### Виджеты на телефоне
 
@@ -135,7 +137,7 @@ ASIS передаёт в системное меню Android текст. Ссы�
 
 - **Сохранить музыку локально.** В разделе «Настройки → Медиатека» выберите «Добавить песню» или «Добавить несколько файлов». Если хотите оставить файл только на телефоне, пропустите [загрузку в личный плейлист](#personal) и отдельную команду «Отправить аудио в Яндекс».
 - **Отключить общие аудиозамены.** Выключите «Без цензуры» и «Каталог Tune». Оба каталога включены по умолчанию. Настройка не блокирует запросы обложек или проверку версии ASIS.
-- **Ограничить тексты.** На телефоне отключите автопоиск в разделе «Текст песен», на часах в «Настройки → Тексты». Отключение не запрещает отдельный ручной запрос. Общий онлайн-поиск, включая режим «По тексту», может отправить строку в Яндекс даже при локальном совпадении.
+- **Ограничить тексты.** На телефоне отключите автопоиск в разделе «Настройки → Тексты песен», на часах в «Настройки → Тексты». Отключение не запрещает отдельный ручной запрос. Общий онлайн-поиск, включая режим «По тексту», может отправить строку в Яндекс даже при локальном совпадении.
 - **Прослушивать без сети.** Скачайте нужные версии заранее. Ограничение «Только по Wi-Fi» относится к загрузкам музыки. Офлайн-режим может не прервать уже начатые запросы. Для полного отключения сети используйте управление подключениями телефона.
 
 ### Как учитываются прослушивания
@@ -175,7 +177,7 @@ ASIS передаёт в системное меню Android текст. Ссы�
 
 Чтобы реже повторять одну запись под разными ID, «Моя волна» проверяет локальную историю добавлений за семь суток. Для сопоставления копий используются ID и хеш пары «исполнитель и название». При обновлении с 1.1.5 для прошлых добавлений доступны только ID.
 
-[Код Windows 1.1.15](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v1.1.15) · [Скачать EXE](https://github.com/texnic-customs/ASIS/releases/download/v1.1.15/ASIS-1.1.15-Windows-x64.exe)
+[Код Windows 1.1.16](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v1.1.16) · [Скачать EXE](https://github.com/texnic-customs/ASIS/releases/download/v1.1.16/ASIS-1.1.16-Windows-x64.exe)
 
 ### Вход и хранение на компьютере
 
@@ -218,10 +220,10 @@ GitHub получает содержимое формы при открытии 
 <a id="licenses"></a>
 ## Исходники и лицензии
 
-[Android и Galaxy Watch, сборка 130](https://github.com/texnic-customs/ASIS-Snapshots/tree/v1.1.15) · [Windows 1.1.15](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v1.1.15)
+[Android и Galaxy Watch, сборка 131](https://github.com/texnic-customs/ASIS-Snapshots/tree/v1.1.16) · [Windows 1.1.16](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v1.1.16)
 
 - В основе приложений [Tune для Android](https://github.com/tune-music/tune-android/tree/8fd189237fc5ca2054a7b52f5c9867e7dbd4e16a) и [Tune Native](https://github.com/tune-music/tune-native).
-- [Лицензия Android](https://github.com/texnic-customs/ASIS-Snapshots/blob/v1.1.15/LICENSE) · [Лицензии шрифтов](https://github.com/texnic-customs/ASIS-Snapshots/tree/v1.1.15/app/src/main/assets/fonts)
+- [Лицензия Android](https://github.com/texnic-customs/ASIS-Snapshots/blob/v1.1.16/LICENSE) · [Лицензии шрифтов](https://github.com/texnic-customs/ASIS-Snapshots/tree/v1.1.16/app/src/main/assets/fonts)
 - [Vosk Android](https://github.com/alphacep/vosk-api) и [малые модели русского и английского языков](https://alphacephei.com/vosk/models) распространяются по лицензии [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0).
 - Каталоги записей предоставляют [F_ckCensor](https://github.com/S4YN3X/F_ckCensor), [FkCensorData](https://github.com/fcensor-data/FkCensorData), [Tune Catalog](https://github.com/tune-music/tune-catalog-data).
 
