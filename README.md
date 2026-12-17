@@ -2,18 +2,22 @@
 
 **ASIS** объединяет Яндекс Музыку и ваши файлы в одном плеере. Войдите с Яндекс ID, откройте «Мою волну» и поставьте следом трек из своей медиатеки. Если в знакомой песне пропала строчка, в меню трека можно выбрать другую доступную запись или добавить свою.
 
-ASIS работает отдельно от официального клиента. Для музыки из каталога действуют условия вашей подписки и региона. На iPhone пока доступен веб-плеер для своих файлов.
+ASIS работает отдельно от официального клиента. Для музыки из каталога действуют условия вашей подписки и региона.
 
-## Скачать ASIS 2.0.0
+## Скачать ASIS 2.0.1
 
 | Устройство | Загрузка | Как запустить |
 | --- | --- | --- |
-| Android 8+ и магнитолы | [**APK для телефона**](https://github.com/texnic-customs/ASIS/releases/download/v2.0.0/ASIS-2.0.0.apk) | [Установить и войти](#install) |
-| Windows x64 | [**EXE для компьютера**](https://github.com/texnic-customs/ASIS/releases/download/v2.0.0/ASIS-2.0.0-Windows-x64.exe) | [Запустить из папки](#windows) |
-| Galaxy Watch с Wear OS | [**APK для часов**](https://github.com/texnic-customs/ASIS/releases/download/v2.0.0/ASIS-Watch-2.0.0.apk) | [Передать через WearPlay](#watch) |
-| iPhone · бета | [**Открыть ASIS для iPhone**](https://texnic-customs.github.io/iphone/) | [Добавить на экран «Домой»](#iphone) |
+| Android 8+ и магнитолы | [**APK для телефона**](https://github.com/texnic-customs/ASIS/releases/download/v2.0.1/ASIS-2.0.1.apk) | [Установить и войти](#install) |
+| Windows x64 | [**EXE для компьютера**](https://github.com/texnic-customs/ASIS/releases/download/v2.0.1/ASIS-2.0.1-Windows-x64.exe) | [Запустить из папки](#windows) |
+| Galaxy Watch с Wear OS · 2.0.0 | [**APK для часов**](https://github.com/texnic-customs/ASIS/releases/download/v2.0.0/ASIS-Watch-2.0.0.apk) | [Передать через WearPlay](#watch) |
 
-[Что нового](CHANGELOG.md) · [Выпуск и контрольные суммы](https://github.com/texnic-customs/ASIS/releases/tag/v2.0.0) · [Как используются данные](PRIVACY.md)
+[Что нового](CHANGELOG.md) · [Выпуск и контрольные суммы](https://github.com/texnic-customs/ASIS/releases/tag/v2.0.1) · [Как используются данные](PRIVACY.md)
+
+## Новое в 2.0.1
+
+* **Вся дискография в профиле.** Откройте исполнителя и нажмите «Все» рядом с альбомами, EP или синглами. В Android и Windows этот список загружается отдельно от короткой подборки.
+* **Больше места для текста на Android.** Проведите пальцем по строкам. Управление скроется, а кнопка «Назад» вернёт плеер к текущей фразе.
 
 ## Как звучит переход
 
@@ -85,7 +89,7 @@ ASIS работает отдельно от официального клиен�
 <a id="windows"></a>
 ### Windows
 
-Сохраните EXE в отдельную папку с правом записи. Установщик не нужен. У файла нет цифровой подписи издателя. Сверьте SHA-256 со [списком сумм](https://github.com/texnic-customs/ASIS/releases/download/v2.0.0/ASIS-2.0.0-SHA256.txt). Для окна «Войти через Яндекс» нужен Microsoft Edge WebView2.
+Сохраните EXE в отдельную папку с правом записи. Установщик не нужен. У файла нет цифровой подписи издателя. Сверьте SHA-256 со [списком сумм](https://github.com/texnic-customs/ASIS/releases/download/v2.0.1/ASIS-2.0.1-SHA256.txt). Для окна «Войти через Яндекс» нужен Microsoft Edge WebView2.
 
 ![На главной странице Windows играет личный трек NEWLIGHTCHILD «СЕЙЧАС»](docs/2.0.0/wave.png)
 
@@ -105,13 +109,6 @@ ASIS работает отдельно от официального клиен�
 <a id="watch-updates"></a>
 Начиная с 1.1.9 обновления можно получать прямо на часах.
 
-<a id="iphone"></a>
-### iPhone · веб-бета
-
-Откройте [веб-плеер](https://texnic-customs.github.io/iphone/) в Safari. Выберите «Поделиться → На экран Домой», включите «Открывать как веб-приложение» и подтвердите. Запустите ASIS с иконки и добавьте аудиофайлы. Сохраняйте оригиналы в «Файлах».
-
-Есть локальная библиотека, избранное, плейлисты, тексты и виджет Яндекса по ссылке. Вход в Яндекс ID и «Моя волна» в веб-версии пока недоступны. Фоновая работа и переходы при заблокированном экране на iPhone ещё не проверены.
-
 ## Вопросы и помощь
 
 <details>
@@ -124,7 +121,7 @@ ASIS работает отдельно от официального клиен�
 <details>
 <summary><b>Как удалить ASIS?</b></summary>
 
-Сохраните нужные файлы за пределами приложения и выйдите из аккаунта. На Android и часах удалите приложение в настройках устройства. В Windows закройте плеер, включая значок в трее, и удалите EXE. Для полного удаления локальных загрузок и настроек удалите также папку `%LOCALAPPDATA%\ASIS`. На iPhone удаление данных сайта может стереть библиотеку.
+Сохраните нужные файлы за пределами приложения и выйдите из аккаунта. На Android и часах удалите приложение в настройках устройства. В Windows закройте плеер, включая значок в трее, и удалите EXE. Для полного удаления локальных загрузок и настроек удалите также папку `%LOCALAPPDATA%\ASIS`.
 
 </details>
 
@@ -132,4 +129,4 @@ ASIS работает отдельно от официального клиен�
 
 Снимки сделаны на тестовых профилях с реальными треками и локальными обложками. В комплект приложения музыка не входит.
 
-Спасибо авторам Tune и участникам открытых каталогов. [Лицензии и благодарности](PRIVACY.md#licenses) · [Android и Galaxy Watch](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.0.0) · [Windows](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.0.0) · [iPhone](https://github.com/texnic-customs/texnic-customs.github.io/tree/main/iphone)
+Спасибо авторам Tune и участникам открытых каталогов. [Лицензии и благодарности](PRIVACY.md#licenses) · [Android и Galaxy Watch](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.0.1) · [Windows](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.0.1)
