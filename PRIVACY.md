@@ -1,6 +1,14 @@
-# ASIS 2.1.1 · Данные и настройки
+# ASIS 2.1.2 · Данные и настройки
 
-Телефон 141 · Galaxy Watch 141 · Windows x64 2.1.1 · 17.12.2026
+Телефон 142 · Galaxy Watch 142 · Windows x64 2.1.1 · 17.12.2026
+
+### Что изменилось в 2.1.2
+
+Старые перенесённые записи хранятся на устройстве для всех аккаунтов. Их удаление из «Моих треков» убирает копию из хранилища ASIS. Файлы вне приложения и публикации в общей библиотеке сохраняются.
+
+В Android перед публикацией можно выбрать обложку. Выбранное изображение преобразуется в JPEG и после подтверждения становится общедоступным вместе с аудио и описанием записи. Для обложки альбома передаётся адрес изображения из каталога. Отзыв убирает замену из действующего каталога. Ранее опубликованные файлы могут оставаться доступными на GitHub.
+
+Для обработки нажатия после перезапуска часы запоминают локально случайный номер состояния кнопок, хеши аккаунта и трека, выбранное устройство, состояние паузы и лайка.
 
 ### Что изменилось в 2.1.1
 
@@ -123,7 +131,7 @@ ASIS читает текст из буфера обмена после нажа�
 <a id="android"></a>
 ## Android
 
-[Android 141](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.1.1) · [Galaxy Watch 141](https://github.com/texnic-customs/ASIS-Snapshots/tree/watch-v2.1.1) · [Скачать APK](https://github.com/texnic-customs/ASIS/releases/download/v2.1.1/ASIS-2.1.1.apk) · [APK часов](https://github.com/texnic-customs/ASIS/releases/download/v2.1.1/ASIS-Watch-2.1.1.apk)
+[Android 142](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.1.2) · [Galaxy Watch 142](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.1.2) · [Скачать APK](https://github.com/texnic-customs/ASIS/releases/download/v2.1.2/ASIS-2.1.2.apk) · [APK часов](https://github.com/texnic-customs/ASIS/releases/download/v2.1.2/ASIS-Watch-2.1.2.apk)
 
 ### Виджеты на телефоне
 
@@ -283,7 +291,7 @@ GitHub получает содержимое формы при открытии 
 <a id="licenses"></a>
 ## Исходники и лицензии
 
-[Android 141](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.1.1) · [Galaxy Watch 141](https://github.com/texnic-customs/ASIS-Snapshots/tree/watch-v2.1.1) · [Windows 2.1.1](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.1.1)
+[Android 142](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.1.2) · [Galaxy Watch 142](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.1.2) · [Windows 2.1.1](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.1.1)
 
 - В основе приложений [Tune для Android](https://github.com/tune-music/tune-android/tree/8fd189237fc5ca2054a7b52f5c9867e7dbd4e16a) и [Tune Native](https://github.com/tune-music/tune-native).
 - [Лицензия Android](https://github.com/texnic-customs/ASIS-Snapshots/blob/v2.0.0/LICENSE) · [Лицензии шрифтов](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.0.3/app/src/main/assets/fonts)
