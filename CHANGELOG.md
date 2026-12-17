@@ -2,6 +2,24 @@
 
 [Главная страница](README.md) · [Android](#android) · [Windows](#windows) · [Выпуски на GitHub](https://github.com/texnic-customs/ASIS/releases)
 
+## 2.1.1 · 17.12.2026
+
+**Общий поиск на Android и Windows**
+
+Введите «Сейчас» или NEWLIGHTCHILD. Песню можно воспроизвести в ASIS без ручного импорта. В [библиотеку](https://github.com/texnic-customs/ASIS-Library) также добавили «4 am in London» T-Fest и «na Circus» FRIENDLY THUG 52 NGG и Скриптонита.
+
+Для этих записей включите «Без цензуры». Все три файла в формате MP3. Если у вас включён режим «Только FLAC», отключите его для прослушивания MP3.
+
+**Карточка Galaxy Watch**
+
+После обновления добавьте «ASIS · Музыка» в ленту карточек на часах. Нажмите на сердце, чтобы поставить лайк или убрать его. Под обложкой можно переключить трек или поставить музыку на паузу. Карточка управляет тем устройством, которое выбрано в ASIS в разделе «Где играет».
+
+На телефоне при установке ASIS Watch теперь видно версию APK для часов. Она может отличаться от версии телефона.
+
+**Редактор библиотеки в Windows**
+
+Администратор может открыть меню песни, выбрать «В библиотеку ASIS» и указать MP3. Проверьте исполнителя и альбом, прослушайте фрагмент и подтвердите публикацию. В этом же окне доступны история и отзыв замены.
+
 ## 2.1.0 · 17.12.2026
 
 Android 140 и Windows x64. Galaxy Watch остаётся на 2.0.0.
@@ -20,7 +38,7 @@ Android 140 и Windows x64. Galaxy Watch остаётся на 2.0.0.
 
 ## 2.0.2 · 17.12.2026
 
-**Android · сборка 138, Windows · x64.** Для Galaxy Watch актуальна [версия 2.0.0](https://github.com/texnic-customs/ASIS/releases/download/v2.0.0/ASIS-Watch-2.0.0.apk).
+**Android · сборка 138, Windows · x64.** Для Galaxy Watch актуальна [версия 2.0.0](https://github.com/texnic-customs/ASIS/releases/download/v2.1.1/ASIS-Watch-2.1.1.apk).
 
 ### Моя волна на Windows
 
@@ -37,7 +55,7 @@ Android 140 и Windows x64. Galaxy Watch остаётся на 2.0.0.
 
 ## 2.0.1 · 17.12.2026
 
-**Android · сборка 137, Windows · x64.** Часы остаются на [версии 2.0.0](https://github.com/texnic-customs/ASIS/releases/download/v2.0.0/ASIS-Watch-2.0.0.apk).
+**Android · сборка 137, Windows · x64.** Часы остаются на [версии 2.0.0](https://github.com/texnic-customs/ASIS/releases/download/v2.1.1/ASIS-Watch-2.1.1.apk).
 
 ### Дискография
 В карточке исполнителя на Android и Windows теперь можно открыть полный список доступных релизов. Альбомы, EP и синглы собраны отдельно. Раньше в списке могли отсутствовать записи, которые находились через поиск.
