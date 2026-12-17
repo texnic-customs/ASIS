@@ -1,6 +1,10 @@
-# ASIS 2.0.1 · Данные и настройки
+# ASIS 2.0.2 · Данные и настройки
 
-Телефон 137 · Galaxy Watch 136 · Windows x64 2.0.1 · 17.12.2026
+Телефон 138 · Galaxy Watch 136 · Windows x64 2.0.2 · 17.12.2026
+
+### Что изменилось в 2.0.2
+
+В Windows крестик на заметке выключает дальнейшие запросы ИИ-подсказок о треках. Плеер запоминает выбор на этом компьютере. На Android и Windows убрали кнопки выбора устройства Яндекс Музыки. Синхронизация воспроизведения использует прежние настройки.
 
 ### Что изменилось в 2.0.1
 
@@ -10,11 +14,13 @@
 
 При поиске текста во внешних источниках ASIS может проверить одобренные варианты на asis-music.pages.dev. Для сопоставления служат идентификаторы трека и альбома и длительность. При обновлении каталога версий приложение запрашивает небольшой подписанный список с GitHub Pages.
 
+В версии 2.0.2 статистика скачиваний берётся из того же ответа GitHub, что и информация об обновлении. ASIS не регистрирует установки. На Android закрытая очередь заявок открывается в приложении. Список публичных обращений загружается отдельно с GitHub по нажатию.
+
 Личная правка текста не отправляется автоматически. Для предложения откройте форму, проверьте содержимое и подтвердите отправку. При переходе на форму сайт получает параметры записи. На Android действие «Предложить» с подтверждением копирует текст в системный буфер обмена. Не отправляйте личные данные и материалы без разрешения. Черновики заявок доступны модераторам, история действий хранится в закрытой базе и может копироваться в закрытый журнал GitHub. После одобрения текст доступен всем. Открытая заявка GitHub Issues видна всем сразу.
 
 Профили Bluetooth включаются по желанию. Данные об аудиовыходе и его предпочтениях хранятся на устройстве. Переход на SoundCloud или другую площадку открывает сторонний сайт с поисковым запросом. На нём действуют правила самой площадки.
 
-[К проекту](README.md) · [Android](#android) · [Windows](#windows) · [Выпуск 2.0.1](https://github.com/texnic-customs/ASIS/releases/tag/v2.0.1)
+[К проекту](README.md) · [Android](#android) · [Windows](#windows) · [Выпуск 2.0.2](https://github.com/texnic-customs/ASIS/releases/tag/v2.0.2)
 
 ASIS выбирает источник звука на устройстве. Вход, рекомендации, оценки и часть истории обслуживает Яндекс. Даже если плеер взял аудиофайл с устройства, Яндекс может получить событие прослушивания по ID исходной песни. Загружать сам файл для такой операции не требуется.
 
@@ -28,7 +34,7 @@ ASIS выбирает источник звука на устройстве. В�
 | Защита токена | Android Keystore и AES-256-GCM | Windows DPAPI для текущего пользователя |
 | Обновление | Проверка SHA-256, пакета, версии и подписи APK | Проверка размера и SHA-256. У EXE нет цифровой подписи |
 
-### Настройки и обработка данных в 2.0.1
+### Настройки и обработка данных в 2.0.2
 
 Плеер проверяет формат по выбранному потоку, заголовку файла и сведениям декодера. Спектр и средний битрейт рассчитываются на устройстве. Дополнительная отправка аудио для проверки не требуется. В Windows выбор версии через замок сохраняется локально для конкретной песни.
 
@@ -97,7 +103,7 @@ ASIS читает текст из буфера обмена после нажа�
 <a id="android"></a>
 ## Android
 
-[Android 137 и Galaxy Watch 136](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.0.1) · [Скачать APK](https://github.com/texnic-customs/ASIS/releases/download/v2.0.1/ASIS-2.0.1.apk) · [APK часов](https://github.com/texnic-customs/ASIS/releases/download/v2.0.0/ASIS-Watch-2.0.0.apk)
+[Android 138 и Galaxy Watch 136](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.0.2) · [Скачать APK](https://github.com/texnic-customs/ASIS/releases/download/v2.0.2/ASIS-2.0.2.apk) · [APK часов](https://github.com/texnic-customs/ASIS/releases/download/v2.0.0/ASIS-Watch-2.0.0.apk)
 
 ### Виджеты на телефоне
 
@@ -213,7 +219,7 @@ ASIS передаёт в системное меню Android текст. Ссы�
 
 Чтобы реже повторять одну запись под разными ID, «Моя волна» проверяет локальную историю добавлений за семь суток. Для сопоставления копий используются ID и хеш пары «исполнитель и название». При обновлении с 1.1.5 для прошлых добавлений доступны только ID.
 
-[Код Windows 2.0.1](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.0.1) · [Скачать EXE](https://github.com/texnic-customs/ASIS/releases/download/v2.0.1/ASIS-2.0.1-Windows-x64.exe)
+[Код Windows 2.0.2](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.0.2) · [Скачать EXE](https://github.com/texnic-customs/ASIS/releases/download/v2.0.2/ASIS-2.0.2-Windows-x64.exe)
 
 ### Вход и хранение на компьютере
 
@@ -257,10 +263,10 @@ GitHub получает содержимое формы при открытии 
 <a id="licenses"></a>
 ## Исходники и лицензии
 
-[Android 137 и Galaxy Watch 136](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.0.1) · [Windows 2.0.1](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.0.1)
+[Android 138 и Galaxy Watch 136](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.0.2) · [Windows 2.0.2](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.0.2)
 
 - В основе приложений [Tune для Android](https://github.com/tune-music/tune-android/tree/8fd189237fc5ca2054a7b52f5c9867e7dbd4e16a) и [Tune Native](https://github.com/tune-music/tune-native).
-- [Лицензия Android](https://github.com/texnic-customs/ASIS-Snapshots/blob/v2.0.0/LICENSE) · [Лицензии шрифтов](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.0.1/app/src/main/assets/fonts)
+- [Лицензия Android](https://github.com/texnic-customs/ASIS-Snapshots/blob/v2.0.0/LICENSE) · [Лицензии шрифтов](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.0.2/app/src/main/assets/fonts)
 - [Vosk Android](https://github.com/alphacep/vosk-api) и [малые модели русского и английского языков](https://alphacephei.com/vosk/models) распространяются по лицензии [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0).
 - Каталоги записей предоставляют [F_ckCensor](https://github.com/S4YN3X/F_ckCensor), [FkCensorData](https://github.com/fcensor-data/FkCensorData), [Tune Catalog](https://github.com/tune-music/tune-catalog-data).
 
