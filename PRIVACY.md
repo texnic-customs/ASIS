@@ -1,6 +1,10 @@
-# ASIS 2.0.2 · Данные и настройки
+# ASIS 2.0.3 · Данные и настройки
 
-Телефон 138 · Galaxy Watch 136 · Windows x64 2.0.2 · 17.12.2026
+Телефон 139 · Galaxy Watch 136 · Windows x64 2.0.2 · 17.12.2026
+
+### Что изменилось в 2.0.3
+
+При сбое подключения Android может попробовать другой адрес того же сервера ASIS. Повторное чтение очереди использует действующий сеанс. Приложение не передаёт закрытые заявки на GitHub Issues.
 
 ### Что изменилось в 2.0.2
 
@@ -20,7 +24,7 @@
 
 Профили Bluetooth включаются по желанию. Данные об аудиовыходе и его предпочтениях хранятся на устройстве. Переход на SoundCloud или другую площадку открывает сторонний сайт с поисковым запросом. На нём действуют правила самой площадки.
 
-[К проекту](README.md) · [Android](#android) · [Windows](#windows) · [Выпуск 2.0.2](https://github.com/texnic-customs/ASIS/releases/tag/v2.0.2)
+[К проекту](README.md) · [Android](#android) · [Windows](#windows) · [Android 2.0.3](https://github.com/texnic-customs/ASIS/releases/tag/v2.0.3)
 
 ASIS выбирает источник звука на устройстве. Вход, рекомендации, оценки и часть истории обслуживает Яндекс. Даже если плеер взял аудиофайл с устройства, Яндекс может получить событие прослушивания по ID исходной песни. Загружать сам файл для такой операции не требуется.
 
@@ -103,7 +107,7 @@ ASIS читает текст из буфера обмена после нажа�
 <a id="android"></a>
 ## Android
 
-[Android 138 и Galaxy Watch 136](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.0.2) · [Скачать APK](https://github.com/texnic-customs/ASIS/releases/download/v2.0.2/ASIS-2.0.2.apk) · [APK часов](https://github.com/texnic-customs/ASIS/releases/download/v2.0.0/ASIS-Watch-2.0.0.apk)
+[Android 139](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.0.3) · [Galaxy Watch 136](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.0.0) · [Скачать APK](https://github.com/texnic-customs/ASIS/releases/download/v2.0.3/ASIS-2.0.3.apk) · [APK часов](https://github.com/texnic-customs/ASIS/releases/download/v2.0.0/ASIS-Watch-2.0.0.apk)
 
 ### Виджеты на телефоне
 
@@ -263,10 +267,10 @@ GitHub получает содержимое формы при открытии 
 <a id="licenses"></a>
 ## Исходники и лицензии
 
-[Android 138 и Galaxy Watch 136](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.0.2) · [Windows 2.0.2](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.0.2)
+[Android 139](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.0.3) · [Galaxy Watch 136](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.0.0) · [Windows 2.0.2](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.0.2)
 
 - В основе приложений [Tune для Android](https://github.com/tune-music/tune-android/tree/8fd189237fc5ca2054a7b52f5c9867e7dbd4e16a) и [Tune Native](https://github.com/tune-music/tune-native).
-- [Лицензия Android](https://github.com/texnic-customs/ASIS-Snapshots/blob/v2.0.0/LICENSE) · [Лицензии шрифтов](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.0.2/app/src/main/assets/fonts)
+- [Лицензия Android](https://github.com/texnic-customs/ASIS-Snapshots/blob/v2.0.0/LICENSE) · [Лицензии шрифтов](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.0.3/app/src/main/assets/fonts)
 - [Vosk Android](https://github.com/alphacep/vosk-api) и [малые модели русского и английского языков](https://alphacephei.com/vosk/models) распространяются по лицензии [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0).
 - Каталоги записей предоставляют [F_ckCensor](https://github.com/S4YN3X/F_ckCensor), [FkCensorData](https://github.com/fcensor-data/FkCensorData), [Tune Catalog](https://github.com/tune-music/tune-catalog-data).
 

@@ -4,15 +4,20 @@
 
 ASIS работает отдельно от официального клиента. Для музыки из каталога действуют условия вашей подписки и региона.
 
-## Скачать ASIS 2.0.2
+## Скачать ASIS
 
 | Устройство | Загрузка | Как запустить |
 | --- | --- | --- |
-| Android 8+ и магнитолы | [**APK для телефона**](https://github.com/texnic-customs/ASIS/releases/download/v2.0.2/ASIS-2.0.2.apk) | [Установить и войти](#install) |
-| Windows x64 | [**EXE для компьютера**](https://github.com/texnic-customs/ASIS/releases/download/v2.0.2/ASIS-2.0.2-Windows-x64.exe) | [Запустить из папки](#windows) |
+| Android 8+ и магнитолы · 2.0.3 | [**APK для телефона**](https://github.com/texnic-customs/ASIS/releases/download/v2.0.3/ASIS-2.0.3.apk) | [Установить и войти](#install) |
+| Windows x64 · 2.0.2 | [**EXE для компьютера**](https://github.com/texnic-customs/ASIS/releases/download/v2.0.2/ASIS-2.0.2-Windows-x64.exe) | [Запустить из папки](#windows) |
 | Galaxy Watch с Wear OS · 2.0.0 | [**APK для часов**](https://github.com/texnic-customs/ASIS/releases/download/v2.0.0/ASIS-Watch-2.0.0.apk) | [Передать через WearPlay](#watch) |
 
-[Что нового](CHANGELOG.md) · [Выпуск и контрольные суммы](https://github.com/texnic-customs/ASIS/releases/tag/v2.0.2) · [Как используются данные](PRIVACY.md)
+[Что нового](CHANGELOG.md) · [Выпуски и контрольные суммы](https://github.com/texnic-customs/ASIS/releases) · [Как используются данные](PRIVACY.md)
+
+## Android 2.0.3
+
+* **Окно обновления.** Длинное описание можно пролистать до последней строки. Кнопки «Обновить» и «Позже» остаются на виду даже при увеличенном шрифте. История версий доступна в «Настройки → Что нового».
+* **Модерация.** Если соединение прервётся при чтении очереди, ASIS попробует загрузить её ещё раз. При сбое видно, на каком этапе остановился запрос. Решение модератора повторно не отправляется.
 
 ## Новое в 2.0.2
 
@@ -85,7 +90,7 @@ ASIS работает отдельно от официального клиен�
 <a id="install"></a>
 ### Android
 
-Скачайте APK для телефона и откройте его. Если Android запросит разрешение на установку из этого источника, разрешите его на время установки. Войдите через Яндекс ID. Для обновления установите APK поверх прежнего, сохранив настройки и медиатеку. Сборка телефона **138**, часов **136**.
+Скачайте APK для телефона и откройте его. Если Android запросит разрешение на установку из этого источника, разрешите его на время установки. Войдите через Яндекс ID. Для обновления установите APK поверх прежнего, сохранив настройки и медиатеку. Сборка телефона **139**, часов **136**.
 
 <a id="windows"></a>
 ### Windows
@@ -130,4 +135,4 @@ ASIS работает отдельно от официального клиен�
 
 Снимки сделаны на тестовых профилях с реальными треками и локальными обложками. В комплект приложения музыка не входит.
 
-Спасибо авторам Tune и участникам открытых каталогов. [Лицензии и благодарности](PRIVACY.md#licenses) · [Android и Galaxy Watch](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.0.2) · [Windows](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.0.2)
+Спасибо авторам Tune и участникам открытых каталогов. [Лицензии и благодарности](PRIVACY.md#licenses) · [Android](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.0.3) · [Galaxy Watch](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.0.0) · [Windows](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.0.2)
