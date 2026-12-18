@@ -4,35 +4,36 @@
 
 ASIS работает отдельно от официального клиента. Каталог зависит от подписки и региона.
 
-## Скачать ASIS 2.2.0
+## Скачать ASIS 2.2.1
 
 | Где слушать | Файл | Установка |
 | --- | --- | --- |
-| Телефон, планшет или магнитола с Android 8+ | [**APK для Android**](https://github.com/texnic-customs/ASIS/releases/download/v2.2.0/ASIS-2.2.0.apk) | [Установить и войти](#install) |
-| Windows x64 | [**EXE для компьютера**](https://github.com/texnic-customs/ASIS/releases/download/v2.2.0/ASIS-2.2.0-Windows-x64.exe) | [Запустить из папки](#windows) |
-| Galaxy Watch с Wear OS | [**APK для часов**](https://github.com/texnic-customs/ASIS/releases/download/v2.2.0/ASIS-Watch-2.2.0.apk) | [Передать через WearPlay](#watch) |
-| Linux x64 | [AppImage](https://github.com/texnic-customs/ASIS/releases/download/v2.2.0/ASIS-2.2.0-Linux-x64.AppImage) · [DEB](https://github.com/texnic-customs/ASIS/releases/download/v2.2.0/ASIS-2.2.0-Linux-x64.deb) · [RPM](https://github.com/texnic-customs/ASIS/releases/download/v2.2.0/ASIS-2.2.0-Linux-x64.rpm) · [tar.gz](https://github.com/texnic-customs/ASIS/releases/download/v2.2.0/ASIS-2.2.0-Linux-x64.tar.gz) | [Установка и зависимости](https://github.com/texnic-customs/ASIS-Snapshots/blob/windows-v2.2.0/linux/README.md) |
-| Linux arm64 | [AppImage](https://github.com/texnic-customs/ASIS/releases/download/v2.2.0/ASIS-2.2.0-Linux-arm64.AppImage) · [DEB](https://github.com/texnic-customs/ASIS/releases/download/v2.2.0/ASIS-2.2.0-Linux-arm64.deb) · [RPM](https://github.com/texnic-customs/ASIS/releases/download/v2.2.0/ASIS-2.2.0-Linux-arm64.rpm) · [tar.gz](https://github.com/texnic-customs/ASIS/releases/download/v2.2.0/ASIS-2.2.0-Linux-arm64.tar.gz) | [Установка и зависимости](https://github.com/texnic-customs/ASIS-Snapshots/blob/windows-v2.2.0/linux/README.md) |
+| Телефон, планшет или магнитола с Android 8+ | [**APK для Android**](https://github.com/texnic-customs/ASIS/releases/download/v2.2.1/ASIS-2.2.1.apk) | [Установить и войти](#install) |
+| Windows x64 | [**EXE для компьютера**](https://github.com/texnic-customs/ASIS/releases/download/v2.2.1/ASIS-2.2.1-Windows-x64.exe) | [Запустить из папки](#windows) |
+| Galaxy Watch с Wear OS | [**APK для часов**](https://github.com/texnic-customs/ASIS/releases/download/v2.2.1/ASIS-Watch-2.2.1.apk) | [Передать через WearPlay](#watch) |
+| Linux x64 | [AppImage](https://github.com/texnic-customs/ASIS/releases/download/v2.2.1/ASIS-2.2.1-Linux-x64.AppImage) · [DEB](https://github.com/texnic-customs/ASIS/releases/download/v2.2.1/ASIS-2.2.1-Linux-x64.deb) · [RPM](https://github.com/texnic-customs/ASIS/releases/download/v2.2.1/ASIS-2.2.1-Linux-x64.rpm) · [tar.gz](https://github.com/texnic-customs/ASIS/releases/download/v2.2.1/ASIS-2.2.1-Linux-x64.tar.gz) | [Установка и зависимости](https://github.com/texnic-customs/ASIS-Snapshots/blob/windows-v2.2.1/linux/README.md) |
+| Linux arm64 | [AppImage](https://github.com/texnic-customs/ASIS/releases/download/v2.2.1/ASIS-2.2.1-Linux-arm64.AppImage) · [DEB](https://github.com/texnic-customs/ASIS/releases/download/v2.2.1/ASIS-2.2.1-Linux-arm64.deb) · [RPM](https://github.com/texnic-customs/ASIS/releases/download/v2.2.1/ASIS-2.2.1-Linux-arm64.rpm) · [tar.gz](https://github.com/texnic-customs/ASIS/releases/download/v2.2.1/ASIS-2.2.1-Linux-arm64.tar.gz) | [Установка и зависимости](https://github.com/texnic-customs/ASIS-Snapshots/blob/windows-v2.2.1/linux/README.md) |
 
-[История изменений](CHANGELOG.md) · [Выпуски на GitHub](https://github.com/texnic-customs/ASIS/releases) · [Контрольные суммы SHA-256](https://github.com/texnic-customs/ASIS/releases/download/v2.2.0/ASIS-2.2.0-SHA256.txt) · [Как используются данные](PRIVACY.md)
+[История изменений](CHANGELOG.md) · [Выпуски на GitHub](https://github.com/texnic-customs/ASIS/releases) · [Контрольные суммы SHA-256](https://github.com/texnic-customs/ASIS/releases/download/v2.2.1/ASIS-2.2.1-SHA256.txt) · [Как используются данные](PRIVACY.md)
 
-## Что нового в 2.2.0
+## Что нового в 2.2.1
 
-- **Моя волна.** Передвиньте точку к нужному настроению, выберите жанр, язык и предпочтения. Центр снимает ограничение по настроению.
-- **Звук.** Для каждого выхода доступны три профиля SQ. При ручном переключении DJ делает короткий переход. В начале шкалы громкости на ПК стало проще настроить тихий звук.
-- **Библиотека.** Администратор может добавить новую запись прямо из альбома. Общие тексты и метки хранятся на GitHub. Личные правки остаются на устройстве.
-- **Плеер.** Пауза в альбоме сохраняет позицию. Поиск учитывает добавленные записи и пропущенную букву. Заявки GitHub открываются внутри ASIS.
-- **Android и Wear OS.** На телефон можно поставить виджет 2×2. На часах начните жест по верхнему краю для громкости, по нижнему для перемотки.
-- **Linux.** Выберите сборку x64 или arm64. Доступны DEB, RPM, AppImage и tar.gz. [Как установить](https://github.com/texnic-customs/ASIS-Snapshots/blob/windows-v2.2.0/linux/README.md).
+- **Прокрутка на Windows и Linux.** Список больше не прыгает наверх при появлении кнопки «Наверх». В «Мне нравится» и в настройках работают колёсико и перетаскивание полосы прокрутки.
+- **Моя волна.** Точка теперь задаёт доли четырёх настроений. В центре по 25% каждого. Настройка влияет на следующие песни. Сразу видно до шести жанров, по кнопке «Ещё» откроются ещё двенадцать или меньше.
+- **Студия SQ.** Подстройте LC и RC по отдельности, послушайте проверку пяти позиций и сохраните обе поправки в одном профиле. Это экспериментальная коррекция стерео. Общая задержка осталась отдельной.
+- **О программе.** Ссылка на GitHub теперь внизу «Моей волны». На телефоне, компьютере и часах сведения о лицензиях собраны в «Правовой информации».
+
+[Подробный список изменений](CHANGELOG.md)
 
 <details>
 <summary><b>Как настроить сцену SQ</b></summary>
 
 Нужен доступ к **HQ Audio**. Настройте звук до поездки.
 
-1. В плеере Android нажмите **⋯ → Настроить автозвук**. Выберите **LC** для позиции перед водителем. Перетащите динамик или нажмите «Левее» и «Правее». Шаг равен 0,1% пути от центра до зеркала. На Windows есть ползунок и кнопки «−» и «+».
-2. Выберите один из трёх профилей для текущего выхода. Настройте положение сцены. В «Стерео» меняйте уровень каждого канала с шагом 0,1 дБ и задержку с шагом 0,01 мс.
-3. В «Студии SQ» на Android или в HQ Audio на компьютере нажмите **«Сохранить сцену SQ»**. При следующем подключении этого выхода настройки вернутся. Pure Audio временно отключает коррекцию.
+1. Откройте студию SQ и выберите профиль для текущего аудиовыхода. Проверьте, что Pure Audio выключен.
+2. Если левый центр слишком близко к двери, подвиньте **LC** вправо на несколько шагов. Оставьте **RC** на нуле. Если нужно скорректировать и правый центр, двигайте его отдельно.
+3. Нажмите **«Проверка LC и RC»**. За 10 секунд звуковой ориентир пройдёт через пять позиций слева направо. Сравните результат на знакомой записи и нажмите **«Сохранить оба»**.
+4. Регуляторы LC и RC влияют на участки стереозаписи с разным соотношением левого и правого каналов. Это приблизительная коррекция, у разных инструментов она может отличаться. **Задержка всей сцены** применяется ко всей записи. Оставьте её нулевой, если настраиваете только образы.
 
 В HQ Audio на Android включите «Режим автомагнитолы», чтобы подобрать масштаб.
 
@@ -48,7 +49,7 @@ ASIS работает отдельно от официального клиен�
 
 ## Настроить «Мою волну»
 
-На телефоне и компьютере передвиньте точку к нужному углу. Вверху слева музыка энергичнее, вверху справа веселее. Внизу слева грустнее, внизу справа спокойнее. Центр снимает ограничение по настроению.
+На телефоне и компьютере передвиньте точку к нужному углу. Вверху слева музыка энергичнее, вверху справа веселее. Внизу слева грустнее, внизу справа спокойнее. В центре каждое настроение получает 25%. Это пожелание к подбору, точный состав зависит от доступных песен. Фильтр настроения можно отключить отдельно.
 
 Выберите «Любимое», «Хиты» или «Незнакомое». Добавьте жанр и язык. Список жанров зависит от доступных станций. Нажмите «Применить». Чтобы начать заново, сбросьте фильтры и нажмите «Применить». Цвета фильтров задаёт тема ASIS.
 
@@ -129,6 +130,8 @@ ASIS работает отдельно от официального клиен�
 
 Сохраните EXE в папку с правом записи. Установщик не нужен. У файла нет цифровой подписи издателя. Перед запуском сверьте SHA-256 по ссылке вверху. Для входа через Яндекс нужен Microsoft Edge WebView2.
 
+Если в 2.2.0 список настроек перескакивает наверх, закройте ASIS и запустите [новый EXE](https://github.com/texnic-customs/ASIS/releases/download/v2.2.1/ASIS-2.2.1-Windows-x64.exe). Для постоянного ярлыка откройте настройки, найдите «Обновления» и выберите **«Создать ASIS.exe для закрепления»**. Закрепите полученный файл на панели задач.
+
 ![Главная страница ASIS на Windows с треком «СЕЙЧАС» и подборками справа](docs/2.0.2/wave.png)
 
 Нажмите обложку или **W**, затем «Текст». Слова появятся рядом с управлением. Опция «Помнить последний трек» позволяет открыть на паузе песню с другого устройства.
@@ -136,9 +139,9 @@ ASIS работает отдельно от официального клиен�
 <a id="linux"></a>
 ### Linux
 
-Для Ubuntu скачайте DEB своей архитектуры. Если у вас Fedora, выберите RPM. Для запуска из папки подойдут AppImage и tar.gz. Проверьте [зависимости и настройку звука](https://github.com/texnic-customs/ASIS-Snapshots/blob/windows-v2.2.0/linux/README.md). Для продолжения воспроизведения сверните окно. Закрытие окна завершает работу клиента.
+Для Ubuntu скачайте DEB своей архитектуры. Если у вас Fedora, выберите RPM. Для запуска из папки подойдут AppImage и tar.gz. Проверьте [зависимости и настройку звука](https://github.com/texnic-customs/ASIS-Snapshots/blob/windows-v2.2.1/linux/README.md). Для продолжения воспроизведения сверните окно. Закрытие окна завершает работу клиента.
 
-[Проверка 2.2.0 в GitHub Actions](https://github.com/texnic-customs/ASIS/actions/runs/50378660422) охватывает запуск всех четырёх форматов на Ubuntu 24.04 для x64 и ARM64. В тесте DEB проверена смена двух виртуальных выходов. RPM устанавливался в отдельный каталог с зависимостями Ubuntu. Проверка на Fedora и с физической Bluetooth-гарнитурой пока не проводилась.
+[Проверка 2.2.1 в GitHub Actions](https://github.com/texnic-customs/ASIS/actions/runs/50413666509) охватывает запуск всех четырёх форматов на Ubuntu 24.04 для x64 и ARM64. В тесте DEB проверена смена двух виртуальных выходов. RPM устанавливался в отдельный каталог с зависимостями Ubuntu. Проверка на Fedora и с физической Bluetooth-гарнитурой пока не проводилась.
 
 <a id="watch"></a>
 ### Galaxy Watch
@@ -166,4 +169,4 @@ ASIS работает отдельно от официального клиен�
 
 На снимках показаны тестовые подборки, реальные треки и локальные обложки. Музыка в комплект приложения не входит.
 
-Спасибо авторам Tune и участникам открытых каталогов. [Лицензии и благодарности](PRIVACY.md#licenses) · [Android](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.2.0) · [Galaxy Watch](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.2.0) · [Windows и Linux](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.2.0)
+Спасибо авторам Tune и участникам открытых каталогов. [Лицензии и благодарности](PRIVACY.md#licenses) · [Android](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.2.1) · [Galaxy Watch](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.2.1) · [Windows и Linux](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.2.1)
