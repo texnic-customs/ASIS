@@ -1,8 +1,8 @@
-# ASIS 2.1.4 · Данные и настройки
+# ASIS 2.2.0 · Данные и настройки
 
-Телефон 144 · Galaxy Watch 144 · Windows x64 2.1.4 · 18.12.2026
+Телефон 145 · Galaxy Watch 145 · Windows x64 и Linux x64/arm64 2.2.0 · 18.12.2026
 
-[К проекту](README.md) · [Android](#android) · [Galaxy Watch](#watch) · [Windows](#windows) · [История изменений](#history) · [Выпуск 2.1.4](https://github.com/texnic-customs/ASIS/releases/tag/v2.1.4)
+[К проекту](README.md) · [Android](#android) · [Galaxy Watch](#watch) · [Windows](#windows) · [Linux](#linux) · [История изменений](#history) · [Выпуск 2.2.0](https://github.com/texnic-customs/ASIS/releases/tag/v2.2.0)
 
 ## Кто видит вашу запись
 
@@ -12,7 +12,14 @@
 
 **В общей библиотеке.** Когда администратор нажимает «Опубликовать для всех» и подтверждает действие, запись попадает в [ASIS-Library на GitHub](https://github.com/texnic-customs/ASIS-Library). Скачать её может любой человек, даже без ASIS. Перед публикацией проверьте содержимое тегов и права на запись и изображение. Отзыв замены меняет действующий каталог. Файлы на GitHub и уже скачанные копии могут сохраниться.
 
-## Что изменилось в 2.1.4
+## Что изменилось в 2.2.0
+
+В ASIS-Library на GitHub публикуются общие тексты песен и их временные метки. Они доступны без авторизации, в том числе через историю Git. На сервере ASIS остаётся резервная копия и журнал редакций. Удаление файла на устройстве не отзывает общую публикацию. Проверяйте права на слова, звук и обложки перед публикацией. Личные правки остаются у вас.
+
+Чтобы обработать публичное обращение, сервер запоминает номер GitHub, время обработки и версию обращения. Закрытие запланировано через сутки. Отменить отметку можно до закрытия. При изменении обращения на GitHub требуется повторная проверка.
+
+На Linux для хранения данных используются каталоги пользователя XDG. Сведения о зависимостях и хранилище секретов приведены в [инструкции](https://github.com/texnic-customs/ASIS-Snapshots/blob/windows-v2.2.0/linux/README.md). Для работы с архивом эталонов SQ используется локальный ZIP.
+
 
 Личные правки остаются на устройстве. Только администратор может подтвердить «Сохранить у всех». Тогда ASIS передаст на свой сервер текст или LRC, данные трека и альбома, длительность и данные для проверки полномочий. Общую версию смогут получить другие слушатели. В GitHub Issues слова не попадают.
 
@@ -123,7 +130,7 @@ ASIS читает текст из буфера обмена после нажа�
 <a id="android"></a>
 ## Android
 
-[Android и Galaxy Watch, сборка 144](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.1.4) · [Скачать APK](https://github.com/texnic-customs/ASIS/releases/download/v2.1.4/ASIS-2.1.4.apk) · [APK часов](https://github.com/texnic-customs/ASIS/releases/download/v2.1.4/ASIS-Watch-2.1.4.apk)
+[Android и Galaxy Watch, сборка 145](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.2.0) · [Скачать APK](https://github.com/texnic-customs/ASIS/releases/download/v2.2.0/ASIS-2.2.0.apk) · [APK часов](https://github.com/texnic-customs/ASIS/releases/download/v2.2.0/ASIS-Watch-2.2.0.apk)
 
 ### Виджеты на телефоне
 
@@ -239,7 +246,7 @@ Vosk анализирует звук плеера локально, без ми�
 
 Чтобы реже повторять одну запись под разными ID, «Моя волна» проверяет локальную историю добавлений за семь суток. Для сопоставления копий используются ID и хеш пары «исполнитель и название». При обновлении с 1.1.5 для прошлых добавлений доступны только ID.
 
-[Код Windows 2.1.4](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.1.4) · [Скачать EXE](https://github.com/texnic-customs/ASIS/releases/download/v2.1.4/ASIS-2.1.4-Windows-x64.exe)
+[Код Windows 2.2.0](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.2.0) · [Скачать EXE](https://github.com/texnic-customs/ASIS/releases/download/v2.2.0/ASIS-2.2.0-Windows-x64.exe)
 
 ### Вход и хранение на компьютере
 
@@ -275,6 +282,13 @@ Vosk анализирует звук плеера локально, без ми�
 В «Сообщить об ошибке» проверьте название, исполнителя, момент и причину. При нажатии «На GitHub» браузер сразу открывает `github.com/texnic-customs/ASIS/issues/new`. Windows пропускает поиск дублей через API. В адрес страницы входят `template`, `title` и `body`. Для цензуры используется `censorship.md`, для текста песни используется `lyrics.md`.
 
 GitHub получает содержимое формы при открытии страницы. Для публичной песни оно может включать ссылку, ID трека и альбома. Для личных записей без публичной ссылки внутренние ID и путь к файлу в заявку не включаются. Проверьте сами имена и названия перед переходом. Адрес может сохраниться в истории браузера. Только вы публикуете заявку под своим именем на GitHub. После публикации её увидят все.
+
+<a id="linux"></a>
+## Linux x64 и ARM64
+
+ASIS использует каталоги XDG текущего пользователя для настроек, медиатеки и кэша. При стандартной конфигурации это подпапки asis-music в ~/.config, ~/.local/share, ~/.local/state и ~/.cache. Удаление пакета оставляет их на диске.
+
+Для сохранения входа нужен разблокированный Secret Service. Если он недоступен, сеанс ограничен текущим запуском. Медиаклавиши и название текущей песни доступны через MPRIS в сеансе рабочего стола. Подписанный список файлов Linux проверяется перед обновлением.
 
 <a id="history"></a>
 ## История изменений
@@ -335,11 +349,11 @@ GitHub получает содержимое формы при открытии 
 <a id="licenses"></a>
 ## Исходники и лицензии
 
-[Android и Galaxy Watch, сборка 144](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.1.4) · [Windows 2.1.4](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.1.4)
+[Android и Galaxy Watch, сборка 145](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.2.0) · [Windows 2.2.0](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.2.0)
 
 - В основе приложений [Tune для Android](https://github.com/tune-music/tune-android/tree/8fd189237fc5ca2054a7b52f5c9867e7dbd4e16a) и [Tune Native](https://github.com/tune-music/tune-native).
-- Код ASIS распространяется по GNU GPL v3. [Лицензия Android и Galaxy Watch](https://github.com/texnic-customs/ASIS-Snapshots/blob/v2.1.4/LICENSE) · [Лицензия Windows](https://github.com/texnic-customs/ASIS-Snapshots/blob/windows-v2.1.4/LICENSE)
-- Лицензии шрифтов Onest и Unbounded. [Android и Galaxy Watch](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.1.4/app/src/main/assets/fonts) · [Windows](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.1.4/assets/fonts)
+- Код ASIS распространяется по GNU GPL v3. [Лицензия Android и Galaxy Watch](https://github.com/texnic-customs/ASIS-Snapshots/blob/v2.2.0/LICENSE) · [Лицензия Windows](https://github.com/texnic-customs/ASIS-Snapshots/blob/windows-v2.2.0/LICENSE)
+- Лицензии шрифтов Onest и Unbounded. [Android и Galaxy Watch](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.2.0/app/src/main/assets/fonts) · [Windows](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.2.0/assets/fonts)
 - [Vosk Android](https://github.com/alphacep/vosk-api) и [малые модели русского и английского языков](https://alphacephei.com/vosk/models) распространяются по лицензии [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0).
 - Каталоги записей предоставляют [F_ckCensor](https://github.com/S4YN3X/F_ckCensor), [FkCensorData](https://github.com/fcensor-data/FkCensorData), [Tune Catalog](https://github.com/tune-music/tune-catalog-data).
 
