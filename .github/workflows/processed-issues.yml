@@ -1,0 +1,48 @@
+name: Process reviewed ASIS issues
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+permissions:
+  issues: write
+  contents: read
+concurrency: asis-reviewed-issues
+jobs:
+  close:
+    if: github.repository == 'texnic-customs/ASIS'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Close only unchanged, reviewed issues
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.error
+          def request(url, token=False, data=None):
+              headers={'User-Agent':'ASIS-Issues','Accept':'application/json','Cache-Control':'no-cache'}
+              if token:
+                  headers['Authorization']='Bearer '+os.environ['GH_TOKEN']
+              req=urllib.request.Request(url,headers=headers)
+              if data is not None:
+                  req.method='PATCH'
+                  req.add_header('Content-Type','application/json')
+                  req.data=json.dumps(data).encode()
+              with urllib.request.urlopen(req,timeout=12) as result:
+                  return json.load(result)
+          def due():
+              return {v['number']:v['updated'] for v in request('https://asis-music.pages.dev/api/issues-due')['items']
+                      if type(v['number']) is int and v['number']>0}
+          for n, stamp in due().items():
+              url='https://api.github.com/repos/texnic-customs/ASIS/issues/'+str(n)
+              try:
+                  issue=request(url,True)
+                  if 'pull_request' in issue or issue['state']!='open' or issue['updated_at']!=stamp:
+                      continue
+                  if due().get(n)!=stamp:
+                      continue
+                  request(url,True,{'state':'closed','state_reason':'completed'})
+                  print('Processed',n)
+              except urllib.error.HTTPError as error:
+                  if error.code not in (404,410): raise
+          PY
