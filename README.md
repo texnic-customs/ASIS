@@ -8,19 +8,20 @@ ASIS работает отдельно от официального клиен�
 
 | Где слушать | Файл | Установка |
 | --- | --- | --- |
-| Телефон, планшет или магнитола с Android 8+ · 2.4.3 | [**APK для Android**](https://github.com/texnic-customs/ASIS/releases/download/v2.4.3/ASIS-2.4.3.apk) | [Установить и войти](#install) |
+| Телефон, планшет или магнитола с Android 8+ · 2.4.4 | [**APK для Android**](https://github.com/texnic-customs/ASIS/releases/download/v2.4.4/ASIS-2.4.4.apk) | [Установить и войти](#install) |
 | Windows x64 · 2.4.0 | [**EXE для компьютера**](https://github.com/texnic-customs/ASIS/releases/download/v2.4.0/ASIS-2.4.0-Windows-x64.exe) | [Запустить из папки](#windows) |
 | Galaxy Watch с Wear OS · 2.3.0 | [**APK для часов**](https://github.com/texnic-customs/ASIS/releases/download/v2.3.0/ASIS-Watch-2.3.0.apk) | [Передать через WearPlay](#watch) |
 | Linux x64 · 2.4.0 | [AppImage](https://github.com/texnic-customs/ASIS/releases/download/v2.4.0/ASIS-2.4.0-Linux-x64.AppImage) · [DEB](https://github.com/texnic-customs/ASIS/releases/download/v2.4.0/ASIS-2.4.0-Linux-x64.deb) · [RPM](https://github.com/texnic-customs/ASIS/releases/download/v2.4.0/ASIS-2.4.0-Linux-x64.rpm) · [tar.gz](https://github.com/texnic-customs/ASIS/releases/download/v2.4.0/ASIS-2.4.0-Linux-x64.tar.gz) | [Установка и зависимости](https://github.com/texnic-customs/ASIS-Snapshots/blob/linux-v2.4.0/linux/README.md) |
 | Linux arm64 · 2.4.0 | [AppImage](https://github.com/texnic-customs/ASIS/releases/download/v2.4.0/ASIS-2.4.0-Linux-arm64.AppImage) · [DEB](https://github.com/texnic-customs/ASIS/releases/download/v2.4.0/ASIS-2.4.0-Linux-arm64.deb) · [RPM](https://github.com/texnic-customs/ASIS/releases/download/v2.4.0/ASIS-2.4.0-Linux-arm64.rpm) · [tar.gz](https://github.com/texnic-customs/ASIS/releases/download/v2.4.0/ASIS-2.4.0-Linux-arm64.tar.gz) | [Установка и зависимости](https://github.com/texnic-customs/ASIS-Snapshots/blob/linux-v2.4.0/linux/README.md) |
 
-[История изменений](CHANGELOG.md) · [Все выпуски](https://github.com/texnic-customs/ASIS/releases) · [SHA-256 Android 2.4.3](https://github.com/texnic-customs/ASIS/releases/download/v2.4.3/ASIS-2.4.3-SHA256.txt) · [Подпись Android](https://github.com/texnic-customs/ASIS/releases/download/v2.4.3/ASIS-2.4.3-SHA256.txt.sig) · [Контрольные суммы 2.4.0](https://github.com/texnic-customs/ASIS/releases/download/v2.4.0/ASIS-2.4.0-SHA256.txt) · [Подпись списка](https://github.com/texnic-customs/ASIS/releases/download/v2.4.0/ASIS-2.4.0-SHA256.txt.sig) · [Как используются данные](PRIVACY.md)
+[История изменений](CHANGELOG.md) · [Все выпуски](https://github.com/texnic-customs/ASIS/releases) · [SHA-256 Android 2.4.4](https://github.com/texnic-customs/ASIS/releases/download/v2.4.4/ASIS-2.4.4-SHA256.txt) · [Подпись Android](https://github.com/texnic-customs/ASIS/releases/download/v2.4.4/ASIS-2.4.4-SHA256.txt.sig) · [Контрольные суммы 2.4.0](https://github.com/texnic-customs/ASIS/releases/download/v2.4.0/ASIS-2.4.0-SHA256.txt) · [Подпись списка](https://github.com/texnic-customs/ASIS/releases/download/v2.4.0/ASIS-2.4.0-SHA256.txt.sig) · [Как используются данные](PRIVACY.md)
 
-## 2.4.3 · Проверка сцены и плавные переходы на Android
+## 2.4.4 · Музыка в Android Auto
 
-- **SQ Studio.** На вкладке «Образы» выберите тон от 20 Гц до 20 кГц, розовый или белый шум, проход по частотам либо прежний эталон. Перед проверкой убавьте громкость. За 10 секунд один и тот же сигнал прозвучит в пяти точках от L до R.
-- **Назад и вперёд.** В разделе «Звук» включите «Плавно при переключении». С умным DJ получится короткое сведение, без него громкость плавно перейдёт от одного трека к другому. В Pure Audio переходы отключены.
-- **Умный DJ.** На треках с близким темпом DJ точнее совмещает удары. Когда ритм хорошо различим, он может передать бас от одной песни к другой в такт. Если ритм неясен, скорость остаётся прежней.
+- **Главная.** «Продолжить» возвращает к текущей песне с сохранённой позиции. Рядом можно запустить «Мою волну» или микс любимых треков. Ниже видны последние прослушивания.
+- **Коллекция и плейлисты.** Открывайте альбомы, исполнителей и любимые треки. Свои и сохранённые плейлисты собраны в отдельной вкладке.
+- **Офлайн.** Включите скачанные песни, личные записи или перемешайте всю музыку на устройстве.
+- **Голосом.** Попробуйте сказать «Включи мою волну», «Перемешай любимые» или «Включи мои записи».
 
 ## Что нового в 2.4.0
 
@@ -206,4 +207,4 @@ QR-код пульта действует пять минут и подходи�
 
 На снимках показаны тестовые подборки, реальные треки и локальные обложки. Музыка в комплект приложения не входит.
 
-Спасибо авторам Tune и участникам открытых каталогов. [Лицензии и благодарности](PRIVACY.md#licenses) · [Android](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.4.3) · [Galaxy Watch 2.3.0](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.3.0) · [Windows](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.4.0) · [Linux](https://github.com/texnic-customs/ASIS-Snapshots/tree/linux-v2.4.0)
+Спасибо авторам Tune и участникам открытых каталогов. [Лицензии и благодарности](PRIVACY.md#licenses) · [Android](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.4.4) · [Galaxy Watch 2.3.0](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.3.0) · [Windows](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.4.0) · [Linux](https://github.com/texnic-customs/ASIS-Snapshots/tree/linux-v2.4.0)
