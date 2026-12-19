@@ -8,21 +8,21 @@ ASIS работает отдельно от официального клиен�
 
 | Где слушать | Файл | Установка |
 | --- | --- | --- |
-| Телефон, планшет или магнитола с Android 8+ · 2.4.6 | [**APK для Android**](https://github.com/texnic-customs/ASIS/releases/download/v2.4.6/ASIS-2.4.6.apk) | [Установить и войти](#install) |
-| Windows x64 · 2.4.5 | [**EXE для компьютера**](https://github.com/texnic-customs/ASIS/releases/download/v2.4.5/ASIS-2.4.5-Windows-x64.exe) | [Запустить из папки](#windows) |
+| Телефон, планшет или магнитола с Android 8+ · 2.4.7 | [**APK для Android**](https://github.com/texnic-customs/ASIS/releases/download/v2.4.7/ASIS-2.4.7.apk) | [Установить и войти](#install) |
+| Windows x64 · 2.4.7 | [**EXE для компьютера**](https://github.com/texnic-customs/ASIS/releases/download/v2.4.7/ASIS-2.4.7-Windows-x64.exe) | [Запустить из папки](#windows) |
 | Galaxy Watch с Wear OS · 2.4.5 | [**APK для часов**](https://github.com/texnic-customs/ASIS/releases/download/v2.4.5/ASIS-Watch-2.4.5.apk) | [Передать через WearPlay](#watch) |
-| Linux x64 · 2.4.5 | [AppImage](https://github.com/texnic-customs/ASIS/releases/download/v2.4.5/ASIS-2.4.5-Linux-x64.AppImage) · [DEB](https://github.com/texnic-customs/ASIS/releases/download/v2.4.5/ASIS-2.4.5-Linux-x64.deb) · [RPM](https://github.com/texnic-customs/ASIS/releases/download/v2.4.5/ASIS-2.4.5-Linux-x64.rpm) · [tar.gz](https://github.com/texnic-customs/ASIS/releases/download/v2.4.5/ASIS-2.4.5-Linux-x64.tar.gz) | [Установка и зависимости](https://github.com/texnic-customs/ASIS-Snapshots/blob/linux-v2.4.5/linux/README.md) |
-| Linux arm64 · 2.4.5 | [AppImage](https://github.com/texnic-customs/ASIS/releases/download/v2.4.5/ASIS-2.4.5-Linux-arm64.AppImage) · [DEB](https://github.com/texnic-customs/ASIS/releases/download/v2.4.5/ASIS-2.4.5-Linux-arm64.deb) · [RPM](https://github.com/texnic-customs/ASIS/releases/download/v2.4.5/ASIS-2.4.5-Linux-arm64.rpm) · [tar.gz](https://github.com/texnic-customs/ASIS/releases/download/v2.4.5/ASIS-2.4.5-Linux-arm64.tar.gz) | [Установка и зависимости](https://github.com/texnic-customs/ASIS-Snapshots/blob/linux-v2.4.5/linux/README.md) |
+| Linux x64 · 2.4.7 | [AppImage](https://github.com/texnic-customs/ASIS/releases/download/v2.4.7/ASIS-2.4.7-Linux-x64.AppImage) · [DEB](https://github.com/texnic-customs/ASIS/releases/download/v2.4.7/ASIS-2.4.7-Linux-x64.deb) · [RPM](https://github.com/texnic-customs/ASIS/releases/download/v2.4.7/ASIS-2.4.7-Linux-x64.rpm) · [tar.gz](https://github.com/texnic-customs/ASIS/releases/download/v2.4.7/ASIS-2.4.7-Linux-x64.tar.gz) | [Установка и зависимости](https://github.com/texnic-customs/ASIS-Snapshots/blob/linux-v2.4.7/linux/README.md) |
+| Linux arm64 · 2.4.7 | [AppImage](https://github.com/texnic-customs/ASIS/releases/download/v2.4.7/ASIS-2.4.7-Linux-arm64.AppImage) · [DEB](https://github.com/texnic-customs/ASIS/releases/download/v2.4.7/ASIS-2.4.7-Linux-arm64.deb) · [RPM](https://github.com/texnic-customs/ASIS/releases/download/v2.4.7/ASIS-2.4.7-Linux-arm64.rpm) · [tar.gz](https://github.com/texnic-customs/ASIS/releases/download/v2.4.7/ASIS-2.4.7-Linux-arm64.tar.gz) | [Установка и зависимости](https://github.com/texnic-customs/ASIS-Snapshots/blob/linux-v2.4.7/linux/README.md) |
 
-[История изменений](CHANGELOG.md) · [Все выпуски](https://github.com/texnic-customs/ASIS/releases) · [SHA-256 Android](https://github.com/texnic-customs/ASIS/releases/download/v2.4.6/ASIS-2.4.6-SHA256.txt) · [Подпись списка](https://github.com/texnic-customs/ASIS/releases/download/v2.4.6/ASIS-2.4.6-SHA256.txt.sig) · [Как используются данные](PRIVACY.md)
+[История изменений](CHANGELOG.md) · [Все выпуски](https://github.com/texnic-customs/ASIS/releases) · [SHA-256](https://github.com/texnic-customs/ASIS/releases/download/v2.4.7/ASIS-2.4.7-SHA256.txt) · [Подпись списка](https://github.com/texnic-customs/ASIS/releases/download/v2.4.7/ASIS-2.4.7-SHA256.txt.sig) · [Как используются данные](PRIVACY.md)
 
-## 2.4.6 · Плеер компьютера на Android
+## ASIS 2.4.7 · Выбирайте на телефоне, слушайте на компьютере
 
-Подключите телефон к ASIS на Windows или Linux через «Пульт компьютера» и сверните пульт. На главной и в мини-плеере появится песня с ПК. Звук останется на компьютере.
+Обновите ASIS на Android и на компьютере. Подключите [пульт по Wi-Fi](https://github.com/texnic-customs/ASIS#remote) и сверните его. Теперь можно выбрать песню в поиске, любимых треках, альбоме или плейлисте. Музыка заиграет на Windows или Linux.
 
-- В мини-плеере с пометкой «ПК» видны название, исполнитель и прогресс. Обложка появится, если она доступна телефону.
-- Смахните карточку, чтобы сменить трек. Пауза и лайк тоже работают на компьютере.
-- Нажмите на обложку и выберите «Показать плеер телефона», чтобы вернуться к своей очереди. Вернуться к ПК можно без повторного сканирования QR-кода.
+- Нажмите на мини-плеер с пометкой «ПК». В полном плеере доступны текст, перемотка, лайки, повтор и перемешивание.
+- В разделе «Далее» видны восемь ближайших треков. Из больших списков телефон передаёт до 64 песен вокруг выбранной.
+- «Моя волна» запускается с настройками компьютера. Чтобы вернуться к музыке на телефоне, нажмите «На компьютере» и выберите «Показать плеер телефона».
 
 ## 2.4.5 · Моя волна после песни
 
@@ -165,7 +165,7 @@ QR-код пульта действует пять минут и подходи�
 
 Сохраните EXE в папку с правом записи. Установщик не нужен. У файла нет цифровой подписи издателя. Перед запуском сверьте SHA-256 по ссылке вверху. Для входа через Яндекс нужен Microsoft Edge WebView2.
 
-Если в 2.2.0 список настроек перескакивает наверх, закройте ASIS и запустите [новый EXE](https://github.com/texnic-customs/ASIS/releases/download/v2.4.5/ASIS-2.4.5-Windows-x64.exe). Для постоянного ярлыка откройте настройки, найдите «Обновления» и выберите **«Создать ASIS.exe для закрепления»**. Закрепите полученный файл на панели задач.
+Если в 2.2.0 список настроек перескакивает наверх, закройте ASIS и запустите [новый EXE](https://github.com/texnic-customs/ASIS/releases/download/v2.4.7/ASIS-2.4.7-Windows-x64.exe). Для постоянного ярлыка откройте настройки, найдите «Обновления» и выберите **«Создать ASIS.exe для закрепления»**. Закрепите полученный файл на панели задач.
 
 ![Главная страница ASIS на Windows с треком «СЕЙЧАС» и подборками справа](docs/2.0.2/wave.png)
 
@@ -215,4 +215,4 @@ QR-код пульта действует пять минут и подходи�
 
 На снимках показаны тестовые подборки, реальные треки и локальные обложки. Музыка в комплект приложения не входит.
 
-Спасибо авторам Tune и участникам открытых каталогов. [Лицензии и благодарности](PRIVACY.md#licenses) · [Android](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.4.6) · [Galaxy Watch 2.4.5](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.4.5) · [Windows](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.4.5) · [Linux](https://github.com/texnic-customs/ASIS-Snapshots/tree/linux-v2.4.5)
+Спасибо авторам Tune и участникам открытых каталогов. [Лицензии и благодарности](PRIVACY.md#licenses) · [Android](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.4.7) · [Galaxy Watch 2.4.5](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.4.5) · [Windows](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.4.7) · [Linux](https://github.com/texnic-customs/ASIS-Snapshots/tree/linux-v2.4.7)
