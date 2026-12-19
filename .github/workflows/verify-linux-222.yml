@@ -1,0 +1,1123 @@
+# Embedded ASIS-Snapshots src/linux/account.rs for the isolated session probes.
+# windows-v2.2.1 024888914681e4002e3b95f316bc784d75208b19
+# linux-v2.2.2 94321140e715051439eec7938e1cada4ede34f1f
+name: ASIS 2.2.2 Linux packages, audio and session recovery
+on:
+  workflow_dispatch:
+    inputs:
+      sha256:
+        description: SHA-256 of ASIS-2.2.2-SHA256.txt
+        type: string
+        required: true
+
+# Draft releases are visible to repository writers. The token is confined
+# to the download step. There are no checkout, upload or publishing steps.
+permissions: {}
+
+jobs:
+  packages:
+    permissions:
+      contents: write
+    if: github.repository == 'texnic-customs/ASIS' && github.ref == 'refs/heads/main'
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            cpu: x86_64
+            arch: x64
+            elf_sha256: 'e5243d716b03d670b643d342e59485ee4279646f22532d022676e108fb206ce6'
+            deb: amd64
+          - runner: ubuntu-24.04-arm
+            cpu: aarch64
+            arch: arm64
+            elf_sha256: 'e058ea9f12133e12c2fb3c1bbae03b3e62c882be1aa0b64fc7389df39682032e'
+            deb: arm64
+    runs-on: ${{ matrix.runner }}
+    defaults:
+      run:
+        shell: bash
+    env:
+      BASE: ASIS-2.2.2-Linux-${{ matrix.arch }}
+      CPU: ${{ matrix.cpu }}
+      DEB_ARCH: ${{ matrix.deb }}
+      LC_ALL: C.UTF-8
+    steps:
+      - name: Fetch four matching packages from the ASIS 2.2.2 release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = "$CPU"
+          test "$(dpkg --print-architecture)" = "$DEB_ARCH"
+          gh release view v2.2.2 --repo texnic-customs/ASIS --json tagName,isDraft
+          gh release download v2.2.2 --repo texnic-customs/ASIS \
+            --pattern "$BASE.deb" --pattern "$BASE.rpm" \
+            --pattern "$BASE.tar.gz" --pattern "$BASE.AppImage" --pattern ASIS-2.2.2-SHA256.txt
+
+      - name: Verify SHA-256 before any unpacking or installation
+        env:
+          HASH_LIST_SHA256: ${{ inputs.sha256 }}
+        run: |
+          set -euo pipefail
+          [[ "$HASH_LIST_SHA256" =~ ^[0-9A-Fa-f]{64}$ ]]
+          printf '%s  %s\n' "$HASH_LIST_SHA256" ASIS-2.2.2-SHA256.txt | sha256sum --strict --check
+          python3 - <<'PY'
+          from pathlib import Path
+          import os, re
+          wanted={os.environ['BASE']+'.'+ext for ext in ['AppImage','rpm','deb','tar.gz']}
+          hashes={}
+          for line in Path('ASIS-2.2.2-SHA256.txt').read_text('utf-8-sig').splitlines():
+              entry=re.fullmatch(r'([a-fA-F0-9]{64})  (.+)',line)
+              if not entry or entry[2] not in wanted:
+                  continue
+              if entry[2] in hashes:
+                  raise SystemExit('Duplicate Linux filename')
+              hashes[entry[2]]=entry[1]
+          if set(hashes)!=wanted:
+              raise SystemExit('Missing Linux checksums')
+          Path('selected.sha256').write_text(''.join(f'{v}  {k}\n' for k,v in hashes.items()))
+          PY
+          sha256sum --strict --check selected.sha256
+
+      - name: Install DEB using APT on the disposable runner
+        run: |
+          set -euo pipefail
+          test "$(dpkg-deb -f "$BASE.deb" Package)" = asis-music
+          test "$(dpkg-deb -f "$BASE.deb" Version)" = 2.2.2
+          test "$(dpkg-deb -f "$BASE.deb" Architecture)" = "$DEB_ARCH"
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            "./$BASE.deb" binutils pulseaudio pulseaudio-utils libasound2-plugins \
+            alsa-utils desktop-file-utils dbus-x11 xvfb xauth xdotool rpm
+          test "$(dpkg-query -W -f='${Status}' asis-music)" = 'install ok installed'
+          test "$(cat /usr/share/asis-music/package-format)" = deb
+          sudo apt-get check
+          desktop-file-validate /usr/share/applications/asis-music.desktop
+          test -s /usr/share/icons/hicolor/256x256/apps/asis-music.png
+          test -x /usr/bin/asis-music
+          printf '%s  %s\n' '${{ matrix.elf_sha256 }}' /usr/bin/asis-music | sha256sum --strict --check
+
+      - name: Verify RPM transaction in an isolated root
+        run: |
+          set -euo pipefail
+          rpm --checksig --nosignature "$BASE.rpm"
+          test "$(rpm -qp --qf '%{NAME} %{VERSION} %{ARCH}' "$BASE.rpm")" = "asis-music 2.2.2 $CPU"
+          rpm -qpR "$BASE.rpm"
+          # The host provides Ubuntu runtime dependencies. The isolated RPM
+          # database checks the archive and transaction, not Fedora resolution.
+          root="$RUNNER_TEMP/rpm-root"
+          mkdir -p "$root"
+          sudo rpm --root "$root" --dbpath /var/lib/rpm --initdb
+          sudo rpm --root "$root" --dbpath /var/lib/rpm \
+            --install --nodeps --noscripts --notriggers "$PWD/$BASE.rpm"
+          sudo rpm --root "$root" --dbpath /var/lib/rpm -q asis-music
+          test "$(cat "$root/usr/share/asis-music/package-format")" = rpm
+          cmp /usr/bin/asis-music "$root/usr/bin/asis-music"
+
+      - name: Inspect portable archives and compare all executable payloads
+        run: |
+          set -euo pipefail
+          tar --extract --gzip --no-same-owner --file "$BASE.tar.gz"
+          chmod +x "$BASE.AppImage"
+          "./$BASE.AppImage" --appimage-extract > "$RUNNER_TEMP/appimage-files"
+          test -x squashfs-root/AppRun
+          test -r squashfs-root/asis-music.desktop
+          test -r squashfs-root/asis-music.png
+          for bin in /usr/bin/asis-music "$RUNNER_TEMP/rpm-root/usr/bin/asis-music" \
+            "$BASE/asis-music" squashfs-root/usr/bin/asis-music; do
+            test -x "$bin"
+            cmp /usr/bin/asis-music "$bin"
+            "$bin" --version | grep -Fx "ASIS 2.2.2 Linux $CPU"
+          done
+          "./$BASE.AppImage" --appimage-extract-and-run --version | grep -Fx "ASIS 2.2.2 Linux $CPU"
+          readelf -h /usr/bin/asis-music
+          ldd /usr/bin/asis-music | tee "$RUNNER_TEMP/asis-libraries"
+          if grep -F 'not found' "$RUNNER_TEMP/asis-libraries"; then exit 1; fi
+
+      - name: Verify all four windows and ALSA output on PulseAudio null sinks
+        run: |
+          set -euo pipefail
+          test "$(id -u)" -ne 0
+          scratch=$(mktemp -d)
+          export HOME="$scratch/home" XDG_RUNTIME_DIR="$scratch/runtime"
+          export XDG_CONFIG_HOME="$scratch/config" XDG_DATA_HOME="$scratch/data"
+          export XDG_CACHE_HOME="$scratch/cache" XDG_STATE_HOME="$scratch/state"
+          export ICED_BACKEND=tiny-skia
+          mkdir -m 700 -p "$HOME" "$XDG_RUNTIME_DIR" "$XDG_RUNTIME_DIR/pulse"
+          cat > "$HOME/.asoundrc" <<'ALSA'
+          pcm.!default { type pulse }
+          ctl.!default { type pulse }
+          ALSA
+          cat > "$HOME/stream.py" <<'PY'
+          import json, os, subprocess, sys, time
+          pid, target = sys.argv[1:]
+          def items(name):
+              return json.loads(subprocess.check_output(
+                  ["pactl", "--format=json", "list", name], timeout=3))
+          for _ in range(60):
+              sinks = {str(s["index"]): s["name"] for s in items("sinks")}
+              streams = [(str(i.get("properties", {}).get("application.process.id", "")),
+                          sinks.get(str(i["sink"])), i.get("sample_specification"))
+                         for i in items("sink-inputs")]
+              for owner, name, spec in streams:
+                  if owner == pid and name == target:
+                      print(f"ASIS PID {pid} connected to {name}, {spec}", flush=True)
+                      sys.exit(0)
+              os.kill(int(pid), 0)
+              time.sleep(.25)
+          raise SystemExit(f"No ASIS sink input for PID {pid} on {target}. Observed {streams}")
+          PY
+          cat > "$HOME/test-audio.sh" <<'SH'
+          set -euo pipefail
+          pid=
+          stop_player() {
+            if [[ -n "$pid" ]]; then
+              kill "$pid" 2>/dev/null || true
+              wait "$pid" 2>/dev/null || true
+              pid=
+            fi
+          }
+          cleanup() {
+            stop_player
+            pulseaudio --kill 2>/dev/null || true
+          }
+          trap cleanup EXIT
+          pulseaudio --daemonize=yes --exit-idle-time=-1 --log-target="file:$HOME/pulse.log" \
+            -n -L "module-native-protocol-unix socket=$XDG_RUNTIME_DIR/pulse/native" \
+            -L "module-null-sink sink_name=asis_a channels=2 rate=48000" \
+            -L "module-null-sink sink_name=asis_b channels=2 rate=48000" \
+            || { cat "$HOME/pulse.log"; exit 1; }
+          export PULSE_SERVER="unix:$XDG_RUNTIME_DIR/pulse/native"
+          pactl set-default-sink asis_a
+          pactl list short sinks
+          # Test the virtual route independently. This tone is generated here
+          # and does not indicate remote music service playback.
+          python3 - <<'PY'
+          import array, math, subprocess, time, wave
+          from pathlib import Path
+          tmp = Path.home()
+          samples = array.array('h')
+          for n in range(48000):
+              v = round(6000 * math.sin(2*math.pi*523.25*n/48000))
+              samples.extend((v, v))
+          with wave.open(str(tmp/'tone.wav'), 'wb') as out:
+              out.setparams((2, 2, 48000, 0, 'NONE', ''))
+              out.writeframes(samples.tobytes())
+          with (tmp/'probe.raw').open('wb') as out:
+              record = subprocess.Popen(['parec','--device=asis_a.monitor','--raw',
+                   '--format=s16le','--channels=2','--rate=48000','--latency-msec=30'], stdout=out)
+              try:
+                  time.sleep(.5)
+                  subprocess.run(['aplay','-q','-D','default',str(tmp/'tone.wav')], check=True, timeout=12)
+                  time.sleep(.5)
+              finally:
+                  record.terminate()
+                  record.wait(timeout=5)
+          data = array.array('h', (tmp/'probe.raw').read_bytes())
+          if sum(abs(v) > 400 for v in data) < 12000:
+              raise SystemExit('ALSA to PulseAudio null sink failed the independent loopback test')
+          print('ALSA loopback verified', len(data)//2, 'stereo samples')
+          PY
+          launch() {
+            local label=$1
+            shift
+            "$@" --preview search-history >"$HOME/$label.log" 2>&1 &
+            pid=$!
+            if ! timeout 40s xdotool search --sync --onlyvisible --pid "$pid" >/dev/null; then
+              tail -n 25 "$HOME/$label.log"
+              return 1
+            fi
+            python3 "$HOME/stream.py" "$pid" asis_a
+            if [[ "$label" = deb ]]; then
+              pactl set-default-sink asis_b
+              python3 "$HOME/stream.py" "$pid" asis_b
+              pactl set-default-sink asis_a
+              python3 "$HOME/stream.py" "$pid" asis_a
+            fi
+            kill -0 "$pid"
+            stop_player
+            printf '%s passed window and sink checks on %s\n' "$label" "$CPU"
+          }
+          launch deb /usr/bin/asis-music
+          launch rpm "$RUNNER_TEMP/rpm-root/usr/bin/asis-music"
+          launch tar "$PWD/$BASE/asis-music"
+          export APPDIR="$PWD/squashfs-root" APPIMAGE="$PWD/$BASE.AppImage"
+          launch appimage "$APPDIR/AppRun"
+          SH
+          timeout 300s dbus-run-session -- xvfb-run -a bash "$HOME/test-audio.sh"
+
+      - name: Remove both managed packages and check the transactions
+        if: always()
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/rpm-root"
+          if [[ -d "$root/var/lib/rpm" ]] && sudo rpm --root "$root" --dbpath /var/lib/rpm -q asis-music >/dev/null; then
+            sudo rpm --root "$root" --dbpath /var/lib/rpm --erase --nodeps --noscripts --notriggers asis-music
+            test ! -f "$root/usr/bin/asis-music"
+          fi
+          if dpkg-query -W -f='${Status}' asis-music 2>/dev/null | grep -q '^install ok installed$'; then
+            sudo apt-get remove -y asis-music
+            test ! -f /usr/bin/asis-music
+          fi
+
+  account-recovery:
+    if: github.repository == 'texnic-customs/ASIS' && github.ref == 'refs/heads/main'
+    permissions: {}
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Install the Secret Service tools on an ephemeral runner
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends dbus-x11 gnome-keyring libsecret-tools libglib2.0-bin
+          test "$(id -u)" != 0
+          mkdir -m700 "$RUNNER_TEMP/account-probe"
+          uname -m
+          rustc --version
+          cargo --version
+
+      - name: Embed the exact windows-v2.2.1 Linux account module
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/account-probe"
+          cat > account221.rs <<'ASIS_PROBE_EOF'
+          //! OAuth and Studio use independently authenticated envelopes. The key stays
+          //! in Secret Service. A locked provider never triggers a replacement key.
+          use base64::{engine::general_purpose::URL_SAFE_NO_PAD as B64, Engine};
+          use ring::{
+              aead,
+              rand::{SecureRandom, SystemRandom},
+          };
+          use std::{
+              fs,
+              io::{self, Write},
+              os::unix::fs::OpenOptionsExt,
+              path::Path,
+              process::{Command, Stdio},
+              sync::Mutex,
+          };
+          use zeroize::Zeroizing;
+
+          static TEMP: Mutex<Option<Zeroizing<String>>> = Mutex::new(None);
+          static KEY: Mutex<Option<Zeroizing<[u8; 32]>>> = Mutex::new(None);
+          const PURPOSE: &[u8] = b"ASIS/Linux/YandexMusic/OAuth/v1";
+          fn error() -> io::Error {
+              io::Error::other("Связка ключей ASIS недоступна")
+          }
+          fn random<const N: usize>() -> io::Result<[u8; N]> {
+              let mut value = [0; N];
+              SystemRandom::new().fill(&mut value).map_err(|_| error())?;
+              Ok(value)
+          }
+          pub(super) fn nonce() -> io::Result<String> {
+              Ok(B64.encode(random::<32>()?))
+          }
+          pub(super) fn valid_token(token: &str) -> bool {
+              !token.is_empty()
+                  && token.len() <= 8192
+                  && token
+                      .bytes()
+                      .all(|b| b.is_ascii_alphanumeric() || b"-_.~+/=".contains(&b))
+          }
+          pub(crate) fn session_only() -> bool {
+              TEMP.lock().unwrap().is_some()
+          }
+          pub(crate) fn remember(token: String) {
+              if valid_token(&token) {
+                  *TEMP.lock().unwrap() = Some(Zeroizing::new(token));
+              }
+          }
+          pub(super) fn forget() {
+              TEMP.lock().unwrap().take();
+              KEY.lock().unwrap().take();
+          }
+          fn lookup(id: &str) -> io::Result<Zeroizing<[u8; 32]>> {
+              let out = Command::new("/usr/bin/secret-tool")
+                  .args(["lookup", "application", "asis-music", "id", id])
+                  .stdin(Stdio::null())
+                  .stderr(Stdio::null())
+                  .output()?;
+              if !out.status.success() {
+                  return Err(error());
+              }
+              let bytes = Zeroizing::new(out.stdout);
+              let mut value = Zeroizing::new([0; 32]);
+              let raw = Zeroizing::new(
+                  B64.decode(std::str::from_utf8(&bytes).map_err(|_| error())?.trim())
+                      .map_err(|_| error())?,
+              );
+              if raw.len() != 32 {
+                  return Err(error());
+              }
+              value.copy_from_slice(&raw);
+              Ok(value)
+          }
+          fn key(create: bool) -> io::Result<Zeroizing<[u8; 32]>> {
+              let mut guard = KEY.lock().unwrap();
+              if let Some(value) = guard.as_ref() {
+                  return Ok(value.clone());
+              }
+              let dir = super::data_dir();
+              let marker = dir.join("secret-service-id");
+              let value = match fs::read_to_string(&marker) {
+                  Ok(id)
+                      if id.len() == 43
+                          && id
+                              .bytes()
+                              .all(|b| b.is_ascii_alphanumeric() || b"-_".contains(&b)) =>
+                  {
+                      lookup(&id)?
+                  }
+                  Err(e) if create && e.kind() == io::ErrorKind::NotFound => {
+                      fs::create_dir_all(&dir)?;
+                      let id = nonce()?;
+                      let key = Zeroizing::new(random::<32>()?);
+                      let mut child = Command::new("/usr/bin/secret-tool")
+                          .args([
+                              "store",
+                              "--label=ASIS Music",
+                              "application",
+                              "asis-music",
+                              "id",
+                              &id,
+                          ])
+                          .stdin(Stdio::piped())
+                          .stdout(Stdio::null())
+                          .stderr(Stdio::null())
+                          .spawn()?;
+                      let sent = child
+                          .stdin
+                          .take()
+                          .ok_or_else(error)?
+                          .write_all(Zeroizing::new(B64.encode(*key)).as_bytes());
+                      if !child.wait()?.success() || sent.is_err() || lookup(&id)? != key {
+                          return Err(error());
+                      }
+                      fs::OpenOptions::new()
+                          .write(true)
+                          .create_new(true)
+                          .mode(0o600)
+                          .open(marker)?
+                          .write_all(id.as_bytes())?;
+                      key
+                  }
+                  _ => return Err(error()),
+              };
+              *guard = Some(value.clone());
+              Ok(value)
+          }
+          fn transform(data: &[u8], protect: bool, purpose: &[u8], key: &[u8]) -> io::Result<Vec<u8>> {
+              if data.len() > 65536 || (!protect && data.len() < 28) {
+                  return Err(error());
+              }
+              let key = aead::LessSafeKey::new(
+                  aead::UnboundKey::new(&aead::AES_256_GCM, key).map_err(|_| error())?,
+              );
+              let aad = aead::Aad::from(purpose);
+              if protect {
+                  let nonce = random::<12>()?;
+                  let mut bytes = data.to_vec();
+                  key.seal_in_place_append_tag(aead::Nonce::assume_unique_for_key(nonce), aad, &mut bytes)
+                      .map_err(|_| error())?;
+                  Ok([nonce.as_slice(), &bytes].concat())
+              } else {
+                  let mut bytes = Zeroizing::new(data[12..].to_vec());
+                  let nonce = aead::Nonce::try_assume_unique_for_key(&data[..12]).map_err(|_| error())?;
+                  Ok(key
+                      .open_in_place(nonce, aad, &mut bytes)
+                      .map_err(|_| error())?
+                      .to_vec())
+              }
+          }
+          pub(crate) fn protected_bytes(data: &[u8], protect: bool, purpose: &[u8]) -> io::Result<Vec<u8>> {
+              transform(data, protect, purpose, &key(protect)?[..])
+          }
+          pub(super) fn load(path: &Path) -> Option<String> {
+              if let Some(token) = TEMP.lock().ok()?.as_ref() {
+                  return Some(token.to_string());
+              }
+              if fs::metadata(path).ok()?.len() > 65536 {
+                  return None;
+              }
+              let value =
+                  String::from_utf8(protected_bytes(&fs::read(path).ok()?, false, PURPOSE).ok()?).ok()?;
+              valid_token(&value).then_some(value)
+          }
+          pub(super) fn save(path: &Path, token: &str) -> io::Result<()> {
+              if !valid_token(token) {
+                  return Err(error());
+              }
+              let data = protected_bytes(token.as_bytes(), true, PURPOSE)?;
+              let temp = path.with_extension(nonce()?);
+              let mut stream = fs::OpenOptions::new()
+                  .write(true)
+                  .create_new(true)
+                  .mode(0o600)
+                  .open(&temp)?;
+              let result = stream
+                  .write_all(&data)
+                  .and_then(|_| stream.sync_all())
+                  .and_then(|_| fs::rename(&temp, path));
+              if result.is_err() {
+                  let _ = fs::remove_file(temp);
+              }
+              result
+          }
+          #[test]
+          fn secret_service_authenticates_context_and_ciphertext() {
+              let key = [24; 32];
+              let mut sample = transform(b"synthetic-session", true, PURPOSE, &key).unwrap();
+              assert_eq!(
+                  transform(&sample, false, PURPOSE, &key).unwrap(),
+                  b"synthetic-session"
+              );
+              assert!(transform(&sample, false, b"Studio", &key).is_err());
+              sample[15] ^= 1;
+              assert!(transform(&sample, false, PURPOSE, &key).is_err());
+              assert!(transform(b"plaintext", false, PURPOSE, &key).is_err());
+          }
+          ASIS_PROBE_EOF
+          printf '%s  %s\n' '9bbd9503238d8d2a1566d54fa245aaea431a3c0c663ea332fc63e080d148247a' 'account221.rs' | sha256sum --strict --check
+
+      - name: Embed the linux-v2.2.2 module recorded alongside both Linux executables
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/account-probe"
+          cat > account222.rs <<'ASIS_PROBE_EOF'
+          //! OAuth and Studio use independently authenticated envelopes. The key stays
+          //! in Secret Service. A locked provider never triggers a replacement key.
+          use base64::{engine::general_purpose::URL_SAFE_NO_PAD as B64, Engine};
+          use ring::{
+              aead,
+              rand::{SecureRandom, SystemRandom},
+          };
+          use std::{
+              fs,
+              io::{self, Write},
+              os::unix::fs::OpenOptionsExt,
+              path::Path,
+              process::{Child, Command, Output, Stdio},
+              time::{Duration, Instant},
+              sync::Mutex,
+          };
+          use zeroize::Zeroizing;
+
+          static TEMP: Mutex<Option<Zeroizing<String>>> = Mutex::new(None);
+          static KEY: Mutex<Option<Zeroizing<[u8; 32]>>> = Mutex::new(None);
+          const PURPOSE: &[u8] = b"ASIS/Linux/YandexMusic/OAuth/v1";
+          fn error() -> io::Error {
+              io::Error::other("Связка ключей ASIS недоступна")
+          }
+          fn random<const N: usize>() -> io::Result<[u8; N]> {
+              let mut value = [0; N];
+              SystemRandom::new().fill(&mut value).map_err(|_| error())?;
+              Ok(value)
+          }
+          pub(super) fn nonce() -> io::Result<String> {
+              Ok(B64.encode(random::<32>()?))
+          }
+          pub(super) fn valid_token(token: &str) -> bool {
+              !token.is_empty()
+                  && token.len() <= 8192
+                  && token
+                      .bytes()
+                      .all(|b| b.is_ascii_alphanumeric() || b"-_.~+/=".contains(&b))
+          }
+          pub(crate) fn session_only() -> bool {
+              TEMP.lock().unwrap().is_some()
+          }
+          pub(crate) fn remember(token: String) {
+              if valid_token(&token) {
+                  *TEMP.lock().unwrap() = Some(Zeroizing::new(token));
+              }
+          }
+          pub(super) fn forget() {
+              TEMP.lock().unwrap().take();
+              KEY.lock().unwrap().take();
+          }
+          // Give an unlocked desktop time to advertise the service. A broken prompt must
+          // not hold startup or a sign-out operation indefinitely.
+          fn tool() -> Command {
+              let program = ["/usr/bin/secret-tool", "/run/current-system/sw/bin/secret-tool"]
+                  .into_iter().find(|p| Path::new(p).is_file()).unwrap_or("/usr/bin/secret-tool");
+              Command::new(program)
+          }
+          fn finish(mut child: Child) -> io::Result<Output> {
+              let limit = Instant::now() + Duration::from_secs(20);
+              loop {
+                  if child.try_wait()?.is_some() { return child.wait_with_output(); }
+                  if Instant::now() >= limit {
+                      let _ = child.kill();
+                      let _ = child.wait();
+                      return Err(io::ErrorKind::TimedOut.into());
+                  }
+                  std::thread::sleep(Duration::from_millis(40));
+              }
+          }
+          fn lookup(id: &str) -> io::Result<Zeroizing<[u8; 32]>> {
+              let out = finish(tool()
+                  .args(["lookup", "application", "asis-music", "id", id])
+                  .stdin(Stdio::null())
+                  .stderr(Stdio::null())
+                  .stdout(Stdio::piped())
+                  .spawn()?)?;
+              if !out.status.success() {
+                  return Err(error());
+              }
+              let bytes = Zeroizing::new(out.stdout);
+              let mut value = Zeroizing::new([0; 32]);
+              let raw = Zeroizing::new(
+                  B64.decode(std::str::from_utf8(&bytes).map_err(|_| error())?.trim())
+                      .map_err(|_| error())?,
+              );
+              if raw.len() != 32 {
+                  return Err(error());
+              }
+              value.copy_from_slice(&raw);
+              Ok(value)
+          }
+          fn key(create: bool) -> io::Result<Zeroizing<[u8; 32]>> {
+              let mut guard = KEY.lock().unwrap();
+              if let Some(value) = guard.as_ref() {
+                  return Ok(value.clone());
+              }
+              let dir = super::data_dir();
+              let marker = dir.join("secret-service-id");
+              let value = match fs::read_to_string(&marker) {
+                  Ok(id)
+                      if id.len() == 43
+                          && id
+                              .bytes()
+                              .all(|b| b.is_ascii_alphanumeric() || b"-_".contains(&b)) =>
+                  {
+                      lookup(&id)?
+                  }
+                  Err(e) if create && e.kind() == io::ErrorKind::NotFound => {
+                      fs::create_dir_all(&dir)?;
+                      let id = nonce()?;
+                      let key = Zeroizing::new(random::<32>()?);
+                      let mut child = tool()
+                          .args([
+                              "store",
+                              "--label=ASIS Music",
+                              "application",
+                              "asis-music",
+                              "id",
+                              &id,
+                          ])
+                          .stdin(Stdio::piped())
+                          .stdout(Stdio::null())
+                          .stderr(Stdio::null())
+                          .spawn()?;
+                      let sent = child
+                          .stdin
+                          .take()
+                          .ok_or_else(error)?
+                          .write_all(Zeroizing::new(B64.encode(*key)).as_bytes());
+                      if !finish(child)?.status.success() || sent.is_err() || lookup(&id)? != key {
+                          return Err(error());
+                      }
+                      // Do not expose a partially written marker after a crash or
+                      // overwrite a key created by a second instance.
+                      let stage = marker.with_extension(nonce()?);
+                      let mut f = fs::OpenOptions::new().write(true).create_new(true)
+                          .mode(0o600).open(&stage)?;
+                      let stored = f.write_all(id.as_bytes()).and_then(|_| f.sync_all())
+                          .and_then(|_| fs::hard_link(&stage, &marker));
+                      let _ = fs::remove_file(stage);
+                      stored?;
+                      key
+                  }
+                  _ => return Err(error()),
+              };
+              *guard = Some(value.clone());
+              Ok(value)
+          }
+          fn transform(data: &[u8], protect: bool, purpose: &[u8], key: &[u8]) -> io::Result<Vec<u8>> {
+              if data.len() > 65536 || (!protect && data.len() < 28) {
+                  return Err(error());
+              }
+              let key = aead::LessSafeKey::new(
+                  aead::UnboundKey::new(&aead::AES_256_GCM, key).map_err(|_| error())?,
+              );
+              let aad = aead::Aad::from(purpose);
+              if protect {
+                  let nonce = random::<12>()?;
+                  let mut bytes = data.to_vec();
+                  key.seal_in_place_append_tag(aead::Nonce::assume_unique_for_key(nonce), aad, &mut bytes)
+                      .map_err(|_| error())?;
+                  Ok([nonce.as_slice(), &bytes].concat())
+              } else {
+                  let mut bytes = Zeroizing::new(data[12..].to_vec());
+                  let nonce = aead::Nonce::try_assume_unique_for_key(&data[..12]).map_err(|_| error())?;
+                  Ok(key
+                      .open_in_place(nonce, aad, &mut bytes)
+                      .map_err(|_| error())?
+                      .to_vec())
+              }
+          }
+          pub(crate) fn protected_bytes(data: &[u8], protect: bool, purpose: &[u8]) -> io::Result<Vec<u8>> {
+              transform(data, protect, purpose, &key(protect)?[..])
+          }
+          pub(super) fn load(path: &Path) -> Option<String> {
+              if let Some(token) = TEMP.lock().ok()?.as_ref() {
+                  return Some(token.to_string());
+              }
+              read_saved(path)
+          }
+          fn read_saved(path: &Path) -> Option<String> {
+              if fs::metadata(path).ok()?.len() > 65536 {
+                  return None;
+              }
+              let value =
+                  String::from_utf8(protected_bytes(&fs::read(path).ok()?, false, PURPOSE).ok()?).ok()?;
+              valid_token(&value).then_some(value)
+          }
+          pub(super) fn save(path: &Path, token: &str) -> io::Result<()> {
+              let mut pending = TEMP.lock().map_err(|_| error())?;
+              write_saved(path, token)?;
+              pending.take();
+              Ok(())
+          }
+
+          // Serialize retry with logout. A delayed retry cannot resurrect a signed-out session.
+          pub(super) fn persist_pending(path: &Path) -> bool {
+              let Ok(mut pending) = TEMP.lock() else { return false };
+              let Some(token) = pending.as_ref() else { return false };
+              if write_saved(path, token).is_err() { return false; }
+              pending.take();
+              true
+          }
+
+          fn write_saved(path: &Path, token: &str) -> io::Result<()> {
+              if !valid_token(token) {
+                  return Err(error());
+              }
+              // Check persistence using a fresh lookup, not the in-process key cache.
+              let dir = super::data_dir();
+              let marker = dir.join("secret-service-id");
+              if path.try_exists()? && !marker.try_exists()? { return Err(error()); }
+              let k = key(true)?;
+              let id = fs::read_to_string(marker)?;
+              if id.len() != 43 || !id.bytes().all(|b| b.is_ascii_alphanumeric() || b"-_".contains(&b))
+                  || lookup(&id)? != k { return Err(error()); }
+              let data = transform(token.as_bytes(), true, PURPOSE, &k[..])?;
+              let temp = path.with_extension(nonce()?);
+              let mut stream = fs::OpenOptions::new()
+                  .write(true)
+                  .create_new(true)
+                  .mode(0o600)
+                  .open(&temp)?;
+              let result = stream
+                  .write_all(&data)
+                  .and_then(|_| stream.sync_all())
+                  .and_then(|_| {
+                      if read_saved(&temp).as_deref() != Some(token) { return Err(error()); }
+                      fs::rename(&temp, path)
+                  });
+              if result.is_err() {
+                  let _ = fs::remove_file(temp);
+              }
+              if result.is_ok() {
+                  if let Ok(directory) = fs::File::open(&dir) { let _ = directory.sync_all(); }
+              }
+              result
+          }
+          #[test]
+          fn secret_service_authenticates_context_and_ciphertext() {
+              let key = [24; 32];
+              let mut sample = transform(b"synthetic-session", true, PURPOSE, &key).unwrap();
+              assert_eq!(
+                  transform(&sample, false, PURPOSE, &key).unwrap(),
+                  b"synthetic-session"
+              );
+              assert!(transform(&sample, false, b"Studio", &key).is_err());
+              sample[15] ^= 1;
+              assert!(transform(&sample, false, PURPOSE, &key).is_err());
+              assert!(transform(b"plaintext", false, PURPOSE, &key).is_err());
+          }
+          ASIS_PROBE_EOF
+          printf '%s  %s\n' 'ad92e79e7118571efbc8a92f6e3bf02b6fbae10c38d0c51b51d1710055d191b1' 'account222.rs' | sha256sum --strict --check
+
+      - name: Check locked test dependencies and the synthetic fixture
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/account-probe"
+          cat > Cargo.toml <<'ASIS_PROBE_EOF'
+          [package]
+          name = "asis-session-probe"
+          version = "2.2.2"
+          edition = "2021"
+          publish = false
+
+          [[bin]]
+          name = "asis-session-probe"
+          path = "main.rs"
+
+          [dependencies]
+          base64 = "=0.23.1"
+          ring = "=0.17.14"
+          zeroize = "=1.9.1"
+          ASIS_PROBE_EOF
+          printf '%s  %s\n' '67e3c8e76504586b56cfa28e6745491af24e51022bc5c6b785e958c6acc1c5cb' 'Cargo.toml' | sha256sum --strict --check
+          cat > Cargo.lock <<'ASIS_PROBE_EOF'
+          # This file is automatically @generated by Cargo.
+          # It is not intended for manual editing.
+          version = 4
+
+          [[package]]
+          name = "asis-session-probe"
+          version = "2.2.2"
+          dependencies = [
+           "base64",
+           "ring",
+           "zeroize",
+          ]
+
+          [[package]]
+          name = "base64"
+          version = "0.23.1"
+          source = "registry+https://github.com/rust-lang/crates.io-index"
+          checksum = "ac07cdecf99051d9a5238b80f35af32cdeba5b336e55d957b318b50137e18da5"
+
+          [[package]]
+          name = "cc"
+          version = "1.10.0"
+          source = "registry+https://github.com/rust-lang/crates.io-index"
+          checksum = "86e055fa6e3e40ad6187ba25b6855eeb635d5271f8e0f0e1e9a5826b8d75bea0"
+          dependencies = [
+           "find-msvc-tools",
+           "shlex",
+          ]
+
+          [[package]]
+          name = "cfg-if"
+          version = "1.0.5"
+          source = "registry+https://github.com/rust-lang/crates.io-index"
+          checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
+
+          [[package]]
+          name = "find-msvc-tools"
+          version = "0.1.15"
+          source = "registry+https://github.com/rust-lang/crates.io-index"
+          checksum = "1c66915cc5391097de7a2b0b972e8505aa33c0df401fd3a6811dbdb32881ba48"
+
+          [[package]]
+          name = "getrandom"
+          version = "0.2.17"
+          source = "registry+https://github.com/rust-lang/crates.io-index"
+          checksum = "ff2abc00be7fca6ebc474524697ae276ad847ad0a6b3faa4bcb027e9a4614ad0"
+          dependencies = [
+           "cfg-if",
+           "libc",
+           "wasi",
+          ]
+
+          [[package]]
+          name = "libc"
+          version = "0.2.191"
+          source = "registry+https://github.com/rust-lang/crates.io-index"
+          checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
+
+          [[package]]
+          name = "ring"
+          version = "0.17.14"
+          source = "registry+https://github.com/rust-lang/crates.io-index"
+          checksum = "a4689e6c2294d81e88dc6261c768b63bc4fcdb852be6d1352498b114f61383b7"
+          dependencies = [
+           "cc",
+           "cfg-if",
+           "getrandom",
+           "libc",
+           "untrusted",
+           "windows-sys",
+          ]
+
+          [[package]]
+          name = "shlex"
+          version = "2.0.1"
+          source = "registry+https://github.com/rust-lang/crates.io-index"
+          checksum = "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba"
+
+          [[package]]
+          name = "untrusted"
+          version = "0.9.0"
+          source = "registry+https://github.com/rust-lang/crates.io-index"
+          checksum = "8ecb6da28b8a351d773b68d5825ac39017e680750f980f3a1a85cd8dd28a47c1"
+
+          [[package]]
+          name = "wasi"
+          version = "0.11.1+wasi-snapshot-preview1"
+          source = "registry+https://github.com/rust-lang/crates.io-index"
+          checksum = "ccf3ec651a847eb01de73ccad15eb7d99f80485de043efb2f370cd654f4ea44b"
+
+          [[package]]
+          name = "windows-sys"
+          version = "0.52.0"
+          source = "registry+https://github.com/rust-lang/crates.io-index"
+          checksum = "282be5f36a8ce781fad8c8ae18fa3f9beff57ec1b52cb3de0789201425d9a33d"
+          dependencies = [
+           "windows-targets",
+          ]
+
+          [[package]]
+          name = "windows-targets"
+          version = "0.52.6"
+          source = "registry+https://github.com/rust-lang/crates.io-index"
+          checksum = "9b724f72796e036ab90c1021d4780d4d3d648aca59e491e6b98e725b84e99973"
+          dependencies = [
+           "windows_aarch64_gnullvm",
+           "windows_aarch64_msvc",
+           "windows_i686_gnu",
+           "windows_i686_gnullvm",
+           "windows_i686_msvc",
+           "windows_x86_64_gnu",
+           "windows_x86_64_gnullvm",
+           "windows_x86_64_msvc",
+          ]
+
+          [[package]]
+          name = "windows_aarch64_gnullvm"
+          version = "0.52.6"
+          source = "registry+https://github.com/rust-lang/crates.io-index"
+          checksum = "32a4622180e7a0ec044bb555404c800bc9fd9ec262ec147edd5989ccd0c02cd3"
+
+          [[package]]
+          name = "windows_aarch64_msvc"
+          version = "0.52.6"
+          source = "registry+https://github.com/rust-lang/crates.io-index"
+          checksum = "09ec2a7bb152e2252b53fa7803150007879548bc709c039df7627cabbd05d469"
+
+          [[package]]
+          name = "windows_i686_gnu"
+          version = "0.52.6"
+          source = "registry+https://github.com/rust-lang/crates.io-index"
+          checksum = "8e9b5ad5ab802e97eb8e295ac6720e509ee4c243f69d781394014ebfe8bbfa0b"
+
+          [[package]]
+          name = "windows_i686_gnullvm"
+          version = "0.52.6"
+          source = "registry+https://github.com/rust-lang/crates.io-index"
+          checksum = "0eee52d38c090b3caa76c563b86c3a4bd71ef1a819287c19d586d7334ae8ed66"
+
+          [[package]]
+          name = "windows_i686_msvc"
+          version = "0.52.6"
+          source = "registry+https://github.com/rust-lang/crates.io-index"
+          checksum = "240948bc05c5e7c6dabba28bf89d89ffce3e303022809e73deaefe4f6ec56c66"
+
+          [[package]]
+          name = "windows_x86_64_gnu"
+          version = "0.52.6"
+          source = "registry+https://github.com/rust-lang/crates.io-index"
+          checksum = "147a5c80aabfbf0c7d901cb5895d1de30ef2907eb21fbbab29ca94c5b08b1a78"
+
+          [[package]]
+          name = "windows_x86_64_gnullvm"
+          version = "0.52.6"
+          source = "registry+https://github.com/rust-lang/crates.io-index"
+          checksum = "24d5b23dc417412679681396f2b49f3de8c1473deb516bd34410872eff51ed0d"
+
+          [[package]]
+          name = "windows_x86_64_msvc"
+          version = "0.52.6"
+          source = "registry+https://github.com/rust-lang/crates.io-index"
+          checksum = "589f6da84c646204747d1270a2a5661ea66ed1cced2631d546fdfb155959f9ec"
+
+          [[package]]
+          name = "zeroize"
+          version = "1.9.1"
+          source = "registry+https://github.com/rust-lang/crates.io-index"
+          checksum = "e13084392c5e4bc371903e2935a5eaeed24905a7511356b883835e18a78f6879"
+          ASIS_PROBE_EOF
+          printf '%s  %s\n' 'd567daa92c40c2fd6e6234508cb4c4d3db058f2d32534e0966723ff249c4153f' 'Cargo.lock' | sha256sum --strict --check
+          cat > main.rs <<'ASIS_PROBE_EOF'
+          //! Start a new process for each save, load, or failed operation.
+          //! This binary accepts no credentials and works only inside the CI fixture.
+          use std::{env, fs, path::PathBuf, os::unix::fs::PermissionsExt};
+
+          fn data_dir() -> PathBuf {
+              let home = PathBuf::from(env::var_os("HOME").unwrap());
+              let root = PathBuf::from(env::var_os("XDG_DATA_HOME").unwrap());
+              assert!(home.is_absolute() && root == home.join("data"));
+              assert!(home.join("synthetic-only").is_file());
+              root.join("asis-music")
+          }
+
+          #[allow(dead_code)]
+          #[path = "account221.rs"]
+          mod old;
+          #[allow(dead_code)]
+          #[path = "account222.rs"]
+          mod new;
+
+          const FIRST: &str = "synthetic-asis-221-session-not-a-real-token";
+          const SECOND: &str = "synthetic-asis-222-session-not-a-real-token";
+
+          fn main() {
+              let dir = data_dir();
+              let path = dir.join("session.aead");
+              let marker = dir.join("secret-service-id");
+              let mode = env::args().nth(1).expect("operation");
+              match mode.as_str() {
+                  "old-save" => {
+                      assert!(!marker.exists() && !path.exists());
+                      old::save(&path, FIRST).expect("2.2.1 initial synthetic save");
+                  }
+                  "old-load" => assert!(old::load(&path).as_deref() == Some(FIRST)),
+                  "new-load" => assert!(new::load(&path).as_deref() == Some(FIRST)),
+                  "new-unavailable" => {
+                      assert!(new::load(&path).is_none(), "unexpected storage while service unreachable");
+                      assert!(new::save(&path, SECOND).is_err(), "write accepted without existing key");
+                  }
+                  "new-missing" => {
+                      assert!(path.is_file() && !marker.exists());
+                      assert!(new::load(&path).is_none());
+                      assert!(new::save(&path, SECOND).is_err());
+                      assert!(!marker.exists(), "replacement key created despite existing session");
+                      return;
+                  }
+                  "new-cached" | "new-cancel" | "new-retry" => {
+                      let bus = env::var_os("DBUS_SESSION_BUS_ADDRESS").unwrap();
+                      if mode == "new-cached" {
+                          assert!(new::load(&path).as_deref() == Some(FIRST));
+                      }
+                      let before = fs::read(&path).unwrap();
+                      env::set_var("DBUS_SESSION_BUS_ADDRESS", "unix:path=/nonexistent/asis-no-session-bus");
+                      assert!(new::save(&path, SECOND).is_err());
+                      if mode != "new-cached" {
+                          new::remember(SECOND.to_owned());
+                          assert!(new::session_only());
+                          assert!(!new::persist_pending(&path));
+                          assert!(new::session_only());
+                      }
+                      assert!(fs::read(&path).unwrap() == before);
+                      if mode == "new-cancel" {
+                          new::forget();
+                      }
+                      env::set_var("DBUS_SESSION_BUS_ADDRESS", bus);
+                      assert!(new::persist_pending(&path) == (mode == "new-retry"));
+                      assert!(!new::session_only());
+                      if mode != "new-retry" {
+                          assert!(fs::read(&path).unwrap() == before);
+                      }
+                  }
+                  "new-save" => new::save(&path, SECOND).expect("2.2.2 synthetic save"),
+                  "new-restart" => assert!(new::load(&path).as_deref() == Some(SECOND)),
+                  _ => panic!("unknown test operation"),
+              }
+              for file in [&marker, &path] {
+                  let stat = fs::symlink_metadata(file).unwrap();
+                  assert!(stat.is_file() && stat.permissions().mode() & 0o777 == 0o600);
+              }
+              let bytes = fs::read(&path).unwrap();
+              assert!(bytes.len() >= 28);
+              for item in [FIRST, SECOND] {
+                  assert!(!bytes.windows(item.len()).any(|w| w == item.as_bytes()));
+              }
+              println!("session step {mode} passed in PID {}", std::process::id());
+          }
+          ASIS_PROBE_EOF
+          printf '%s  %s\n' '843e2397a742bcfa496ec1b2dee600e0027890ce89ff121e03f5094e43a23fc1' 'main.rs' | sha256sum --strict --check
+          cat > session.sh <<'ASIS_PROBE_EOF'
+          #!/usr/bin/env bash
+          set -euo pipefail
+          umask 077
+          [[ "$(id -u)" != 0 && "$XDG_DATA_HOME" == "$HOME/data" && -f "$HOME/synthetic-only" ]]
+          [[ -n "$DBUS_SESSION_BUS_ADDRESS" && -z "${GH_TOKEN:-}" && -z "${GITHUB_TOKEN:-}" ]]
+          probe="$1"
+          export GNOME_KEYRING_CONTROL="$XDG_RUNTIME_DIR/keyring"
+          mkdir -m700 -p "$GNOME_KEYRING_CONTROL" "$XDG_DATA_HOME/keyrings"
+          # Initialize and unlock a new login collection owned only by this disposable HOME.
+          printf %s 'ASIS-ci-fake-collection-only' |
+            timeout 15s gnome-keyring-daemon --unlock --components=secrets \
+              --control-directory="$GNOME_KEYRING_CONTROL" >/dev/null
+          timeout 15s gnome-keyring-daemon --start --components=secrets \
+              --control-directory="$GNOME_KEYRING_CONTROL" >/dev/null
+          timeout 10s gdbus wait --session org.freedesktop.secrets
+          timeout 10s gdbus call --session --dest org.freedesktop.secrets \
+            --object-path /org/freedesktop/secrets --method org.freedesktop.Secret.Service.SetAlias \
+            default /org/freedesktop/secrets/collection/login >/dev/null
+          printf %s 'probe-only' | timeout 10s secret-tool store --label=ASIS-Probe fixture asis-probe
+          test "$(timeout 10s secret-tool lookup fixture asis-probe)" = probe-only
+          dir="$XDG_DATA_HOME/asis-music"
+          marker="$dir/secret-service-id"
+          payload="$dir/session.aead"
+          mkdir -m700 "$dir"
+          launch() { timeout 55s "$probe" "$1"; }
+          launch old-save
+          initial_id=$(cat "$marker")
+          [[ "$initial_id" =~ ^[A-Za-z0-9_-]{43}$ ]]
+          fingerprint() {
+            timeout 10s secret-tool lookup application asis-music id "$initial_id" | sha256sum
+          }
+          initial_key=$(fingerprint)
+          original=$(sha256sum "$payload")
+          same_key() {
+            test "$(cat "$marker")" = "$initial_id"
+            local current
+            current=$(fingerprint)
+            test "$current" = "$initial_key"
+          }
+          unchanged() {
+            same_key
+            test "$(sha256sum "$payload")" = "$original"
+          }
+          launch old-load
+          launch new-load
+          unchanged
+          DBUS_SESSION_BUS_ADDRESS="unix:path=$XDG_RUNTIME_DIR/missing-bus" launch new-unavailable
+          unchanged
+          launch new-load
+          # A lost marker must not result in generating a replacement for an existing session.
+          mv "$marker" "$dir/saved-marker"
+          launch new-missing
+          test ! -e "$marker"
+          mv "$dir/saved-marker" "$marker"
+          unchanged
+          launch new-cached
+          unchanged
+          launch new-cancel
+          unchanged
+          launch new-load
+          launch new-retry
+          same_key
+          launch new-restart
+          launch new-save
+          same_key
+          launch new-restart
+          echo '2.2.1 to 2.2.2: old session, service outage, missing marker, sign-out, retry and restart passed.'
+          ASIS_PROBE_EOF
+          printf '%s  %s\n' 'e4974b2528c890365d3d28ca6cee82303bf06ca29e25364d49076678321417a9' 'session.sh' | sha256sum --strict --check
+
+      - name: Compile the embedded modules without repository or release access
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/account-probe"
+          # The only downloads are checksum-pinned registry packages for this small probe.
+          cargo fetch --locked --target "$(rustc -vV | awk '/^host:/ {print $2}')"
+          cargo build --bin asis-session-probe --frozen
+          test -x target/debug/asis-session-probe
+
+      - name: Check a synthetic session in separate processes on a private D-Bus
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/account-probe"
+          umask 077
+          scratch="$(mktemp -d)"
+          mkdir -m700 "$scratch"/{runtime,config,data,cache,state}
+          touch "$scratch/synthetic-only"
+          timeout 220s env -i HOME="$scratch" USER="$(id -un)" LOGNAME="$(id -un)" LANG=C.UTF-8 \
+            XDG_RUNTIME_DIR="$scratch/runtime" XDG_CONFIG_HOME="$scratch/config" XDG_DATA_HOME="$scratch/data" \
+            XDG_CACHE_HOME="$scratch/cache" XDG_STATE_HOME="$scratch/state" PATH=/usr/bin:/bin \
+            dbus-run-session -- /bin/bash "$PWD/session.sh" "$PWD/target/debug/asis-session-probe"
