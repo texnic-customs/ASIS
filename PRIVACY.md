@@ -1,8 +1,8 @@
-# ASIS 2.3.0 · Данные и настройки
+# ASIS 2.4.0 · Данные и настройки
 
-Телефон 148 · Galaxy Watch 148 · Windows x64 и Linux x64/arm64 2.3.0 · 19.12.2026
+Android 2.4.0 (150) · Galaxy Watch 2.3.0 (148) · Windows x64 и Linux x64/arm64 2.4.0 · 19.12.2026
 
-[К проекту](README.md) · [Android](#android) · [Galaxy Watch](#watch) · [Windows](#windows) · [Linux](#linux) · [История изменений](#history) · [Выпуск 2.3.0](https://github.com/texnic-customs/ASIS/releases/tag/v2.3.0)
+[К проекту](README.md) · [Android](#android) · [Galaxy Watch](#watch) · [Windows](#windows) · [Linux](#linux) · [История изменений](#history) · [Выпуск 2.4.0](https://github.com/texnic-customs/ASIS/releases/tag/v2.4.0)
 
 ## Кто видит вашу запись
 
@@ -11,6 +11,15 @@
 **В личном плейлисте.** Если вы отдельно подтвердите [загрузку в Яндекс Музыку](#personal), Яндекс получит MP3 целиком, включая встроенные теги и картинки. После обработки запись можно слушать с других устройств в своём аккаунте.
 
 **В общей библиотеке.** Когда администратор нажимает «Опубликовать для всех» и подтверждает действие, запись попадает в [ASIS-Library на GitHub](https://github.com/texnic-customs/ASIS-Library). Скачать её может любой человек, даже без ASIS. Перед публикацией проверьте содержимое тегов и права на запись и изображение. Отзыв замены меняет действующий каталог. Файлы на GitHub и уже скачанные копии могут сохраниться.
+
+## Пульт компьютера по Wi-Fi в 2.4.0
+
+Для [подключения пульта](README.md#remote) компьютер показывает отдельный QR-код с локальным адресом и одноразовым кодом подключения. Он действует пять минут для одного телефона. На обоих устройствах нужен один аккаунт. Камера считывает код на телефоне. Кадры остаются на устройстве. После проверки адреса выберите режим подключения.
+
+- **«Только пульт».** По зашифрованному соединению в локальной сети через TCP 46271 компьютер передаёт телефону идентификатор трека, название, исполнителя, длительность, позицию, состояние воспроизведения, громкость и отметку «Нравится». Телефон отправляет команды плееру. Аудиофайлы, обложки и тексты не передаются. Отметка «Нравится» для трека из каталога меняется в вашем аккаунте.
+- **«Подключить и сверить библиотеку».** Дополнительно между устройствами в обе стороны передаются личные записи, обложки и тексты. При совпадении аудио приоритет у данных ПК. В этом режиме не требуется повторно сканировать QR-код.
+
+Пароль и токен Яндекса между телефоном и компьютером не передаются. Сворачивание панели оставляет пульт активным. Кнопка «Остановить обмен» прерывает передачу файлов. Чтобы завершить сеанс, нажмите «Отключить пульт». На компьютере доступна кнопка «Отключить телефон».
 
 ## Обмен с компьютером по QR
 
@@ -147,7 +156,7 @@ ASIS читает текст из буфера обмена после нажа�
 <a id="android"></a>
 ## Android
 
-[Android и Galaxy Watch, сборка 145](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.2.0) · [Скачать APK](https://github.com/texnic-customs/ASIS/releases/download/v2.2.0/ASIS-2.2.0.apk) · [APK часов](https://github.com/texnic-customs/ASIS/releases/download/v2.2.0/ASIS-Watch-2.2.0.apk)
+[Android 2.4.0, сборка 150](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.4.0) · [Скачать APK](https://github.com/texnic-customs/ASIS/releases/download/v2.4.0/ASIS-2.4.0.apk) · [Galaxy Watch 2.3.0, сборка 148](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.3.0) · [APK часов](https://github.com/texnic-customs/ASIS/releases/download/v2.3.0/ASIS-Watch-2.3.0.apk)
 
 ### Виджеты на телефоне
 
@@ -263,7 +272,7 @@ Vosk анализирует звук плеера локально, без ми�
 
 Чтобы реже повторять одну запись под разными ID, «Моя волна» проверяет локальную историю добавлений за семь суток. Для сопоставления копий используются ID и хеш пары «исполнитель и название». При обновлении с 1.1.5 для прошлых добавлений доступны только ID.
 
-[Код Windows 2.2.0](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.2.0) · [Скачать EXE](https://github.com/texnic-customs/ASIS/releases/download/v2.2.0/ASIS-2.2.0-Windows-x64.exe)
+[Код Windows 2.4.0](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.4.0) · [Скачать EXE](https://github.com/texnic-customs/ASIS/releases/download/v2.4.0/ASIS-2.4.0-Windows-x64.exe)
 
 ### Вход и хранение на компьютере
 
@@ -302,6 +311,8 @@ GitHub получает содержимое формы при открытии 
 
 <a id="linux"></a>
 ## Linux x64 и ARM64
+
+[Код Linux 2.4.0](https://github.com/texnic-customs/ASIS-Snapshots/tree/linux-v2.4.0) · [Пакеты и архитектуры](README.md#linux)
 
 ASIS использует каталоги XDG текущего пользователя для настроек, медиатеки и кэша. При стандартной конфигурации это подпапки asis-music в ~/.config, ~/.local/share, ~/.local/state и ~/.cache. Удаление пакета оставляет их на диске.
 
@@ -366,11 +377,11 @@ ASIS использует каталоги XDG текущего пользова
 <a id="licenses"></a>
 ## Исходники и лицензии
 
-[Android и Galaxy Watch, сборка 145](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.2.0) · [Windows 2.2.0](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.2.0)
+[Android](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.4.0) · [Galaxy Watch 2.3.0](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.3.0) · [Windows](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.4.0) · [Linux](https://github.com/texnic-customs/ASIS-Snapshots/tree/linux-v2.4.0)
 
 - В основе приложений [Tune для Android](https://github.com/tune-music/tune-android/tree/8fd189237fc5ca2054a7b52f5c9867e7dbd4e16a) и [Tune Native](https://github.com/tune-music/tune-native).
-- Код ASIS распространяется по GNU GPL v3. [Лицензия Android и Galaxy Watch](https://github.com/texnic-customs/ASIS-Snapshots/blob/v2.2.0/LICENSE) · [Лицензия Windows](https://github.com/texnic-customs/ASIS-Snapshots/blob/windows-v2.2.0/LICENSE)
-- Лицензии шрифтов Onest и Unbounded. [Android и Galaxy Watch](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.2.0/app/src/main/assets/fonts) · [Windows](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.2.0/assets/fonts)
+- Код ASIS распространяется по GNU GPL v3. [Android](https://github.com/texnic-customs/ASIS-Snapshots/blob/v2.4.0/LICENSE) · [Galaxy Watch](https://github.com/texnic-customs/ASIS-Snapshots/blob/v2.3.0/LICENSE) · [Windows](https://github.com/texnic-customs/ASIS-Snapshots/blob/windows-v2.4.0/LICENSE) · [Linux](https://github.com/texnic-customs/ASIS-Snapshots/blob/linux-v2.4.0/LICENSE)
+- Лицензии шрифтов Onest и Unbounded. [Android](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.4.0/app/src/main/assets/fonts) · [Galaxy Watch](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.3.0/app/src/main/assets/fonts) · [Windows](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.4.0/assets/fonts) · [Linux](https://github.com/texnic-customs/ASIS-Snapshots/tree/linux-v2.4.0/assets/fonts)
 - [Vosk Android](https://github.com/alphacep/vosk-api) и [малые модели русского и английского языков](https://alphacephei.com/vosk/models) распространяются по лицензии [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0).
 - Каталоги записей предоставляют [F_ckCensor](https://github.com/S4YN3X/F_ckCensor), [FkCensorData](https://github.com/fcensor-data/FkCensorData), [Tune Catalog](https://github.com/tune-music/tune-catalog-data).
 
