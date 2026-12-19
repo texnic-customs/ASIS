@@ -8,13 +8,20 @@ ASIS работает отдельно от официального клиен�
 
 | Где слушать | Файл | Установка |
 | --- | --- | --- |
-| Телефон, планшет или магнитола с Android 8+ · 2.4.0 | [**APK для Android**](https://github.com/texnic-customs/ASIS/releases/download/v2.4.0/ASIS-2.4.0.apk) | [Установить и войти](#install) |
+| Телефон, планшет или магнитола с Android 8+ · 2.4.1 | [**APK для Android**](https://github.com/texnic-customs/ASIS/releases/download/v2.4.1/ASIS-2.4.1.apk) | [Установить и войти](#install) |
 | Windows x64 · 2.4.0 | [**EXE для компьютера**](https://github.com/texnic-customs/ASIS/releases/download/v2.4.0/ASIS-2.4.0-Windows-x64.exe) | [Запустить из папки](#windows) |
 | Galaxy Watch с Wear OS · 2.3.0 | [**APK для часов**](https://github.com/texnic-customs/ASIS/releases/download/v2.3.0/ASIS-Watch-2.3.0.apk) | [Передать через WearPlay](#watch) |
 | Linux x64 · 2.4.0 | [AppImage](https://github.com/texnic-customs/ASIS/releases/download/v2.4.0/ASIS-2.4.0-Linux-x64.AppImage) · [DEB](https://github.com/texnic-customs/ASIS/releases/download/v2.4.0/ASIS-2.4.0-Linux-x64.deb) · [RPM](https://github.com/texnic-customs/ASIS/releases/download/v2.4.0/ASIS-2.4.0-Linux-x64.rpm) · [tar.gz](https://github.com/texnic-customs/ASIS/releases/download/v2.4.0/ASIS-2.4.0-Linux-x64.tar.gz) | [Установка и зависимости](https://github.com/texnic-customs/ASIS-Snapshots/blob/linux-v2.4.0/linux/README.md) |
 | Linux arm64 · 2.4.0 | [AppImage](https://github.com/texnic-customs/ASIS/releases/download/v2.4.0/ASIS-2.4.0-Linux-arm64.AppImage) · [DEB](https://github.com/texnic-customs/ASIS/releases/download/v2.4.0/ASIS-2.4.0-Linux-arm64.deb) · [RPM](https://github.com/texnic-customs/ASIS/releases/download/v2.4.0/ASIS-2.4.0-Linux-arm64.rpm) · [tar.gz](https://github.com/texnic-customs/ASIS/releases/download/v2.4.0/ASIS-2.4.0-Linux-arm64.tar.gz) | [Установка и зависимости](https://github.com/texnic-customs/ASIS-Snapshots/blob/linux-v2.4.0/linux/README.md) |
 
-[История изменений](CHANGELOG.md) · [Все выпуски](https://github.com/texnic-customs/ASIS/releases) · [Контрольные суммы 2.4.0](https://github.com/texnic-customs/ASIS/releases/download/v2.4.0/ASIS-2.4.0-SHA256.txt) · [Подпись списка](https://github.com/texnic-customs/ASIS/releases/download/v2.4.0/ASIS-2.4.0-SHA256.txt.sig) · [Как используются данные](PRIVACY.md)
+[История изменений](CHANGELOG.md) · [Все выпуски](https://github.com/texnic-customs/ASIS/releases) · [SHA-256 Android 2.4.1](https://github.com/texnic-customs/ASIS/releases/download/v2.4.1/ASIS-2.4.1-SHA256.txt) · [Подпись Android](https://github.com/texnic-customs/ASIS/releases/download/v2.4.1/ASIS-2.4.1-SHA256.txt.sig) · [Контрольные суммы 2.4.0](https://github.com/texnic-customs/ASIS/releases/download/v2.4.0/ASIS-2.4.0-SHA256.txt) · [Подпись списка](https://github.com/texnic-customs/ASIS/releases/download/v2.4.0/ASIS-2.4.0-SHA256.txt.sig) · [Как используются данные](PRIVACY.md)
+
+## 2.4.1 · Профили SQ на Android и магнитолах
+
+- **Профили на магнитоле.** Если Android не сообщает аудиовыход, выберите «Вся сцена», «Водитель» или «Пассажир» и нажмите «Сохранить на устройстве». После перезапуска ASIS восстановит выбранный профиль.
+- **Сдвиг LC и RC.** В центре каждой шкалы 0%. Цветная линия показывает сдвиг от центра, а над шкалой видны направление и процент. Кнопки «Левее» и «Правее» меняют значение на 1%. Сброс одного образа сохраняет положение второго.
+
+Все неопознанные выходы одного аккаунта на этом устройстве используют общие три профиля. У распознанных выходов свои настройки.
 
 ## Что нового в 2.4.0
 
@@ -66,7 +73,7 @@ ASIS работает отдельно от официального клиен�
 <a id="remote"></a>
 ## Управлять компьютером с телефона
 
-1. Обновите ASIS на Android и компьютере до 2.4.0. Подключите устройства к одной локальной сети и войдите в один аккаунт.
+1. Установите ASIS 2.4.0 или новее на Android и компьютере. Подключите устройства к одной локальной сети и войдите в один аккаунт.
 2. На Windows или Linux откройте «Настройки → Основные → Пульт телефона по Wi-Fi». Нажмите **«Показать QR-код пульта»**.
 3. На Android откройте «Настройки → Устройства → Пульт компьютера», нажмите **«Сканировать QR-код пульта»** и сверьте адрес с экраном ПК.
 4. Выберите **«Только пульт»**, чтобы управлять плеером без передачи файлов. Если хотите заодно перенести личные песни, нажмите **«Подключить и сверить библиотеку»**. Обмен идёт в обе стороны в фоне. При совпадении аудио название, обложка и текст берутся с ПК.
@@ -200,4 +207,4 @@ QR-код пульта действует пять минут и подходи�
 
 На снимках показаны тестовые подборки, реальные треки и локальные обложки. Музыка в комплект приложения не входит.
 
-Спасибо авторам Tune и участникам открытых каталогов. [Лицензии и благодарности](PRIVACY.md#licenses) · [Android](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.4.0) · [Galaxy Watch 2.3.0](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.3.0) · [Windows](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.4.0) · [Linux](https://github.com/texnic-customs/ASIS-Snapshots/tree/linux-v2.4.0)
+Спасибо авторам Tune и участникам открытых каталогов. [Лицензии и благодарности](PRIVACY.md#licenses) · [Android](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.4.1) · [Galaxy Watch 2.3.0](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.3.0) · [Windows](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.4.0) · [Linux](https://github.com/texnic-customs/ASIS-Snapshots/tree/linux-v2.4.0)
