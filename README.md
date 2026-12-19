@@ -8,20 +8,20 @@ ASIS работает отдельно от официального клиен�
 
 | Где слушать | Файл | Установка |
 | --- | --- | --- |
-| Телефон, планшет или магнитола с Android 8+ · 2.4.4 | [**APK для Android**](https://github.com/texnic-customs/ASIS/releases/download/v2.4.4/ASIS-2.4.4.apk) | [Установить и войти](#install) |
-| Windows x64 · 2.4.0 | [**EXE для компьютера**](https://github.com/texnic-customs/ASIS/releases/download/v2.4.0/ASIS-2.4.0-Windows-x64.exe) | [Запустить из папки](#windows) |
-| Galaxy Watch с Wear OS · 2.3.0 | [**APK для часов**](https://github.com/texnic-customs/ASIS/releases/download/v2.3.0/ASIS-Watch-2.3.0.apk) | [Передать через WearPlay](#watch) |
-| Linux x64 · 2.4.0 | [AppImage](https://github.com/texnic-customs/ASIS/releases/download/v2.4.0/ASIS-2.4.0-Linux-x64.AppImage) · [DEB](https://github.com/texnic-customs/ASIS/releases/download/v2.4.0/ASIS-2.4.0-Linux-x64.deb) · [RPM](https://github.com/texnic-customs/ASIS/releases/download/v2.4.0/ASIS-2.4.0-Linux-x64.rpm) · [tar.gz](https://github.com/texnic-customs/ASIS/releases/download/v2.4.0/ASIS-2.4.0-Linux-x64.tar.gz) | [Установка и зависимости](https://github.com/texnic-customs/ASIS-Snapshots/blob/linux-v2.4.0/linux/README.md) |
-| Linux arm64 · 2.4.0 | [AppImage](https://github.com/texnic-customs/ASIS/releases/download/v2.4.0/ASIS-2.4.0-Linux-arm64.AppImage) · [DEB](https://github.com/texnic-customs/ASIS/releases/download/v2.4.0/ASIS-2.4.0-Linux-arm64.deb) · [RPM](https://github.com/texnic-customs/ASIS/releases/download/v2.4.0/ASIS-2.4.0-Linux-arm64.rpm) · [tar.gz](https://github.com/texnic-customs/ASIS/releases/download/v2.4.0/ASIS-2.4.0-Linux-arm64.tar.gz) | [Установка и зависимости](https://github.com/texnic-customs/ASIS-Snapshots/blob/linux-v2.4.0/linux/README.md) |
+| Телефон, планшет или магнитола с Android 8+ · 2.4.5 | [**APK для Android**](https://github.com/texnic-customs/ASIS/releases/download/v2.4.5/ASIS-2.4.5.apk) | [Установить и войти](#install) |
+| Windows x64 · 2.4.5 | [**EXE для компьютера**](https://github.com/texnic-customs/ASIS/releases/download/v2.4.5/ASIS-2.4.5-Windows-x64.exe) | [Запустить из папки](#windows) |
+| Galaxy Watch с Wear OS · 2.4.5 | [**APK для часов**](https://github.com/texnic-customs/ASIS/releases/download/v2.4.5/ASIS-Watch-2.4.5.apk) | [Передать через WearPlay](#watch) |
+| Linux x64 · 2.4.5 | [AppImage](https://github.com/texnic-customs/ASIS/releases/download/v2.4.5/ASIS-2.4.5-Linux-x64.AppImage) · [DEB](https://github.com/texnic-customs/ASIS/releases/download/v2.4.5/ASIS-2.4.5-Linux-x64.deb) · [RPM](https://github.com/texnic-customs/ASIS/releases/download/v2.4.5/ASIS-2.4.5-Linux-x64.rpm) · [tar.gz](https://github.com/texnic-customs/ASIS/releases/download/v2.4.5/ASIS-2.4.5-Linux-x64.tar.gz) | [Установка и зависимости](https://github.com/texnic-customs/ASIS-Snapshots/blob/linux-v2.4.5/linux/README.md) |
+| Linux arm64 · 2.4.5 | [AppImage](https://github.com/texnic-customs/ASIS/releases/download/v2.4.5/ASIS-2.4.5-Linux-arm64.AppImage) · [DEB](https://github.com/texnic-customs/ASIS/releases/download/v2.4.5/ASIS-2.4.5-Linux-arm64.deb) · [RPM](https://github.com/texnic-customs/ASIS/releases/download/v2.4.5/ASIS-2.4.5-Linux-arm64.rpm) · [tar.gz](https://github.com/texnic-customs/ASIS/releases/download/v2.4.5/ASIS-2.4.5-Linux-arm64.tar.gz) | [Установка и зависимости](https://github.com/texnic-customs/ASIS-Snapshots/blob/linux-v2.4.5/linux/README.md) |
 
-[История изменений](CHANGELOG.md) · [Все выпуски](https://github.com/texnic-customs/ASIS/releases) · [SHA-256 Android 2.4.4](https://github.com/texnic-customs/ASIS/releases/download/v2.4.4/ASIS-2.4.4-SHA256.txt) · [Подпись Android](https://github.com/texnic-customs/ASIS/releases/download/v2.4.4/ASIS-2.4.4-SHA256.txt.sig) · [Контрольные суммы 2.4.0](https://github.com/texnic-customs/ASIS/releases/download/v2.4.0/ASIS-2.4.0-SHA256.txt) · [Подпись списка](https://github.com/texnic-customs/ASIS/releases/download/v2.4.0/ASIS-2.4.0-SHA256.txt.sig) · [Как используются данные](PRIVACY.md)
+[История изменений](CHANGELOG.md) · [Все выпуски](https://github.com/texnic-customs/ASIS/releases) · [SHA-256](https://github.com/texnic-customs/ASIS/releases/download/v2.4.5/ASIS-2.4.5-SHA256.txt) · [Подпись списка](https://github.com/texnic-customs/ASIS/releases/download/v2.4.5/ASIS-2.4.5-SHA256.txt.sig) · [Как используются данные](PRIVACY.md)
 
-## 2.4.4 · Музыка в Android Auto
+## 2.4.5 · Моя волна после песни
 
-- **Главная.** «Продолжить» возвращает к текущей песне с сохранённой позиции. Рядом можно запустить «Мою волну» или микс любимых треков. Ниже видны последние прослушивания.
-- **Коллекция и плейлисты.** Открывайте альбомы, исполнителей и любимые треки. Свои и сохранённые плейлисты собраны в отдельной вкладке.
-- **Офлайн.** Включите скачанные песни, личные записи или перемешайте всю музыку на устройстве.
-- **Голосом.** Попробуйте сказать «Включи мою волну», «Перемешай любимые» или «Включи мои записи».
+- **Android, Windows и Linux.** Выберите «Волна по треку» у песни, которая сейчас играет. Она доиграет до конца, а следом начнутся рекомендации. Чтобы перейти к ним раньше, нажмите «Вперёд».
+- **Android.** В настройках звука под «Плавно при переключении» появился переключатель «Назад» начинает трек заново. Включите его, чтобы одним нажатием возвращаться к началу песни, а двумя быстрыми переходить к предыдущей. По умолчанию кнопка работает как раньше.
+- **QR-коды на телефоне.** В сканере для пульта и обмена библиотекой появились рамка и подсказки. Перед подключением вы сможете проверить адрес ПК.
+- **Galaxy Watch.** В режиме сенсорного безеля начните движение сверху для громкости или снизу для перемотки. ASIS лучше сохраняет выбранное действие, когда часы передают вращение вместо касаний.
 
 ## Что нового в 2.4.0
 
@@ -157,7 +157,7 @@ QR-код пульта действует пять минут и подходи�
 
 Сохраните EXE в папку с правом записи. Установщик не нужен. У файла нет цифровой подписи издателя. Перед запуском сверьте SHA-256 по ссылке вверху. Для входа через Яндекс нужен Microsoft Edge WebView2.
 
-Если в 2.2.0 список настроек перескакивает наверх, закройте ASIS и запустите [новый EXE](https://github.com/texnic-customs/ASIS/releases/download/v2.4.0/ASIS-2.4.0-Windows-x64.exe). Для постоянного ярлыка откройте настройки, найдите «Обновления» и выберите **«Создать ASIS.exe для закрепления»**. Закрепите полученный файл на панели задач.
+Если в 2.2.0 список настроек перескакивает наверх, закройте ASIS и запустите [новый EXE](https://github.com/texnic-customs/ASIS/releases/download/v2.4.5/ASIS-2.4.5-Windows-x64.exe). Для постоянного ярлыка откройте настройки, найдите «Обновления» и выберите **«Создать ASIS.exe для закрепления»**. Закрепите полученный файл на панели задач.
 
 ![Главная страница ASIS на Windows с треком «СЕЙЧАС» и подборками справа](docs/2.0.2/wave.png)
 
@@ -175,7 +175,7 @@ QR-код пульта действует пять минут и подходи�
 <a id="watch"></a>
 ### Galaxy Watch
 
-Для Wear OS актуальна **версия 2.3.0**. Если она уже установлена, обновлять часы не нужно. Для новой установки используйте [APK для часов](https://github.com/texnic-customs/ASIS/releases/download/v2.3.0/ASIS-Watch-2.3.0.apk) и [контрольные суммы 2.3.0](https://github.com/texnic-customs/ASIS/releases/download/v2.3.0/ASIS-2.3.0-SHA256.txt).
+Для Wear OS используйте [APK для часов](https://github.com/texnic-customs/ASIS/releases/download/v2.4.5/ASIS-Watch-2.4.5.apk).
 
 <img align="right" src="docs/2.0.0/watch.png" width="170" alt="Круглый плеер Galaxy Watch с лентой">
 
@@ -207,4 +207,4 @@ QR-код пульта действует пять минут и подходи�
 
 На снимках показаны тестовые подборки, реальные треки и локальные обложки. Музыка в комплект приложения не входит.
 
-Спасибо авторам Tune и участникам открытых каталогов. [Лицензии и благодарности](PRIVACY.md#licenses) · [Android](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.4.4) · [Galaxy Watch 2.3.0](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.3.0) · [Windows](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.4.0) · [Linux](https://github.com/texnic-customs/ASIS-Snapshots/tree/linux-v2.4.0)
+Спасибо авторам Tune и участникам открытых каталогов. [Лицензии и благодарности](PRIVACY.md#licenses) · [Android](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.4.5) · [Galaxy Watch 2.4.5](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.4.5) · [Windows](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.4.5) · [Linux](https://github.com/texnic-customs/ASIS-Snapshots/tree/linux-v2.4.5)
