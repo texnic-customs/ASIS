@@ -8,20 +8,20 @@ ASIS работает отдельно от официального клиен�
 
 | Где слушать | Файл | Установка |
 | --- | --- | --- |
-| Телефон, планшет или магнитола с Android 8+ · 2.4.1 | [**APK для Android**](https://github.com/texnic-customs/ASIS/releases/download/v2.4.1/ASIS-2.4.1.apk) | [Установить и войти](#install) |
+| Телефон, планшет или магнитола с Android 8+ · 2.4.2 | [**APK для Android**](https://github.com/texnic-customs/ASIS/releases/download/v2.4.2/ASIS-2.4.2.apk) | [Установить и войти](#install) |
 | Windows x64 · 2.4.0 | [**EXE для компьютера**](https://github.com/texnic-customs/ASIS/releases/download/v2.4.0/ASIS-2.4.0-Windows-x64.exe) | [Запустить из папки](#windows) |
 | Galaxy Watch с Wear OS · 2.3.0 | [**APK для часов**](https://github.com/texnic-customs/ASIS/releases/download/v2.3.0/ASIS-Watch-2.3.0.apk) | [Передать через WearPlay](#watch) |
 | Linux x64 · 2.4.0 | [AppImage](https://github.com/texnic-customs/ASIS/releases/download/v2.4.0/ASIS-2.4.0-Linux-x64.AppImage) · [DEB](https://github.com/texnic-customs/ASIS/releases/download/v2.4.0/ASIS-2.4.0-Linux-x64.deb) · [RPM](https://github.com/texnic-customs/ASIS/releases/download/v2.4.0/ASIS-2.4.0-Linux-x64.rpm) · [tar.gz](https://github.com/texnic-customs/ASIS/releases/download/v2.4.0/ASIS-2.4.0-Linux-x64.tar.gz) | [Установка и зависимости](https://github.com/texnic-customs/ASIS-Snapshots/blob/linux-v2.4.0/linux/README.md) |
 | Linux arm64 · 2.4.0 | [AppImage](https://github.com/texnic-customs/ASIS/releases/download/v2.4.0/ASIS-2.4.0-Linux-arm64.AppImage) · [DEB](https://github.com/texnic-customs/ASIS/releases/download/v2.4.0/ASIS-2.4.0-Linux-arm64.deb) · [RPM](https://github.com/texnic-customs/ASIS/releases/download/v2.4.0/ASIS-2.4.0-Linux-arm64.rpm) · [tar.gz](https://github.com/texnic-customs/ASIS/releases/download/v2.4.0/ASIS-2.4.0-Linux-arm64.tar.gz) | [Установка и зависимости](https://github.com/texnic-customs/ASIS-Snapshots/blob/linux-v2.4.0/linux/README.md) |
 
-[История изменений](CHANGELOG.md) · [Все выпуски](https://github.com/texnic-customs/ASIS/releases) · [SHA-256 Android 2.4.1](https://github.com/texnic-customs/ASIS/releases/download/v2.4.1/ASIS-2.4.1-SHA256.txt) · [Подпись Android](https://github.com/texnic-customs/ASIS/releases/download/v2.4.1/ASIS-2.4.1-SHA256.txt.sig) · [Контрольные суммы 2.4.0](https://github.com/texnic-customs/ASIS/releases/download/v2.4.0/ASIS-2.4.0-SHA256.txt) · [Подпись списка](https://github.com/texnic-customs/ASIS/releases/download/v2.4.0/ASIS-2.4.0-SHA256.txt.sig) · [Как используются данные](PRIVACY.md)
+[История изменений](CHANGELOG.md) · [Все выпуски](https://github.com/texnic-customs/ASIS/releases) · [SHA-256 Android 2.4.2](https://github.com/texnic-customs/ASIS/releases/download/v2.4.2/ASIS-2.4.2-SHA256.txt) · [Подпись Android](https://github.com/texnic-customs/ASIS/releases/download/v2.4.2/ASIS-2.4.2-SHA256.txt.sig) · [Контрольные суммы 2.4.0](https://github.com/texnic-customs/ASIS/releases/download/v2.4.0/ASIS-2.4.0-SHA256.txt) · [Подпись списка](https://github.com/texnic-customs/ASIS/releases/download/v2.4.0/ASIS-2.4.0-SHA256.txt.sig) · [Как используются данные](PRIVACY.md)
 
-## 2.4.1 · Профили SQ на Android и магнитолах
+## 2.4.2 · SQ Studio для Android и магнитол
 
-- **Профили на магнитоле.** Если Android не сообщает аудиовыход, выберите «Вся сцена», «Водитель» или «Пассажир» и нажмите «Сохранить на устройстве». После перезапуска ASIS восстановит выбранный профиль.
-- **Сдвиг LC и RC.** В центре каждой шкалы 0%. Цветная линия показывает сдвиг от центра, а над шкалой видны направление и процент. Кнопки «Левее» и «Правее» меняют значение на 1%. Сброс одного образа сохраняет положение второго.
-
-Все неопознанные выходы одного аккаунта на этом устройстве используют общие три профиля. У распознанных выходов свои настройки.
+- **Сцена перед глазами.** Двигайте LC или RC и следите за метками на схеме. На широком экране регулировки находятся справа. Кнопка сохранения остаётся сверху на всех пяти вкладках.
+- **Больше хода.** Короткие риски отмечают прежние 100%. За ними можно продолжить до 300% с шагом 1%. Сохранённые значения звучат как раньше. Точность разделения образов зависит от записи.
+- **Профили.** Если хотя бы в одном профиле есть коррекция, в плеере можно переключаться между тремя профилями, даже выбрав нейтральный.
+- **Плеер магнитолы.** Обложка стала крупнее, когда для неё хватает места. На телефоне размер прежний.
 
 ## Что нового в 2.4.0
 
@@ -207,4 +207,4 @@ QR-код пульта действует пять минут и подходи�
 
 На снимках показаны тестовые подборки, реальные треки и локальные обложки. Музыка в комплект приложения не входит.
 
-Спасибо авторам Tune и участникам открытых каталогов. [Лицензии и благодарности](PRIVACY.md#licenses) · [Android](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.4.1) · [Galaxy Watch 2.3.0](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.3.0) · [Windows](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.4.0) · [Linux](https://github.com/texnic-customs/ASIS-Snapshots/tree/linux-v2.4.0)
+Спасибо авторам Tune и участникам открытых каталогов. [Лицензии и благодарности](PRIVACY.md#licenses) · [Android](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.4.2) · [Galaxy Watch 2.3.0](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.3.0) · [Windows](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.4.0) · [Linux](https://github.com/texnic-customs/ASIS-Snapshots/tree/linux-v2.4.0)
