@@ -4,17 +4,22 @@
 
 ASIS работает отдельно от официального клиента. Каталог зависит от подписки и региона.
 
-## Скачать ASIS 2.2.1
+## Скачать ASIS
 
 | Где слушать | Файл | Установка |
 | --- | --- | --- |
-| Телефон, планшет или магнитола с Android 8+ | [**APK для Android**](https://github.com/texnic-customs/ASIS/releases/download/v2.2.1/ASIS-2.2.1.apk) | [Установить и войти](#install) |
-| Windows x64 | [**EXE для компьютера**](https://github.com/texnic-customs/ASIS/releases/download/v2.2.1/ASIS-2.2.1-Windows-x64.exe) | [Запустить из папки](#windows) |
-| Galaxy Watch с Wear OS | [**APK для часов**](https://github.com/texnic-customs/ASIS/releases/download/v2.2.1/ASIS-Watch-2.2.1.apk) | [Передать через WearPlay](#watch) |
-| Linux x64 | [AppImage](https://github.com/texnic-customs/ASIS/releases/download/v2.2.1/ASIS-2.2.1-Linux-x64.AppImage) · [DEB](https://github.com/texnic-customs/ASIS/releases/download/v2.2.1/ASIS-2.2.1-Linux-x64.deb) · [RPM](https://github.com/texnic-customs/ASIS/releases/download/v2.2.1/ASIS-2.2.1-Linux-x64.rpm) · [tar.gz](https://github.com/texnic-customs/ASIS/releases/download/v2.2.1/ASIS-2.2.1-Linux-x64.tar.gz) | [Установка и зависимости](https://github.com/texnic-customs/ASIS-Snapshots/blob/windows-v2.2.1/linux/README.md) |
-| Linux arm64 | [AppImage](https://github.com/texnic-customs/ASIS/releases/download/v2.2.1/ASIS-2.2.1-Linux-arm64.AppImage) · [DEB](https://github.com/texnic-customs/ASIS/releases/download/v2.2.1/ASIS-2.2.1-Linux-arm64.deb) · [RPM](https://github.com/texnic-customs/ASIS/releases/download/v2.2.1/ASIS-2.2.1-Linux-arm64.rpm) · [tar.gz](https://github.com/texnic-customs/ASIS/releases/download/v2.2.1/ASIS-2.2.1-Linux-arm64.tar.gz) | [Установка и зависимости](https://github.com/texnic-customs/ASIS-Snapshots/blob/windows-v2.2.1/linux/README.md) |
+| Телефон, планшет или магнитола с Android 8+ · 2.2.1 | [**APK для Android**](https://github.com/texnic-customs/ASIS/releases/download/v2.2.1/ASIS-2.2.1.apk) | [Установить и войти](#install) |
+| Windows x64 · 2.2.1 | [**EXE для компьютера**](https://github.com/texnic-customs/ASIS/releases/download/v2.2.1/ASIS-2.2.1-Windows-x64.exe) | [Запустить из папки](#windows) |
+| Galaxy Watch с Wear OS · 2.2.2 | [**APK для часов**](https://github.com/texnic-customs/ASIS/releases/download/v2.2.2/ASIS-Watch-2.2.2.apk) | [Передать через WearPlay](#watch) |
+| Linux x64 · 2.2.2 | [AppImage](https://github.com/texnic-customs/ASIS/releases/download/v2.2.2/ASIS-2.2.2-Linux-x64.AppImage) · [DEB](https://github.com/texnic-customs/ASIS/releases/download/v2.2.2/ASIS-2.2.2-Linux-x64.deb) · [RPM](https://github.com/texnic-customs/ASIS/releases/download/v2.2.2/ASIS-2.2.2-Linux-x64.rpm) · [tar.gz](https://github.com/texnic-customs/ASIS/releases/download/v2.2.2/ASIS-2.2.2-Linux-x64.tar.gz) | [Установка и зависимости](https://github.com/texnic-customs/ASIS-Snapshots/blob/linux-v2.2.2/linux/README.md) |
+| Linux arm64 · 2.2.2 | [AppImage](https://github.com/texnic-customs/ASIS/releases/download/v2.2.2/ASIS-2.2.2-Linux-arm64.AppImage) · [DEB](https://github.com/texnic-customs/ASIS/releases/download/v2.2.2/ASIS-2.2.2-Linux-arm64.deb) · [RPM](https://github.com/texnic-customs/ASIS/releases/download/v2.2.2/ASIS-2.2.2-Linux-arm64.rpm) · [tar.gz](https://github.com/texnic-customs/ASIS/releases/download/v2.2.2/ASIS-2.2.2-Linux-arm64.tar.gz) | [Установка и зависимости](https://github.com/texnic-customs/ASIS-Snapshots/blob/linux-v2.2.2/linux/README.md) |
 
-[История изменений](CHANGELOG.md) · [Выпуски на GitHub](https://github.com/texnic-customs/ASIS/releases) · [Контрольные суммы SHA-256](https://github.com/texnic-customs/ASIS/releases/download/v2.2.1/ASIS-2.2.1-SHA256.txt) · [Как используются данные](PRIVACY.md)
+[История изменений](CHANGELOG.md) · [Выпуски на GitHub](https://github.com/texnic-customs/ASIS/releases) · [SHA-256 для часов и Linux](https://github.com/texnic-customs/ASIS/releases/download/v2.2.2/ASIS-2.2.2-SHA256.txt) · [SHA-256 для Android и Windows](https://github.com/texnic-customs/ASIS/releases/download/v2.2.1/ASIS-2.2.1-SHA256.txt) · [Как используются данные](PRIVACY.md)
+
+## 2.2.2 для Galaxy Watch и Linux
+
+- **Galaxy Watch.** При вращении по краю экрана видно активную дугу и значение. В настройках безеля появились три уровня чувствительности. Точка начала жеста определяет действие до отрыва пальца.
+- **Linux.** При закрытой связке ключей можно восстановить вход после её разблокировки. Если сеанс временный, ASIS показывает кнопку «Сохранить вход». Ошибка отдельного запроса больше не удаляет сеанс без проверки аккаунта.
 
 ## Что нового в 2.2.1
 
@@ -139,9 +144,11 @@ ASIS работает отдельно от официального клиен�
 <a id="linux"></a>
 ### Linux
 
-Для Ubuntu скачайте DEB своей архитектуры. Если у вас Fedora, выберите RPM. Для запуска из папки подойдут AppImage и tar.gz. Проверьте [зависимости и настройку звука](https://github.com/texnic-customs/ASIS-Snapshots/blob/windows-v2.2.1/linux/README.md). Для продолжения воспроизведения сверните окно. Закрытие окна завершает работу клиента.
+Для Ubuntu скачайте DEB своей архитектуры. Если у вас Fedora, выберите RPM. Для запуска из папки подойдут AppImage и tar.gz. Проверьте [зависимости и настройку звука](https://github.com/texnic-customs/ASIS-Snapshots/blob/linux-v2.2.2/linux/README.md). Для продолжения воспроизведения сверните окно. Закрытие окна завершает работу клиента.
 
-[Проверка 2.2.1 в GitHub Actions](https://github.com/texnic-customs/ASIS/actions/runs/50413666509) охватывает запуск всех четырёх форматов на Ubuntu 24.04 для x64 и ARM64. В тесте DEB проверена смена двух виртуальных выходов. RPM устанавливался в отдельный каталог с зависимостями Ubuntu. Проверка на Fedora и с физической Bluetooth-гарнитурой пока не проводилась.
+Вход сохраняется через Secret Service. Если связка ключей была заблокирована, разблокируйте её и нажмите «Восстановить вход». Если Яндекс уже открыт, выберите «Настройки → Аккаунт → Сохранить вход». Не удаляйте папку с профилем при обновлении.
+
+[Проверка 2.2.2 в GitHub Actions](https://github.com/texnic-customs/ASIS/actions/runs/50416936088) охватывает запуск всех четырёх форматов на Ubuntu 24.04 для x64 и ARM64. В тесте DEB проверена смена двух виртуальных выходов. RPM устанавливался в отдельный каталог с зависимостями Ubuntu. Проверка на Fedora и с физической Bluetooth-гарнитурой пока не проводилась.
 
 <a id="watch"></a>
 ### Galaxy Watch
@@ -152,6 +159,7 @@ ASIS работает отдельно от официального клиен�
 2. Передайте файл на часы через **WearPlay**. Включите Bluetooth и оставьте раздел часов открытым на телефоне. На часах нажмите «Связать», сверьте код и подтвердите вход.
 3. В режиме «Телефон» часы работают пультом. В режиме «Часы» можно слушать музыку без телефона по Wi-Fi или LTE с активным тарифом.
 4. В ленте выберите «Добавить карточку» → **«ASIS · Музыка»**. Лайк, пауза и смена трека работают в одно касание. Для управления безелем коснитесь обложки или названия. В «Настройки → Безель» выберите громкость или перемотку отдельно для плеера и карточки.
+5. Для сенсорного управления откройте «Настройки → Безель → Сенсорное кольцо». Верхняя дуга меняет громкость, нижняя перематывает трек. Действие зависит от того, где начат жест. Если пропускаются короткие движения, попробуйте высокую чувствительность.
 
 <a id="watch-updates"></a>
 С версии 1.1.9 обновления можно получать прямо на часах.
@@ -169,4 +177,4 @@ ASIS работает отдельно от официального клиен�
 
 На снимках показаны тестовые подборки, реальные треки и локальные обложки. Музыка в комплект приложения не входит.
 
-Спасибо авторам Tune и участникам открытых каталогов. [Лицензии и благодарности](PRIVACY.md#licenses) · [Android](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.2.1) · [Galaxy Watch](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.2.1) · [Windows и Linux](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.2.1)
+Спасибо авторам Tune и участникам открытых каталогов. [Лицензии и благодарности](PRIVACY.md#licenses) · [Android](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.2.1) · [Galaxy Watch](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.2.2) · [Windows](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.2.1) · [Linux](https://github.com/texnic-customs/ASIS-Snapshots/tree/linux-v2.2.2)
