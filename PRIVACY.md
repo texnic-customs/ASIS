@@ -47,7 +47,7 @@
 
 Чтобы обработать публичное обращение, сервер запоминает номер GitHub, время обработки и версию обращения. Закрытие запланировано через сутки. Отменить отметку можно до закрытия. При изменении обращения на GitHub требуется повторная проверка.
 
-На Linux для хранения данных используются каталоги пользователя XDG. Сведения о зависимостях и хранилище секретов приведены в [инструкции](https://github.com/texnic-customs/ASIS-Snapshots/blob/windows-v2.2.0/linux/README.md). Для работы с архивом эталонов SQ используется локальный ZIP.
+На Linux для хранения данных используются каталоги пользователя XDG. Сведения о зависимостях и хранилище секретов приведены в [инструкции](README.md#linux). Для работы с архивом эталонов SQ используется локальный ZIP.
 
 
 Личные правки остаются на устройстве. Только администратор может подтвердить «Сохранить у всех». Тогда ASIS передаст на свой сервер текст или LRC, данные трека и альбома, длительность и данные для проверки полномочий. Общую версию смогут получить другие слушатели. В GitHub Issues слова не попадают.
@@ -159,7 +159,7 @@ ASIS читает текст из буфера обмена после нажа�
 <a id="android"></a>
 ## Android
 
-[Android 2.5.0, сборка 158](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.5.0) · [Скачать APK](https://github.com/texnic-customs/ASIS/releases/download/v2.5.0/ASIS-2.5.0.apk) · [Galaxy Watch 2.5.0, сборка 158](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.5.0) · [APK часов](https://github.com/texnic-customs/ASIS/releases/download/v2.5.0/ASIS-Watch-2.5.0.apk)
+[Android 2.5.1, сборка 159](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.5.1) · [Скачать APK](https://github.com/texnic-customs/ASIS/releases/download/v2.5.1/ASIS-2.5.1.apk) · [Galaxy Watch 2.5.0, сборка 158](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.5.0) · [APK часов](https://github.com/texnic-customs/ASIS/releases/download/v2.5.0/ASIS-Watch-2.5.0.apk)
 
 ### Виджеты на телефоне
 
@@ -275,7 +275,7 @@ Vosk анализирует звук плеера локально, без ми�
 
 Чтобы реже повторять одну запись под разными ID, «Моя волна» проверяет локальную историю добавлений за семь суток. Для сопоставления копий используются ID и хеш пары «исполнитель и название». При обновлении с 1.1.5 для прошлых добавлений доступны только ID.
 
-[Код Windows 2.5.0](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.5.0) · [Скачать EXE](https://github.com/texnic-customs/ASIS/releases/download/v2.5.0/ASIS-2.5.0-Windows-x64.exe)
+[Код Windows 2.5.1](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.5.1) · [Скачать EXE](https://github.com/texnic-customs/ASIS/releases/download/v2.5.1/ASIS-2.5.1-Windows-x64.exe)
 
 ### Вход и хранение на компьютере
 
@@ -315,7 +315,7 @@ GitHub получает содержимое формы при открытии 
 <a id="linux"></a>
 ## Linux x64 и ARM64
 
-[Код Linux 2.5.0](https://github.com/texnic-customs/ASIS-Snapshots/tree/linux-v2.5.0) · [Пакеты и архитектуры](README.md#linux)
+[Код Linux 2.5.1](https://github.com/texnic-customs/ASIS-Snapshots/tree/linux-v2.5.1) · [Пакеты и архитектуры](README.md#linux)
 
 ASIS использует каталоги XDG текущего пользователя для настроек, медиатеки и кэша. При стандартной конфигурации это подпапки asis-music в ~/.config, ~/.local/share, ~/.local/state и ~/.cache. Удаление пакета оставляет их на диске.
 
@@ -380,11 +380,11 @@ ASIS использует каталоги XDG текущего пользова
 <a id="licenses"></a>
 ## Исходники и лицензии
 
-[Android](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.5.0) · [Galaxy Watch 2.5.0](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.5.0) · [Windows](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.5.0) · [Linux](https://github.com/texnic-customs/ASIS-Snapshots/tree/linux-v2.5.0)
+[Android](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.5.1) · [Galaxy Watch 2.5.0](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.5.0) · [Windows](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.5.1) · [Linux](https://github.com/texnic-customs/ASIS-Snapshots/tree/linux-v2.5.1)
 
 - В основе приложений [Tune для Android](https://github.com/tune-music/tune-android/tree/8fd189237fc5ca2054a7b52f5c9867e7dbd4e16a) и [Tune Native](https://github.com/tune-music/tune-native).
-- Код ASIS распространяется по GNU GPL v3. [Android](https://github.com/texnic-customs/ASIS-Snapshots/blob/v2.5.0/LICENSE) · [Galaxy Watch](https://github.com/texnic-customs/ASIS-Snapshots/blob/v2.5.0/LICENSE) · [Windows](https://github.com/texnic-customs/ASIS-Snapshots/blob/windows-v2.5.0/LICENSE) · [Linux](https://github.com/texnic-customs/ASIS-Snapshots/blob/linux-v2.5.0/LICENSE)
-- Лицензии шрифтов Onest и Unbounded. [Android](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.5.0/app/src/main/assets/fonts) · [Galaxy Watch](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.5.0/app/src/main/assets/fonts) · [Windows](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.5.0/assets/fonts) · [Linux](https://github.com/texnic-customs/ASIS-Snapshots/tree/linux-v2.5.0/assets/fonts)
+- Код ASIS распространяется по GNU GPL v3. [Android](https://github.com/texnic-customs/ASIS-Snapshots/blob/v2.5.1/LICENSE) · [Galaxy Watch](https://github.com/texnic-customs/ASIS-Snapshots/blob/v2.5.0/LICENSE) · [Windows](https://github.com/texnic-customs/ASIS-Snapshots/blob/windows-v2.5.1/LICENSE) · [Linux](https://github.com/texnic-customs/ASIS-Snapshots/blob/linux-v2.5.1/LICENSE)
+- Лицензии шрифтов Onest и Unbounded. [Android](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.5.1/app/src/main/assets/fonts) · [Galaxy Watch](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.5.0/app/src/main/assets/fonts) · [Windows](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.5.1/assets/fonts) · [Linux](https://github.com/texnic-customs/ASIS-Snapshots/tree/linux-v2.5.1/assets/fonts)
 - [Vosk Android](https://github.com/alphacep/vosk-api) и [малые модели русского и английского языков](https://alphacephei.com/vosk/models) распространяются по лицензии [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0).
 - Каталоги записей предоставляют [F_ckCensor](https://github.com/S4YN3X/F_ckCensor), [FkCensorData](https://github.com/fcensor-data/FkCensorData), [Tune Catalog](https://github.com/tune-music/tune-catalog-data).
 
