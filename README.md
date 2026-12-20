@@ -22,6 +22,8 @@ ASIS работает отдельно от официального прило�
 
 ### Новое в 2.5.1
 
+**Windows и Linux.** Если оригинал недоступен в Яндекс Музыке, замок больше не отключит единственную запись. Если старая настройка мешала запуску, плеер снова попробует доступную версию.
+
 В «Оформлении» включите цвета обложки. Теперь даже на тёмных картинках плеер лучше находит цветные детали. Для чёрно-белых обложек кнопки станут почти белыми.
 
 На Android в настройках звука выберите **«Баланс»** или **«Задержка»**. Перетащите динамик на схеме салона или нажмите **LC**, чтобы сместить звук к водителю. Выбранный профиль SQ запомнит обе настройки. Кнопка **C** сбрасывает только текущую регулировку.
@@ -95,7 +97,7 @@ sudo apt install libasound2t64 libgtk-3-0t64 libdbus-1-3 libwebkit2gtk-4.1-0 lib
 
 ASIS сохраняет вход в системной связке ключей через Secret Service. Разблокируйте её и нажмите «Восстановить вход». Если вы уже вошли, выберите «Настройки → Аккаунт → Сохранить вход». При обновлении сохраните папку профиля.
 
-[Проверка 2.5.0 на Ubuntu 24.04](https://github.com/texnic-customs/ASIS/actions/runs/50580068713) прошла на x64 и ARM64. Проверили запуск и смену виртуального аудиовыхода. RPM установили в отдельном окружении Ubuntu. Работу на Fedora и с физической Bluetooth-гарнитурой ещё предстоит проверить.
+[Проверка 2.5.1 на Ubuntu 24.04](https://github.com/texnic-customs/ASIS/actions/runs/50627953593) прошла на x64 и ARM64. Проверили запуск и смену виртуального аудиовыхода. RPM установили в отдельном окружении Ubuntu. Работу на Fedora и с физической Bluetooth-гарнитурой ещё предстоит проверить.
 
 </details>
 
@@ -275,4 +277,4 @@ ASIS сохраняет вход в системной связке ключей
 
 На снимках показаны примеры. Музыка в комплект приложения не входит.
 
-Спасибо авторам Tune и участникам открытых каталогов. [Лицензии и благодарности](PRIVACY.md#licenses) · [Android](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.5.1) · [Galaxy Watch 2.5.0](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.5.0) · [Windows](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.5.1) · [Linux](https://github.com/texnic-customs/ASIS-Snapshots/tree/linux-v2.5.1)
+Спасибо авторам Tune и участникам открытых каталогов. [Лицензии и благодарности](PRIVACY.md#licenses) · [Android](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.5.1-r2) · [Galaxy Watch 2.5.0](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.5.0) · [Windows](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.5.1-r2) · [Linux](https://github.com/texnic-customs/ASIS-Snapshots/tree/linux-v2.5.1-r2)
