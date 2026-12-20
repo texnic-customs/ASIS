@@ -1,0 +1,260 @@
+name: ASIS 2.5.1 Linux packages and audio
+on:
+  workflow_dispatch:
+    inputs:
+      sha256:
+        description: SHA-256 of ASIS-2.5.1-SHA256.txt
+        type: string
+        required: true
+
+# Draft releases are visible to repository writers. The token is confined
+# to the download step. There are no checkout, upload or publishing steps.
+permissions: {}
+
+jobs:
+  packages:
+    permissions:
+      contents: write
+    if: github.repository == 'texnic-customs/ASIS' && github.ref == 'refs/heads/main'
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            cpu: x86_64
+            arch: x64
+            elf_sha256: '84e00520761bd323e60265cdb4bbcc0bd67c7326ef6c749bb50fcb605791cdf9'
+            deb: amd64
+          - runner: ubuntu-24.04-arm
+            cpu: aarch64
+            arch: arm64
+            elf_sha256: '53f085adf743025db77daa955a89ea3bdc8258f44b91b2efd86dadca6c001f36'
+            deb: arm64
+    runs-on: ${{ matrix.runner }}
+    defaults:
+      run:
+        shell: bash
+    env:
+      BASE: ASIS-2.5.1-Linux-${{ matrix.arch }}
+      CPU: ${{ matrix.cpu }}
+      DEB_ARCH: ${{ matrix.deb }}
+      LC_ALL: C.UTF-8
+    steps:
+      - name: Fetch four matching packages from the ASIS 2.5.1 release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = "$CPU"
+          test "$(dpkg --print-architecture)" = "$DEB_ARCH"
+          gh release view v2.5.1 --repo texnic-customs/ASIS --json tagName,isDraft
+          gh release download v2.5.1 --repo texnic-customs/ASIS \
+            --pattern "$BASE.deb" --pattern "$BASE.rpm" \
+            --pattern "$BASE.tar.gz" --pattern "$BASE.AppImage" --pattern ASIS-2.5.1-SHA256.txt
+
+      - name: Verify SHA-256 before any unpacking or installation
+        env:
+          HASH_LIST_SHA256: ${{ inputs.sha256 }}
+        run: |
+          set -euo pipefail
+          [[ "$HASH_LIST_SHA256" =~ ^[0-9A-Fa-f]{64}$ ]]
+          printf '%s  %s\n' "$HASH_LIST_SHA256" ASIS-2.5.1-SHA256.txt | sha256sum --strict --check
+          python3 - <<'PY'
+          from pathlib import Path
+          import os, re
+          wanted={os.environ['BASE']+'.'+ext for ext in ['AppImage','rpm','deb','tar.gz']}
+          hashes={}
+          for line in Path('ASIS-2.5.1-SHA256.txt').read_text('utf-8-sig').splitlines():
+              entry=re.fullmatch(r'([a-fA-F0-9]{64})  (.+)',line)
+              if not entry or entry[2] not in wanted:
+                  continue
+              if entry[2] in hashes:
+                  raise SystemExit('Duplicate Linux filename')
+              hashes[entry[2]]=entry[1]
+          if set(hashes)!=wanted:
+              raise SystemExit('Missing Linux checksums')
+          Path('selected.sha256').write_text(''.join(f'{v}  {k}\n' for k,v in hashes.items()))
+          PY
+          sha256sum --strict --check selected.sha256
+
+      - name: Install DEB using APT on the disposable runner
+        run: |
+          set -euo pipefail
+          test "$(dpkg-deb -f "$BASE.deb" Package)" = asis-music
+          test "$(dpkg-deb -f "$BASE.deb" Version)" = 2.5.1
+          test "$(dpkg-deb -f "$BASE.deb" Architecture)" = "$DEB_ARCH"
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            "./$BASE.deb" binutils pulseaudio pulseaudio-utils libasound2-plugins \
+            alsa-utils desktop-file-utils dbus-x11 xvfb xauth xdotool rpm
+          test "$(dpkg-query -W -f='${Status}' asis-music)" = 'install ok installed'
+          test "$(cat /usr/share/asis-music/package-format)" = deb
+          sudo apt-get check
+          desktop-file-validate /usr/share/applications/asis-music.desktop
+          test -s /usr/share/icons/hicolor/256x256/apps/asis-music.png
+          test -x /usr/bin/asis-music
+          printf '%s  %s\n' '${{ matrix.elf_sha256 }}' /usr/bin/asis-music | sha256sum --strict --check
+
+      - name: Verify RPM transaction in an isolated root
+        run: |
+          set -euo pipefail
+          rpm --checksig --nosignature "$BASE.rpm"
+          test "$(rpm -qp --qf '%{NAME} %{VERSION} %{ARCH}' "$BASE.rpm")" = "asis-music 2.5.1 $CPU"
+          rpm -qpR "$BASE.rpm"
+          # The host provides Ubuntu runtime dependencies. The isolated RPM
+          # database checks the archive and transaction, not Fedora resolution.
+          root="$RUNNER_TEMP/rpm-root"
+          mkdir -p "$root"
+          sudo rpm --root "$root" --dbpath /var/lib/rpm --initdb
+          sudo rpm --root "$root" --dbpath /var/lib/rpm \
+            --install --nodeps --noscripts --notriggers "$PWD/$BASE.rpm"
+          sudo rpm --root "$root" --dbpath /var/lib/rpm -q asis-music
+          test "$(cat "$root/usr/share/asis-music/package-format")" = rpm
+          cmp /usr/bin/asis-music "$root/usr/bin/asis-music"
+
+      - name: Inspect portable archives and compare all executable payloads
+        run: |
+          set -euo pipefail
+          tar --extract --gzip --no-same-owner --file "$BASE.tar.gz"
+          chmod +x "$BASE.AppImage"
+          "./$BASE.AppImage" --appimage-extract > "$RUNNER_TEMP/appimage-files"
+          test -x squashfs-root/AppRun
+          test -r squashfs-root/asis-music.desktop
+          test -r squashfs-root/asis-music.png
+          for bin in /usr/bin/asis-music "$RUNNER_TEMP/rpm-root/usr/bin/asis-music" \
+            "$BASE/asis-music" squashfs-root/usr/bin/asis-music; do
+            test -x "$bin"
+            cmp /usr/bin/asis-music "$bin"
+            "$bin" --version | grep -Fx "ASIS 2.5.1 Linux $CPU"
+          done
+          "./$BASE.AppImage" --appimage-extract-and-run --version | grep -Fx "ASIS 2.5.1 Linux $CPU"
+          readelf -h /usr/bin/asis-music
+          ldd /usr/bin/asis-music | tee "$RUNNER_TEMP/asis-libraries"
+          if grep -F 'not found' "$RUNNER_TEMP/asis-libraries"; then exit 1; fi
+
+      - name: Verify all four windows and ALSA output on PulseAudio null sinks
+        run: |
+          set -euo pipefail
+          test "$(id -u)" -ne 0
+          scratch=$(mktemp -d)
+          export HOME="$scratch/home" XDG_RUNTIME_DIR="$scratch/runtime"
+          export XDG_CONFIG_HOME="$scratch/config" XDG_DATA_HOME="$scratch/data"
+          export XDG_CACHE_HOME="$scratch/cache" XDG_STATE_HOME="$scratch/state"
+          export ICED_BACKEND=tiny-skia
+          mkdir -m 700 -p "$HOME" "$XDG_RUNTIME_DIR" "$XDG_RUNTIME_DIR/pulse"
+          cat > "$HOME/.asoundrc" <<'ALSA'
+          pcm.!default { type pulse }
+          ctl.!default { type pulse }
+          ALSA
+          cat > "$HOME/stream.py" <<'PY'
+          import json, os, subprocess, sys, time
+          pid, target = sys.argv[1:]
+          def items(name):
+              return json.loads(subprocess.check_output(
+                  ["pactl", "--format=json", "list", name], timeout=3))
+          for _ in range(60):
+              sinks = {str(s["index"]): s["name"] for s in items("sinks")}
+              streams = [(str(i.get("properties", {}).get("application.process.id", "")),
+                          sinks.get(str(i["sink"])), i.get("sample_specification"))
+                         for i in items("sink-inputs")]
+              for owner, name, spec in streams:
+                  if owner == pid and name == target:
+                      print(f"ASIS PID {pid} connected to {name}, {spec}", flush=True)
+                      sys.exit(0)
+              os.kill(int(pid), 0)
+              time.sleep(.25)
+          raise SystemExit(f"No ASIS sink input for PID {pid} on {target}. Observed {streams}")
+          PY
+          cat > "$HOME/test-audio.sh" <<'SH'
+          set -euo pipefail
+          pid=
+          stop_player() {
+            if [[ -n "$pid" ]]; then
+              kill "$pid" 2>/dev/null || true
+              wait "$pid" 2>/dev/null || true
+              pid=
+            fi
+          }
+          cleanup() {
+            stop_player
+            pulseaudio --kill 2>/dev/null || true
+          }
+          trap cleanup EXIT
+          pulseaudio --daemonize=yes --exit-idle-time=-1 --log-target="file:$HOME/pulse.log" \
+            -n -L "module-native-protocol-unix socket=$XDG_RUNTIME_DIR/pulse/native" \
+            -L "module-null-sink sink_name=asis_a channels=2 rate=48000" \
+            -L "module-null-sink sink_name=asis_b channels=2 rate=48000" \
+            || { cat "$HOME/pulse.log"; exit 1; }
+          export PULSE_SERVER="unix:$XDG_RUNTIME_DIR/pulse/native"
+          pactl set-default-sink asis_a
+          pactl list short sinks
+          # Test the virtual route independently. This tone is generated here
+          # and does not indicate remote music service playback.
+          python3 - <<'PY'
+          import array, math, subprocess, time, wave
+          from pathlib import Path
+          tmp = Path.home()
+          samples = array.array('h')
+          for n in range(48000):
+              v = round(6000 * math.sin(2*math.pi*523.25*n/48000))
+              samples.extend((v, v))
+          with wave.open(str(tmp/'tone.wav'), 'wb') as out:
+              out.setparams((2, 2, 48000, 0, 'NONE', ''))
+              out.writeframes(samples.tobytes())
+          with (tmp/'probe.raw').open('wb') as out:
+              record = subprocess.Popen(['parec','--device=asis_a.monitor','--raw',
+                   '--format=s16le','--channels=2','--rate=48000','--latency-msec=30'], stdout=out)
+              try:
+                  time.sleep(.5)
+                  subprocess.run(['aplay','-q','-D','default',str(tmp/'tone.wav')], check=True, timeout=12)
+                  time.sleep(.5)
+              finally:
+                  record.terminate()
+                  record.wait(timeout=5)
+          data = array.array('h', (tmp/'probe.raw').read_bytes())
+          if sum(abs(v) > 400 for v in data) < 12000:
+              raise SystemExit('ALSA to PulseAudio null sink failed the independent loopback test')
+          print('ALSA loopback verified', len(data)//2, 'stereo samples')
+          PY
+          launch() {
+            local label=$1
+            shift
+            "$@" --preview search-history >"$HOME/$label.log" 2>&1 &
+            pid=$!
+            if ! timeout 40s xdotool search --sync --onlyvisible --pid "$pid" >/dev/null; then
+              tail -n 25 "$HOME/$label.log"
+              return 1
+            fi
+            python3 "$HOME/stream.py" "$pid" asis_a
+            if [[ "$label" = deb ]]; then
+              pactl set-default-sink asis_b
+              python3 "$HOME/stream.py" "$pid" asis_b
+              pactl set-default-sink asis_a
+              python3 "$HOME/stream.py" "$pid" asis_a
+            fi
+            kill -0 "$pid"
+            stop_player
+            printf '%s passed window and sink checks on %s\n' "$label" "$CPU"
+          }
+          launch deb /usr/bin/asis-music
+          launch rpm "$RUNNER_TEMP/rpm-root/usr/bin/asis-music"
+          launch tar "$PWD/$BASE/asis-music"
+          export APPDIR="$PWD/squashfs-root" APPIMAGE="$PWD/$BASE.AppImage"
+          launch appimage "$APPDIR/AppRun"
+          SH
+          timeout 300s dbus-run-session -- xvfb-run -a bash "$HOME/test-audio.sh"
+
+      - name: Remove both managed packages and check the transactions
+        if: always()
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/rpm-root"
+          if [[ -d "$root/var/lib/rpm" ]] && sudo rpm --root "$root" --dbpath /var/lib/rpm -q asis-music >/dev/null; then
+            sudo rpm --root "$root" --dbpath /var/lib/rpm --erase --nodeps --noscripts --notriggers asis-music
+            test ! -f "$root/usr/bin/asis-music"
+          fi
+          if dpkg-query -W -f='${Status}' asis-music 2>/dev/null | grep -q '^install ok installed$'; then
+            sudo apt-get remove -y asis-music
+            test ! -f /usr/bin/asis-music
+          fi
