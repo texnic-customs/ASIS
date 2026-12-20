@@ -24,12 +24,12 @@ jobs:
           - runner: ubuntu-24.04
             cpu: x86_64
             arch: x64
-            elf_sha256: '84e00520761bd323e60265cdb4bbcc0bd67c7326ef6c749bb50fcb605791cdf9'
+            elf_sha256: 'ba43f7a19e96d0749e9503307af09003d1517d8661b58a170cccb70ab46a30c2'
             deb: amd64
           - runner: ubuntu-24.04-arm
             cpu: aarch64
             arch: arm64
-            elf_sha256: '53f085adf743025db77daa955a89ea3bdc8258f44b91b2efd86dadca6c001f36'
+            elf_sha256: '466b13688d9b778e4f56bc3d8a7e49891d636d8876930cb4485b4b9d01b21b80'
             deb: arm64
     runs-on: ${{ matrix.runner }}
     defaults:
