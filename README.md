@@ -12,19 +12,21 @@ ASIS работает отдельно от официального прило�
 
 | Где слушать | Файл | Установка |
 | --- | --- | --- |
-| Телефон, планшет или магнитола с Android 8+ · 2.5.5 | [**APK для Android**](https://github.com/texnic-customs/ASIS/releases/download/v2.5.5/ASIS-2.5.5.apk) | [Установить и войти](#install) |
+| Телефон, планшет или магнитола с Android 8+ · 2.5.6 | [**APK для Android**](https://github.com/texnic-customs/ASIS/releases/download/v2.5.6/ASIS-2.5.6.apk) | [Установить и войти](#install) |
 | Windows x64 · 2.5.4 | [**EXE для компьютера**](https://github.com/texnic-customs/ASIS/releases/download/v2.5.4/ASIS-2.5.4-Windows-x64.exe) | [Запустить из папки](#windows) |
 | Galaxy Watch с Wear OS · 2.5.0 | [**APK для часов**](https://github.com/texnic-customs/ASIS/releases/download/v2.5.0/ASIS-Watch-2.5.0.apk) | [Передать через WearPlay](#watch) |
 | Linux x64 · 2.5.4 | [AppImage](https://github.com/texnic-customs/ASIS/releases/download/v2.5.4/ASIS-2.5.4-Linux-x64.AppImage) · [DEB](https://github.com/texnic-customs/ASIS/releases/download/v2.5.4/ASIS-2.5.4-Linux-x64.deb) · [RPM](https://github.com/texnic-customs/ASIS/releases/download/v2.5.4/ASIS-2.5.4-Linux-x64.rpm) · [tar.gz](https://github.com/texnic-customs/ASIS/releases/download/v2.5.4/ASIS-2.5.4-Linux-x64.tar.gz) | [Установка и зависимости](#linux) |
 | Linux arm64 · 2.5.4 | [AppImage](https://github.com/texnic-customs/ASIS/releases/download/v2.5.4/ASIS-2.5.4-Linux-arm64.AppImage) · [DEB](https://github.com/texnic-customs/ASIS/releases/download/v2.5.4/ASIS-2.5.4-Linux-arm64.deb) · [RPM](https://github.com/texnic-customs/ASIS/releases/download/v2.5.4/ASIS-2.5.4-Linux-arm64.rpm) · [tar.gz](https://github.com/texnic-customs/ASIS/releases/download/v2.5.4/ASIS-2.5.4-Linux-arm64.tar.gz) | [Установка и зависимости](#linux) |
 
-[История изменений](CHANGELOG.md) · [Все выпуски](https://github.com/texnic-customs/ASIS/releases) · [SHA-256 для Android](https://github.com/texnic-customs/ASIS/releases/download/v2.5.5/ASIS-2.5.5-SHA256.txt) · [SHA-256 для ПК](https://github.com/texnic-customs/ASIS/releases/download/v2.5.4/ASIS-2.5.4-SHA256.txt) · [Подпись списка](https://github.com/texnic-customs/ASIS/releases/download/v2.5.4/ASIS-2.5.4-SHA256.txt.sig) · [Как используются данные](PRIVACY.md)
+[История изменений](CHANGELOG.md) · [Все выпуски](https://github.com/texnic-customs/ASIS/releases) · [SHA-256 для Android](https://github.com/texnic-customs/ASIS/releases/download/v2.5.6/ASIS-2.5.6-SHA256.txt) · [SHA-256 для ПК](https://github.com/texnic-customs/ASIS/releases/download/v2.5.4/ASIS-2.5.4-SHA256.txt) · [Подпись списка](https://github.com/texnic-customs/ASIS/releases/download/v2.5.4/ASIS-2.5.4-SHA256.txt.sig) · [Как используются данные](PRIVACY.md)
 
 **Быстрый старт** [Установить плеер](#setup) · [Настроить волну](#wave) · [Подключить телефон к ПК](#remote) · [Добавить свою музыку](#personal) · [Найти помощь](#help)
 
-### Android 2.5.5
+### Android 2.5.6
 
-На экране «Моя волна» значок Bluetooth и название устройства теперь стоят рядом по центру. Длинные названия сокращаются с многоточием.
+На главном экране и в плеере заголовок и название Bluetooth-устройства подстраиваются под ширину экрана и размер текста. Крестик рядом с «Из поиска» выровнен по заголовку.
+
+В безлимитной сети ASIS может заранее загрузить следующую замену, чтобы сократить паузу между треками.
 
 ### Новое в 2.5.4
 
@@ -283,4 +285,4 @@ ASIS сохраняет вход в системной связке ключей
 
 На снимках показаны примеры. Музыка в комплект приложения не входит.
 
-Спасибо авторам Tune и участникам открытых каталогов. [Лицензии и благодарности](PRIVACY.md#licenses) · [Android](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.5.5) · [Galaxy Watch 2.5.0](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.5.0) · [Windows](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.5.4) · [Linux](https://github.com/texnic-customs/ASIS-Snapshots/tree/linux-v2.5.4)
+Спасибо авторам Tune и участникам открытых каталогов. [Лицензии и благодарности](PRIVACY.md#licenses) · [Android](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.5.6) · [Galaxy Watch 2.5.0](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.5.0) · [Windows](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.5.4) · [Linux](https://github.com/texnic-customs/ASIS-Snapshots/tree/linux-v2.5.4)
