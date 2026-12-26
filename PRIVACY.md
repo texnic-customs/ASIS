@@ -161,7 +161,7 @@ ASIS читает текст из буфера обмена после нажа�
 <a id="android"></a>
 ## Android
 
-[Android 2.5.2, сборка 160](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.5.2) · [Скачать APK](https://github.com/texnic-customs/ASIS/releases/download/v2.5.2/ASIS-2.5.2.apk) · [Galaxy Watch 2.5.0, сборка 158](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.5.0) · [APK часов](https://github.com/texnic-customs/ASIS/releases/download/v2.5.0/ASIS-Watch-2.5.0.apk)
+[Android 2.6.0, сборка 166](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.6.0) · [Скачать APK](https://github.com/texnic-customs/ASIS/releases/download/v2.6.0/ASIS-2.6.0.apk) · [Wear OS 2.6.0, сборка 166](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.6.0/watch) · [APK часов](https://github.com/texnic-customs/ASIS/releases/download/v2.6.0/ASIS-Watch-2.6.0.apk)
 
 ### Виджеты на телефоне
 
@@ -196,7 +196,9 @@ ASIS читает текст из буфера обмена после нажа�
 
 ### Что получает адресат ссылки
 
-ASIS передаёт в системное меню Android текст. Ссылка имеет вид `https://asis-music.pages.dev/t/<id>/<album>`. В ней указаны номер публичного трека и, если известен, номер альбома. При личной замене это номера исходной записи. Путь к файлу, сам файл и токен Яндекса в сообщение не входят.
+ASIS передаёт в системное меню Android текст. Ссылка на трек имеет вид `https://asis-music.pages.dev/t/<id>/<album>`. В ней указаны номер публичного трека и, если известен, номер альбома. При личной замене это номера исходной записи. Путь к файлу, сам файл и токен Яндекса в сообщение не входят.
+
+Ссылки на альбомы, исполнителей и плейлисты начинаются с `https://asis-music.pages.dev/c/`. В адресе видны тип и идентификатор страницы. Ссылка на плейлист может содержать имя или номер владельца. Адрес виден получателю, мессенджеру и при открытии в браузере серверу Cloudflare Pages. То же относится к ссылкам, скопированным на компьютере. Ссылка не меняет доступ к закрытому плейлисту.
 
 При нажатии «Поделиться» на телефоне ASIS может запросить у Яндекса сведения по ID публичного трека. В запросе к API используется токен текущего аккаунта. Приложение ждёт ответа до полутора секунд. В офлайне, при ошибке, неподтверждённом издании или ручной замене звука, названия, исполнителя либо обложки ASIS оставляет ссылку без карточки.
 
@@ -277,7 +279,7 @@ Vosk анализирует звук плеера локально, без ми�
 
 Чтобы реже повторять одну запись под разными ID, «Моя волна» проверяет локальную историю добавлений за семь суток. Для сопоставления копий используются ID и хеш пары «исполнитель и название». При обновлении с 1.1.5 для прошлых добавлений доступны только ID.
 
-[Код Windows 2.5.2](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.5.2) · [Скачать EXE](https://github.com/texnic-customs/ASIS/releases/download/v2.5.2/ASIS-2.5.2-Windows-x64.exe)
+[Код Windows 2.6.0](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.6.0) · [Скачать EXE](https://github.com/texnic-customs/ASIS/releases/download/v2.6.0/ASIS-2.6.0-Windows-x64.exe)
 
 ### Вход и хранение на компьютере
 
@@ -304,7 +306,7 @@ Vosk анализирует звук плеера локально, без ми�
 - **Тексты.** Управление автопоиском доступно в разделе «Настройки → Плеер → Текст песен». В Windows старые настройки, полностью совпадающие с прежними заводскими, один раз заменяются новым вариантом с включённым LRCLIB. По сохранённому значению нельзя отличить такой же ручной выбор. Если поиск не нужен, отключите его после обновления. Новый выбор сохранится. Режим «По ритму» работает локально для доступного текста.
 - **Версии записей.** Чтобы отключить общие аудиозамены, выключите «Играть без цензуры» и «Каталог Tune». Личная привязка файла через «Подменить…» не загружает его в аккаунт сама по себе.
 - **Загрузка в Яндекс.** В «Коллекции» или «Плейлистах» команда «Загрузить MP3» открывает выбор файлов для [личного плейлиста](#personal). Проверьте имена и состав списка перед нажатием «Загрузить». У команды «Загрузить без цензуры» другое назначение. Она создаёт копию альтернативной записи в «Загруженном» вашего аккаунта. Если оригинал был отмечен лайком, приложение может перенести лайк на копию. «Скачать в файл» сохраняет отдельную копию в выбранном месте. Облачная папка может синхронизировать её с провайдером.
-- **Копирование.** ASIS помещает в системный буфер ссылку на публичный трек. Для личной записи можно подтвердить копирование только имени исполнителя и названия. Учитывайте настройки истории и синхронизации буфера обмена Windows.
+- **Копирование.** ASIS помещает в системный буфер ссылку на трек, альбом, исполнителя или плейлист. Для личной записи можно подтвердить копирование только имени исполнителя и названия. Учитывайте настройки истории и синхронизации буфера обмена Windows.
 - **Открытие из браузера.** На странице трека кнопка ASIS запрашивает запуск приложения через `asis://`. При запуске плеер регистрирует этот протокол для текущего пользователя, если он свободен или уже назначен ASIS. Проверьте, какое приложение предлагает открыть браузер. Можно выбрать Яндекс Музыку.
 - **Обновления.** В разделе **Настройки → Аккаунт → Обновления** можно выключить автоматическую проверку при запуске и каждые шесть часов. При обновлении клиент проверяет имя и адрес вложения, размер и SHA-256 из выпуска. Новый EXE запускается из той же папки. У файла нет цифровой подписи издателя.
 
@@ -317,7 +319,7 @@ GitHub получает содержимое формы при открытии 
 <a id="linux"></a>
 ## Linux x64 и ARM64
 
-[Код Linux 2.5.2](https://github.com/texnic-customs/ASIS-Snapshots/tree/linux-v2.5.2) · [Пакеты и архитектуры](README.md#linux)
+[Код Linux 2.6.0](https://github.com/texnic-customs/ASIS-Snapshots/tree/linux-v2.6.0) · [Пакеты и архитектуры](README.md#linux)
 
 ASIS использует каталоги XDG текущего пользователя для настроек, медиатеки и кэша. При стандартной конфигурации это подпапки asis-music в ~/.config, ~/.local/share, ~/.local/state и ~/.cache. Удаление пакета оставляет их на диске.
 
@@ -382,11 +384,11 @@ ASIS использует каталоги XDG текущего пользова
 <a id="licenses"></a>
 ## Исходники и лицензии
 
-[Android](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.5.2) · [Galaxy Watch 2.5.0](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.5.0) · [Windows](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.5.2) · [Linux](https://github.com/texnic-customs/ASIS-Snapshots/tree/linux-v2.5.2)
+[Android](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.6.0) · [Wear OS 2.6.0](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.6.0/watch) · [Windows](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.6.0) · [Linux](https://github.com/texnic-customs/ASIS-Snapshots/tree/linux-v2.6.0)
 
 - В основе приложений [Tune для Android](https://github.com/tune-music/tune-android/tree/8fd189237fc5ca2054a7b52f5c9867e7dbd4e16a) и [Tune Native](https://github.com/tune-music/tune-native).
-- Код ASIS распространяется по GNU GPL v3. [Android](https://github.com/texnic-customs/ASIS-Snapshots/blob/v2.5.2/LICENSE) · [Galaxy Watch](https://github.com/texnic-customs/ASIS-Snapshots/blob/v2.5.0/LICENSE) · [Windows](https://github.com/texnic-customs/ASIS-Snapshots/blob/windows-v2.5.2/LICENSE) · [Linux](https://github.com/texnic-customs/ASIS-Snapshots/blob/linux-v2.5.2/LICENSE)
-- Лицензии шрифтов Onest и Unbounded. [Android](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.5.2/app/src/main/assets/fonts) · [Galaxy Watch](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.5.0/app/src/main/assets/fonts) · [Windows](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.5.2/assets/fonts) · [Linux](https://github.com/texnic-customs/ASIS-Snapshots/tree/linux-v2.5.2/assets/fonts)
+- Код ASIS распространяется по GNU GPL v3. [Android](https://github.com/texnic-customs/ASIS-Snapshots/blob/v2.6.0/LICENSE) · [Galaxy Watch](https://github.com/texnic-customs/ASIS-Snapshots/blob/v2.6.0/LICENSE) · [Windows](https://github.com/texnic-customs/ASIS-Snapshots/blob/windows-v2.6.0/LICENSE) · [Linux](https://github.com/texnic-customs/ASIS-Snapshots/blob/linux-v2.6.0/LICENSE)
+- Лицензии шрифтов Onest и Unbounded. [Android](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.6.0/app/src/main/assets/fonts) · [Galaxy Watch](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.6.0/app/src/main/assets/fonts) · [Windows](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.6.0/assets/fonts) · [Linux](https://github.com/texnic-customs/ASIS-Snapshots/tree/linux-v2.6.0/assets/fonts)
 - [Vosk Android](https://github.com/alphacep/vosk-api) и [малые модели русского и английского языков](https://alphacephei.com/vosk/models) распространяются по лицензии [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0).
 - Каталоги записей предоставляют [F_ckCensor](https://github.com/S4YN3X/F_ckCensor), [FkCensorData](https://github.com/fcensor-data/FkCensorData), [Tune Catalog](https://github.com/tune-music/tune-catalog-data).
 
