@@ -12,21 +12,21 @@ ASIS подбирает версии без цензуры из трёх кат�
 
 | Где слушать | Файл | Установка |
 | --- | --- | --- |
-| Телефон, планшет или магнитола с Android 8+ · 2.6.2 | [**APK для Android**](https://github.com/texnic-customs/ASIS/releases/download/v2.6.2/ASIS-2.6.2.apk) | [Установить и войти](#install) |
-| Windows x64 · 2.6.2 | [**EXE для компьютера**](https://github.com/texnic-customs/ASIS/releases/download/v2.6.2/ASIS-2.6.2-Windows-x64.exe) | [Запустить из папки](#windows) |
+| Телефон, планшет или магнитола с Android 8+ · 2.6.3 | [**APK для Android**](https://github.com/texnic-customs/ASIS/releases/download/v2.6.3/ASIS-2.6.3.apk) | [Установить и войти](#install) |
+| Windows x64 · 2.6.3 | [**EXE для компьютера**](https://github.com/texnic-customs/ASIS/releases/download/v2.6.3/ASIS-2.6.3-Windows-x64.exe) | [Запустить из папки](#windows) |
 | Galaxy Watch с Wear OS · 2.6.0 | [**APK для часов**](https://github.com/texnic-customs/ASIS/releases/download/v2.6.0/ASIS-Watch-2.6.0.apk) | [Передать через WearPlay](#watch) |
-| Linux x64 · 2.6.2 | [AppImage](https://github.com/texnic-customs/ASIS/releases/download/v2.6.2/ASIS-2.6.2-Linux-x64.AppImage) · [DEB](https://github.com/texnic-customs/ASIS/releases/download/v2.6.2/ASIS-2.6.2-Linux-x64.deb) · [RPM](https://github.com/texnic-customs/ASIS/releases/download/v2.6.2/ASIS-2.6.2-Linux-x64.rpm) · [tar.gz](https://github.com/texnic-customs/ASIS/releases/download/v2.6.2/ASIS-2.6.2-Linux-x64.tar.gz) | [Установка и зависимости](#linux) |
-| Linux ARM64 · 2.6.2 | [AppImage](https://github.com/texnic-customs/ASIS/releases/download/v2.6.2/ASIS-2.6.2-Linux-arm64.AppImage) · [DEB](https://github.com/texnic-customs/ASIS/releases/download/v2.6.2/ASIS-2.6.2-Linux-arm64.deb) · [RPM](https://github.com/texnic-customs/ASIS/releases/download/v2.6.2/ASIS-2.6.2-Linux-arm64.rpm) · [tar.gz](https://github.com/texnic-customs/ASIS/releases/download/v2.6.2/ASIS-2.6.2-Linux-arm64.tar.gz) | [Установка и зависимости](#linux) |
+| Linux x64 · 2.6.3 | [AppImage](https://github.com/texnic-customs/ASIS/releases/download/v2.6.3/ASIS-2.6.3-Linux-x64.AppImage) · [DEB](https://github.com/texnic-customs/ASIS/releases/download/v2.6.3/ASIS-2.6.3-Linux-x64.deb) · [RPM](https://github.com/texnic-customs/ASIS/releases/download/v2.6.3/ASIS-2.6.3-Linux-x64.rpm) · [tar.gz](https://github.com/texnic-customs/ASIS/releases/download/v2.6.3/ASIS-2.6.3-Linux-x64.tar.gz) | [Установка и зависимости](#linux) |
+| Linux ARM64 · 2.6.3 | [AppImage](https://github.com/texnic-customs/ASIS/releases/download/v2.6.3/ASIS-2.6.3-Linux-arm64.AppImage) · [DEB](https://github.com/texnic-customs/ASIS/releases/download/v2.6.3/ASIS-2.6.3-Linux-arm64.deb) · [RPM](https://github.com/texnic-customs/ASIS/releases/download/v2.6.3/ASIS-2.6.3-Linux-arm64.rpm) · [tar.gz](https://github.com/texnic-customs/ASIS/releases/download/v2.6.3/ASIS-2.6.3-Linux-arm64.tar.gz) | [Установка и зависимости](#linux) |
 
-[История изменений](CHANGELOG.md) · [Все выпуски](https://github.com/texnic-customs/ASIS/releases) · [Контрольные суммы SHA-256](https://github.com/texnic-customs/ASIS/releases/download/v2.6.2/ASIS-2.6.2-SHA256.txt) · [Подпись списка](https://github.com/texnic-customs/ASIS/releases/download/v2.6.2/ASIS-2.6.2-SHA256.txt.sig) · [Как используются данные](PRIVACY.md)
+[История изменений](CHANGELOG.md) · [Все выпуски](https://github.com/texnic-customs/ASIS/releases) · [Контрольные суммы SHA-256](https://github.com/texnic-customs/ASIS/releases/download/v2.6.3/ASIS-2.6.3-SHA256.txt) · [Подпись списка](https://github.com/texnic-customs/ASIS/releases/download/v2.6.3/ASIS-2.6.3-SHA256.txt.sig) · [Как используются данные](PRIVACY.md)
 
 **Быстрый старт** [Установить плеер](#setup) · [Настроить волну](#wave) · [Подключить телефон к ПК](#remote) · [Добавить свою музыку](#personal) · [Найти помощь](#help)
 
-### Новое в 2.6.2
+### Новое в 2.6.3
 
-- Теперь можно поделиться плейлистом «Мне нравится». На телефоне откройте меню с тремя точками, на компьютере нажмите значок ссылки. Получатель увидит ваш список, если ему открыт доступ. Музыка не включится сама.
-- На Android фон под обложкой плавно переходит к «Подборкам». Убрали резкую границу между блоками.
-- На Windows и Linux у кнопок бокового меню при наведении остаётся одна округлая подсветка. Добавили поддержку пакетов Finder с аудио в формате FLAC.
+- Теперь можно отправить ссылку на отдельную песню из ASIS Library, даже если у неё нет страницы в Яндекс Музыке. На Android нажмите «Поделиться», в Windows и Linux скопируйте ссылку в меню трека.
+- В браузере по ссылке открывается карточка с обложкой, названием и исполнителями. В приложении трек выделяется без автозапуска. Ваша очередь сохраняется.
+- Чтобы открыть такую ссылку в плеере, обновите ASIS до 2.6.3 и включите «Без цензуры». Личные файлы по ссылке недоступны.
 
 [Как пользоваться новыми функциями](docs/README.md) · [Что ещё изменилось](CHANGELOG.md)
 
@@ -54,14 +54,14 @@ ASIS подбирает версии без цензуры из трёх кат�
 
 Сохраните **EXE** в папку, куда вы можете записывать файлы, и запустите его. Устанавливать ASIS не нужно. Для входа через Яндекс понадобится Microsoft Edge WebView2.
 
-У EXE нет цифровой подписи издателя. Перед запуском сверьте [контрольную сумму SHA-256](https://github.com/texnic-customs/ASIS/releases/download/v2.6.2/ASIS-2.6.2-SHA256.txt). Откройте PowerShell в папке с файлом и выполните `Get-FileHash .\ASIS-2.6.2-Windows-x64.exe`. Значение в столбце Hash должно совпасть со строкой для EXE.
+У EXE нет цифровой подписи издателя. Перед запуском сверьте [контрольную сумму SHA-256](https://github.com/texnic-customs/ASIS/releases/download/v2.6.3/ASIS-2.6.3-SHA256.txt). Откройте PowerShell в папке с файлом и выполните `Get-FileHash .\ASIS-2.6.3-Windows-x64.exe`. Значение в столбце Hash должно совпасть со строкой для EXE.
 
 <details>
 <summary><b>Как закрепить плеер на панели задач и получать обновления?</b></summary>
 
 В настройках найдите «Обновления» и нажмите «Создать ASIS.exe для закрепления». Закрепите этот файл на панели задач. Если включена автоматическая проверка, при запуске появится предложение обновиться. Скачивание начнётся после нажатия «Обновить».
 
-Если в старой версии настройки прокручиваются обратно вверх, закройте ASIS и запустите [новый EXE](https://github.com/texnic-customs/ASIS/releases/download/v2.6.2/ASIS-2.6.2-Windows-x64.exe) из папки загрузок.
+Если в старой версии настройки прокручиваются обратно вверх, закройте ASIS и запустите [новый EXE](https://github.com/texnic-customs/ASIS/releases/download/v2.6.3/ASIS-2.6.3-Windows-x64.exe) из папки загрузок.
 
 </details>
 
@@ -72,9 +72,9 @@ ASIS подбирает версии без цензуры из трёх кат�
 
 | Формат | Как установить или запустить |
 | --- | --- |
-| DEB для Ubuntu и Debian | `sudo apt install ./ASIS-2.6.2-Linux-x64.deb` |
-| RPM для Fedora | `sudo dnf install ./ASIS-2.6.2-Linux-x64.rpm` |
-| AppImage | `chmod +x ASIS-2.6.2-Linux-x64.AppImage`, затем `./ASIS-2.6.2-Linux-x64.AppImage`. Без FUSE добавьте при запуске `--appimage-extract-and-run`. |
+| DEB для Ubuntu и Debian | `sudo apt install ./ASIS-2.6.3-Linux-x64.deb` |
+| RPM для Fedora | `sudo dnf install ./ASIS-2.6.3-Linux-x64.rpm` |
+| AppImage | `chmod +x ASIS-2.6.3-Linux-x64.AppImage`, затем `./ASIS-2.6.3-Linux-x64.AppImage`. Без FUSE добавьте при запуске `--appimage-extract-and-run`. |
 | tar.gz | Распакуйте архив и запустите `./asis-music` из распакованной папки. |
 
 В командах для ARM64 замените `x64` на `arm64`.
@@ -94,7 +94,7 @@ sudo apt install libasound2t64 libgtk-3-0t64 libdbus-1-3 libwebkit2gtk-4.1-0 lib
 
 Чтобы музыка продолжала играть, сверните окно. Если закрыть его, плеер завершит работу.
 
-[Проверки пакетов Linux 2.6.2 в GitHub Actions](https://github.com/texnic-customs/ASIS/actions/workflows/verify-linux-262.yml)
+[Проверки пакетов Linux 2.6.3 в GitHub Actions](https://github.com/texnic-customs/ASIS/actions/workflows/verify-linux-263.yml)
 
 <details>
 <summary><b>Что делать, если после перезапуска снова нужен вход?</b></summary>

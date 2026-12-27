@@ -161,7 +161,7 @@ ASIS читает текст из буфера обмена после нажа�
 <a id="android"></a>
 ## Android
 
-[Код Android 2.6.1](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.6.1) · [Скачать APK 2.6.2](https://github.com/texnic-customs/ASIS/releases/download/v2.6.2/ASIS-2.6.2.apk) · [Wear OS 2.6.0, сборка 166](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.6.0/watch) · [APK часов](https://github.com/texnic-customs/ASIS/releases/download/v2.6.0/ASIS-Watch-2.6.0.apk)
+[Код Android 2.6.1](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.6.1) · [Скачать APK 2.6.3](https://github.com/texnic-customs/ASIS/releases/download/v2.6.3/ASIS-2.6.3.apk) · [Wear OS 2.6.0, сборка 166](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.6.0/watch) · [APK часов](https://github.com/texnic-customs/ASIS/releases/download/v2.6.0/ASIS-Watch-2.6.0.apk)
 
 ### Виджеты на телефоне
 
@@ -196,7 +196,9 @@ ASIS читает текст из буфера обмена после нажа�
 
 ### Что получает адресат ссылки
 
-ASIS передаёт в системное меню Android текст. Ссылка на трек имеет вид `https://asis-music.pages.dev/t/<id>/<album>`. В ней указаны номер публичного трека и, если известен, номер альбома. При личной замене это номера исходной записи. Путь к файлу, сам файл и токен Яндекса в сообщение не входят.
+ASIS передаёт в системное меню Android текст. Ссылка на трек из Яндекс Музыки имеет вид `https://asis-music.pages.dev/t/<id>/<album>`. В ней указаны номер публичного трека и, если известен, номер альбома. При личной замене это номера исходной записи. Путь к файлу, сам файл и токен Яндекса в сообщение не входят.
+
+Для отдельной песни из ASIS Library ссылка имеет вид `https://asis-music.pages.dev/t/<id>`. В адрес входит только номер опубликованной записи. Сайт берёт название, исполнителей и обложку из подписанного каталога. Мессенджер может загрузить эти данные для предпросмотра. Ссылка не содержит аудиофайл, данные аккаунта или путь к личным файлам.
 
 Ссылки на альбомы, исполнителей и плейлисты начинаются с `https://asis-music.pages.dev/c/`. В адресе видны тип и идентификатор страницы. Ссылка на плейлист может содержать имя или номер владельца. Адрес виден получателю, мессенджеру и при открытии в браузере серверу Cloudflare Pages. То же относится к ссылкам, скопированным на компьютере. Ссылка не меняет доступ к закрытому плейлисту.
 
@@ -279,7 +281,7 @@ Vosk анализирует звук плеера локально, без ми�
 
 Чтобы реже повторять одну запись под разными ID, «Моя волна» проверяет локальную историю добавлений за семь суток. Для сопоставления копий используются ID и хеш пары «исполнитель и название». При обновлении с 1.1.5 для прошлых добавлений доступны только ID.
 
-[Код Windows 2.6.1](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.6.1) · [Скачать EXE 2.6.2](https://github.com/texnic-customs/ASIS/releases/download/v2.6.2/ASIS-2.6.2-Windows-x64.exe)
+[Код Windows 2.6.1](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.6.1) · [Скачать EXE 2.6.3](https://github.com/texnic-customs/ASIS/releases/download/v2.6.3/ASIS-2.6.3-Windows-x64.exe)
 
 ### Вход и хранение на компьютере
 
