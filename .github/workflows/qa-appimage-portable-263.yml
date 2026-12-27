@@ -1,0 +1,156 @@
+name: ASIS portable AppImage candidate (no publication)
+on:
+  push:
+    branches: ['qa/appimage-portable-263']
+    paths: ['.github/workflows/qa-appimage-portable-263.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            arch: x64
+            sha: c7aae9b938949c39a338203bfb707502bfd2d17e4cb05357a47c7bcf7e60edc2
+          - runner: ubuntu-24.04-arm
+            arch: arm64
+            sha: 62777167fc5e84565b1bbb60e28ac6657fa4053b4616661e1dd79e605d440d17
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    steps:
+      - name: Fetch only original release AppImage and verify
+        env:
+          ARCH: ${{ matrix.arch }}
+          EXPECTED: ${{ matrix.sha }}
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 2 -o original.AppImage "https://github.com/texnic-customs/ASIS/releases/download/v2.6.3/ASIS-2.6.3-Linux-$ARCH.AppImage"
+          printf '%s  %s\n' "$EXPECTED" original.AppImage | sha256sum --strict --check
+          chmod 755 original.AppImage
+      - name: Prepare candidate scripts
+        run: |
+          cat > package-appimage.sh <<'PACKAGE_SCRIPT'
+          #!/usr/bin/env bash
+          # Run inside Ubuntu 22.04 of target architecture. Test candidate only; never signs or publishes.
+          set -euo pipefail
+          input=$(realpath "$1"); output=$(realpath -m "$2")
+          case "$(uname -m)" in x86_64) triplet=x86_64-linux-gnu;; aarch64) triplet=aarch64-linux-gnu;; *) exit 2;; esac
+          scratch=$(mktemp -d); trap 'rm -rf "$scratch"' EXIT
+          cd "$scratch"
+          mkdir -p debs/partial deps
+          apt-get update
+          apt-get -o Dir::Cache::archives="$scratch/debs" --download-only -y --no-install-recommends install \
+            libgtk-3-0 libwebkit2gtk-4.1-0 libasound2 libdbus-1-3 libxkbcommon0 libxkbcommon-x11-0 libxdo3 libwayland-client0 libx11-6 libsecret-tools \
+            gstreamer1.0-plugins-base gstreamer1.0-plugins-good shared-mime-info hicolor-icon-theme fonts-dejavu-core
+          apt-get install -y --no-install-recommends python3 squashfs-tools libglib2.0-bin
+          chmod +x "$input"
+          "$input" --appimage-extract > original-tree.txt
+          app="$scratch/squashfs-root"; libs="$app/usr/lib/$triplet"
+          mkdir -p "$libs" "$app/usr/share/doc/asis-bundled"
+          for pkg in debs/*.deb; do
+            name=$(dpkg-deb -f "$pkg" Package)
+            dpkg-deb -f "$pkg" Package Version Source Architecture >> "$app/usr/share/doc/asis-bundled/packages.txt"
+            printf '\n' >> "$app/usr/share/doc/asis-bundled/packages.txt"
+            case "$name" in libc6|libc-bin|libc6-dev|libc-dev-bin) continue;; esac
+            dpkg-deb -x "$pkg" deps
+          done
+          cp -a "deps/usr/lib/$triplet/." "$libs/"
+          for f in "deps/lib/$triplet/"lib*.so*; do [ ! -e "$f" ] || cp -a "$f" "$libs/"; done
+          # Never ship the glibc loader or core glibc with this partial userspace.
+          for pattern in 'ld-linux*' 'libc.so*' 'libpthread.so*' 'libm.so*' 'libdl.so*' 'librt.so*' 'libresolv.so*' 'libnss_*.so*'; do
+            find "$libs" -maxdepth 1 -name "$pattern" -delete
+          done
+          for dir in glib-2.0 gstreamer-1.0 gst-plugins-base icons fonts themes mime libthai X11 alsa; do
+            if [ -d "deps/usr/share/$dir" ]; then cp -a "deps/usr/share/$dir" "$app/usr/share/"; fi
+          done
+          mkdir -p "$app/usr/libexec"; cp -a deps/usr/libexec/glib-pacrunner "$app/usr/libexec/"
+          glib-compile-schemas "$app/usr/share/glib-2.0/schemas"
+          python3 - "$app" "$triplet" <<'PY'
+          from pathlib import Path
+          import shutil, sys
+          root=Path(sys.argv[1]); arch=sys.argv[2]; docs=root/'usr/share/doc/asis-bundled'
+          for p in Path('deps/usr/share/doc').glob('*/copyright'):
+              if p.is_file():
+                  d=docs/p.parent.name; d.mkdir(exist_ok=True); shutil.copy2(p,d/'copyright')
+          # Ubuntu's WebKit builds use absolute helper paths, including the injected bundle.
+          # Test a same-length relative prefix; AppRun sets cwd to AppDir/usr. No sandbox disabling.
+          p=(root/'usr/lib'/arch/'libwebkit2gtk-4.1.so.0').resolve()
+          old=f'/usr/lib/{arch}/webkit2gtk-4.1'.encode(); new=f'.//./lib/{arch}/webkit2gtk-4.1'.encode()
+          b=p.read_bytes(); assert len(old)==len(new) and b.count(old)>=2, 'WebKit layout changed; inspect upstream'
+          p.write_bytes(b.replace(old,new)); (docs/'webkit-relocation.txt').write_text(f'{old.decode()} -> {new.decode()}\n')
+          PY
+          cat > "$app/AppRun" <<'APP'
+          #!/bin/sh
+          set -eu
+          APPDIR=${APPDIR:-$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)}
+          export APPDIR
+          lib="$APPDIR/usr/lib/@TRIPLET@"
+          bin="$APPDIR/usr/bin/asis-music"
+          # Use a complete matching system stack where available; bundled stack otherwise.
+          # Avoid shadowing a newer working system WebKit/graphics stack.
+          if ldd "$bin" 2>&1 | grep -Eq 'not found|version .* not found'; then
+            export LD_LIBRARY_PATH="$lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+            export XDG_DATA_DIRS="$APPDIR/usr/share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+            export GSETTINGS_SCHEMA_DIR="$APPDIR/usr/share/glib-2.0/schemas"
+            export GIO_EXTRA_MODULES="$lib/gio/modules"
+            export GST_PLUGIN_SYSTEM_PATH_1_0="$lib/gstreamer-1.0"
+            export GST_PLUGIN_SCANNER_1_0="$lib/gstreamer1.0/gstreamer-1.0/gst-plugin-scanner"
+            cd "$APPDIR/usr"
+          fi
+          exec "$bin" "$@"
+          APP
+          sed -i "s/@TRIPLET@/$triplet/g" "$app/AppRun"; chmod 755 "$app/AppRun"
+          # Exactly the same native binary and type-2 runtime; only the appended filesystem changes.
+          offset=$("$input" --appimage-offset); [[ "$offset" =~ ^[0-9]+$ ]]
+          mksquashfs "$app" "$scratch/payload.sqfs" -noappend -all-root -comp gzip -processors 2 -no-progress
+          mkdir -p "$(dirname "$output")"; head -c "$offset" "$input" > "$output"; cat "$scratch/payload.sqfs" >> "$output"; chmod 755 "$output"
+          sha256sum "$output"
+          PACKAGE_SCRIPT
+          cat > smoke.sh <<'SMOKE_SCRIPT'
+          #!/usr/bin/env bash
+          set -euo pipefail
+          export HOME=/tmp/asis-home XDG_RUNTIME_DIR=/tmp/asis-runtime XDG_CONFIG_HOME=/tmp/asis-config XDG_DATA_HOME=/tmp/asis-data XDG_CACHE_HOME=/tmp/asis-cache XDG_STATE_HOME=/tmp/asis-state ICED_BACKEND=tiny-skia
+          mkdir -p "$HOME" "$XDG_RUNTIME_DIR"; chmod 700 "$XDG_RUNTIME_DIR"
+          # Test without system WebKit; docker run --network none is enforced outside.
+          ! ldconfig -p | grep -q 'libjavascriptcoregtk-4.1.so.0'
+          # Original failure must be reproducible; if it works the fixture is not clean.
+          if /work/original.AppImage --appimage-extract-and-run --version > /tmp/original.log 2>&1; then cat /tmp/original.log; echo 'Original unexpectedly worked'; exit 1; fi
+          cat /tmp/original.log
+          /work/candidate.AppImage --appimage-extract-and-run --version | grep -F 'ASIS 2.6.3 Linux'
+          # Normal launch with an empty user profile, no account, no network.
+          cat > /tmp/window.sh <<'WINDOW'
+          #!/usr/bin/env bash
+          set -euo pipefail
+          pulseaudio --daemonize=yes --exit-idle-time=-1 --log-target=file:/tmp/pulse.log -n -L module-native-protocol-unix -L 'module-null-sink sink_name=asis_test' || { cat /tmp/pulse.log; exit 1; }
+          /work/candidate.AppImage --appimage-extract-and-run > /tmp/asis.log 2>&1 &
+          pid=$!; trap 'kill "$pid" 2>/dev/null || true; cat /tmp/asis.log; pulseaudio --kill 2>/dev/null || true' EXIT
+          if ! timeout 45s xdotool search --sync --onlyvisible --name 'ASIS' > /tmp/windows; then echo 'No visible ASIS window'; exit 1; fi
+          while read -r wid; do xdotool getwindowname "$wid"; done < /tmp/windows
+          sleep 12; kill -0 "$pid"; echo 'ASIS opened a visible window and stayed alive for 12 seconds, offline.'
+          WINDOW
+          chmod 755 /tmp/window.sh
+          timeout 100s dbus-run-session -- xvfb-run -a bash /tmp/window.sh
+          SMOKE_SCRIPT
+          cat > Dockerfile.smoke <<'DOCKERFILE'
+          FROM ubuntu:22.04
+          RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+             xvfb xauth xdotool dbus-x11 fonts-dejavu-core pulseaudio pulseaudio-utils libasound2-plugins ca-certificates \
+             && rm -rf /var/lib/apt/lists/* && useradd --create-home --uid 1000 tester
+          USER tester
+          DOCKERFILE
+          chmod 755 package-appimage.sh smoke.sh
+          bash -n package-appimage.sh smoke.sh
+      - name: Build candidate privately on Ubuntu 22.04
+        run: |
+          docker run --rm -v "$PWD:/work" ubuntu:22.04 bash /work/package-appimage.sh /work/original.AppImage /work/candidate.AppImage
+          docker run --rm -v "$PWD:/work:ro" ubuntu:22.04 bash -c 'cd /tmp; /work/candidate.AppImage --appimage-extract >/dev/null; sha256sum squashfs-root/usr/bin/asis-music; /work/original.AppImage --appimage-extract >/dev/null; sha256sum squashfs-root/usr/bin/asis-music'
+      - name: Verify ordinary startup offline (separate clean image, no DEB)
+        run: |
+          docker build --tag asis-smoke - < Dockerfile.smoke
+          docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges -v "$PWD:/work:ro" asis-smoke bash /work/smoke.sh
+      - name: No packages published
+        if: always()
+        run: echo "Test only. No release, no signing, no upload."
