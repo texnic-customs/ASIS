@@ -161,7 +161,7 @@ ASIS читает текст из буфера обмена после нажа�
 <a id="android"></a>
 ## Android
 
-[Android 2.6.1, сборка 167](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.6.1) · [Скачать APK](https://github.com/texnic-customs/ASIS/releases/download/v2.6.1/ASIS-2.6.1.apk) · [Wear OS 2.6.0, сборка 166](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.6.0/watch) · [APK часов](https://github.com/texnic-customs/ASIS/releases/download/v2.6.0/ASIS-Watch-2.6.0.apk)
+[Код Android 2.6.1](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.6.1) · [Скачать APK 2.6.2](https://github.com/texnic-customs/ASIS/releases/download/v2.6.2/ASIS-2.6.2.apk) · [Wear OS 2.6.0, сборка 166](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.6.0/watch) · [APK часов](https://github.com/texnic-customs/ASIS/releases/download/v2.6.0/ASIS-Watch-2.6.0.apk)
 
 ### Виджеты на телефоне
 
@@ -279,7 +279,7 @@ Vosk анализирует звук плеера локально, без ми�
 
 Чтобы реже повторять одну запись под разными ID, «Моя волна» проверяет локальную историю добавлений за семь суток. Для сопоставления копий используются ID и хеш пары «исполнитель и название». При обновлении с 1.1.5 для прошлых добавлений доступны только ID.
 
-[Код Windows 2.6.1](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.6.1) · [Скачать EXE](https://github.com/texnic-customs/ASIS/releases/download/v2.6.1/ASIS-2.6.1-Windows-x64.exe)
+[Код Windows 2.6.1](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.6.1) · [Скачать EXE 2.6.2](https://github.com/texnic-customs/ASIS/releases/download/v2.6.2/ASIS-2.6.2-Windows-x64.exe)
 
 ### Вход и хранение на компьютере
 
@@ -384,11 +384,11 @@ ASIS использует каталоги XDG текущего пользова
 <a id="licenses"></a>
 ## Исходники и лицензии
 
-[Android](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.6.1) · [Wear OS 2.6.0](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.6.0/watch) · [Windows](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.6.1) · [Linux](https://github.com/texnic-customs/ASIS-Snapshots/tree/linux-v2.6.1)
+[Android 2.6.1](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.6.1) · [Wear OS 2.6.0](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.6.0/watch) · [Windows 2.6.1](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.6.1) · [Linux 2.6.1](https://github.com/texnic-customs/ASIS-Snapshots/tree/linux-v2.6.1)
 
 - В основе приложений [Tune для Android](https://github.com/tune-music/tune-android/tree/8fd189237fc5ca2054a7b52f5c9867e7dbd4e16a) и [Tune Native](https://github.com/tune-music/tune-native).
 - Код ASIS распространяется по GNU GPL v3. [Android](https://github.com/texnic-customs/ASIS-Snapshots/blob/v2.6.1/LICENSE) · [Galaxy Watch](https://github.com/texnic-customs/ASIS-Snapshots/blob/v2.6.0/LICENSE) · [Windows](https://github.com/texnic-customs/ASIS-Snapshots/blob/windows-v2.6.1/LICENSE) · [Linux](https://github.com/texnic-customs/ASIS-Snapshots/blob/linux-v2.6.1/LICENSE)
-- Лицензии шрифтов Onest и Unbounded. [Android](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.6.1/app/src/main/assets/fonts) · [Galaxy Watch](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.6.0/app/src/main/assets/fonts) · [Windows](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.6.1/assets/fonts) · [Linux](https://github.com/texnic-customs/ASIS-Snapshots/tree/linux-v2.6.1/assets/fonts)
+- Лицензии шрифтов Onest и Unbounded. [Android 2.6.1](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.6.1/app/src/main/assets/fonts) · [Galaxy Watch](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.6.0/app/src/main/assets/fonts) · [Windows 2.6.1](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.6.1/assets/fonts) · [Linux 2.6.1](https://github.com/texnic-customs/ASIS-Snapshots/tree/linux-v2.6.1/assets/fonts)
 - [Vosk Android](https://github.com/alphacep/vosk-api) и [малые модели русского и английского языков](https://alphacephei.com/vosk/models) распространяются по лицензии [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0).
 - Каталоги записей предоставляют [F_ckCensor](https://github.com/S4YN3X/F_ckCensor), [FkCensorData](https://github.com/fcensor-data/FkCensorData), [Tune Catalog](https://github.com/tune-music/tune-catalog-data).
 
