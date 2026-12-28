@@ -1,0 +1,1 @@
+Font files display.ttf, text.ttf and strong.ttf are the exact ASIS project fonts from https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.6.1/app/src/main/res/font. Resonant Display is derived from Unbounded, Resonant Text/Strong from Onest. The corresponding SIL Open Font Licenses are included beside them. No additional modifications.
