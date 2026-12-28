@@ -12,23 +12,21 @@ ASIS подбирает версии без цензуры из трёх кат�
 
 | Где слушать | Файл | Установка |
 | --- | --- | --- |
-| Телефон, планшет или магнитола с Android 8+ · 2.6.5 | [**APK для Android**](https://github.com/texnic-customs/ASIS/releases/download/v2.6.5/ASIS-2.6.5.apk) | [Установить и войти](#install) |
-| Windows x64 · 2.6.5 | [**EXE для компьютера**](https://github.com/texnic-customs/ASIS/releases/download/v2.6.5/ASIS-2.6.5-Windows-x64.exe) | [Запустить из папки](#windows) |
-| Galaxy Watch с Wear OS · 2.6.5 | [**APK для часов**](https://github.com/texnic-customs/ASIS/releases/download/v2.6.5/ASIS-Watch-2.6.5.apk) | [Передать через WearPlay](#watch) |
-| Linux x64 · 2.6.5 | [AppImage](https://github.com/texnic-customs/ASIS/releases/download/v2.6.5/ASIS-2.6.5-Linux-x64.AppImage) · [DEB](https://github.com/texnic-customs/ASIS/releases/download/v2.6.5/ASIS-2.6.5-Linux-x64.deb) · [RPM](https://github.com/texnic-customs/ASIS/releases/download/v2.6.5/ASIS-2.6.5-Linux-x64.rpm) · [tar.gz](https://github.com/texnic-customs/ASIS/releases/download/v2.6.5/ASIS-2.6.5-Linux-x64.tar.gz) | [Установка и зависимости](#linux) |
-| Linux ARM64 · 2.6.5 | [AppImage](https://github.com/texnic-customs/ASIS/releases/download/v2.6.5/ASIS-2.6.5-Linux-arm64.AppImage) · [DEB](https://github.com/texnic-customs/ASIS/releases/download/v2.6.5/ASIS-2.6.5-Linux-arm64.deb) · [RPM](https://github.com/texnic-customs/ASIS/releases/download/v2.6.5/ASIS-2.6.5-Linux-arm64.rpm) · [tar.gz](https://github.com/texnic-customs/ASIS/releases/download/v2.6.5/ASIS-2.6.5-Linux-arm64.tar.gz) | [Установка и зависимости](#linux) |
+| Телефон, планшет или магнитола с Android 8+ · 2.6.6 | [**APK для Android**](https://github.com/texnic-customs/ASIS/releases/download/v2.6.6/ASIS-2.6.6.apk) | [Установить и войти](#install) |
+| Windows x64 · 2.6.6 | [**EXE для компьютера**](https://github.com/texnic-customs/ASIS/releases/download/v2.6.6/ASIS-2.6.6-Windows-x64.exe) | [Запустить из папки](#windows) |
+| Galaxy Watch с Wear OS · 2.6.6 | [**APK для часов**](https://github.com/texnic-customs/ASIS/releases/download/v2.6.6/ASIS-Watch-2.6.6.apk) | [Передать через WearPlay](#watch) |
+| Linux x64 · 2.6.6 | [AppImage](https://github.com/texnic-customs/ASIS/releases/download/v2.6.6/ASIS-2.6.6-Linux-x64.AppImage) · [DEB](https://github.com/texnic-customs/ASIS/releases/download/v2.6.6/ASIS-2.6.6-Linux-x64.deb) · [RPM](https://github.com/texnic-customs/ASIS/releases/download/v2.6.6/ASIS-2.6.6-Linux-x64.rpm) · [tar.gz](https://github.com/texnic-customs/ASIS/releases/download/v2.6.6/ASIS-2.6.6-Linux-x64.tar.gz) | [Установка и зависимости](#linux) |
+| Linux ARM64 · 2.6.6 | [AppImage](https://github.com/texnic-customs/ASIS/releases/download/v2.6.6/ASIS-2.6.6-Linux-arm64.AppImage) · [DEB](https://github.com/texnic-customs/ASIS/releases/download/v2.6.6/ASIS-2.6.6-Linux-arm64.deb) · [RPM](https://github.com/texnic-customs/ASIS/releases/download/v2.6.6/ASIS-2.6.6-Linux-arm64.rpm) · [tar.gz](https://github.com/texnic-customs/ASIS/releases/download/v2.6.6/ASIS-2.6.6-Linux-arm64.tar.gz) | [Установка и зависимости](#linux) |
 
-[История изменений](CHANGELOG.md) · [Все выпуски](https://github.com/texnic-customs/ASIS/releases) · [Контрольные суммы SHA-256](https://github.com/texnic-customs/ASIS/releases/download/v2.6.5/ASIS-2.6.5-SHA256.txt) · [Подпись списка](https://github.com/texnic-customs/ASIS/releases/download/v2.6.5/ASIS-2.6.5-SHA256.txt.sig) · [Как используются данные](PRIVACY.md)
+[История изменений](CHANGELOG.md) · [Все выпуски](https://github.com/texnic-customs/ASIS/releases) · [Контрольные суммы SHA-256](https://github.com/texnic-customs/ASIS/releases/download/v2.6.6/ASIS-2.6.6-SHA256.txt) · [Подпись списка](https://github.com/texnic-customs/ASIS/releases/download/v2.6.6/ASIS-2.6.6-SHA256.txt.sig) · [Как используются данные](PRIVACY.md)
 
 **Быстрый старт** [Установить плеер](#setup) · [Настроить волну](#wave) · [Подключить телефон к ПК](#remote) · [Добавить свою музыку](#personal) · [Найти помощь](#help)
 
-### Новое в 2.6.5
+### Новое в 2.6.6
 
-- На Android переименованная песня сразу находится по новому названию. Изменения исполнителя и названия видны в очереди и плеере. Сброс возвращает исходные данные.
-- Для личных файлов без альтернативной версии убрали лишнее меню выбора записи. Если поиск ничего не нашёл, об этом теперь видно в результатах.
-- На небольших экранах Android кнопка входа остаётся видимой при увеличении шрифта. Длинное описание можно прокрутить отдельно.
-- На телефоне и часах Wear OS полностью прослушанная песня после перезапуска включается с первого нажатия. При обычной паузе сохраняется прежняя позиция.
-- В Windows и Linux после обмена с телефоном название и исполнитель обновляются и в плеере. Песня продолжает играть с того же места.
+- На Android, Wear OS, Windows и Linux исправили сохранение при обрыве связи. Неполный ответ сервера больше не считается готовой песней. Если запись завершилась до сбоя, ASIS восстановит её в списке после запуска.
+- На Android счётчик скачанных треков на главной обновляется сразу. В плеере при крупном шрифте лучше видны время и кнопки. В альбоме кнопка прокрутки больше не мешает сбросить фильтр.
+- Статистика на Android запоминает период при повороте экрана. Фото исполнителей загружаются по мере прокрутки, а запросы к недоступным фотографиям повторяются реже.
 
 [Как пользоваться новыми функциями](docs/README.md) · [Что ещё изменилось](CHANGELOG.md)
 
@@ -56,14 +54,14 @@ ASIS подбирает версии без цензуры из трёх кат�
 
 Сохраните **EXE** в папку, куда вы можете записывать файлы, и запустите его. Устанавливать ASIS не нужно. Для входа через Яндекс понадобится Microsoft Edge WebView2.
 
-У EXE нет цифровой подписи издателя. Перед запуском сверьте [контрольную сумму SHA-256](https://github.com/texnic-customs/ASIS/releases/download/v2.6.5/ASIS-2.6.5-SHA256.txt). Откройте PowerShell в папке с файлом и выполните `Get-FileHash .\ASIS-2.6.5-Windows-x64.exe`. Значение в столбце Hash должно совпасть со строкой для EXE.
+У EXE нет цифровой подписи издателя. Перед запуском сверьте [контрольную сумму SHA-256](https://github.com/texnic-customs/ASIS/releases/download/v2.6.6/ASIS-2.6.6-SHA256.txt). Откройте PowerShell в папке с файлом и выполните `Get-FileHash .\ASIS-2.6.6-Windows-x64.exe`. Значение в столбце Hash должно совпасть со строкой для EXE.
 
 <details>
 <summary><b>Как закрепить плеер на панели задач и получать обновления?</b></summary>
 
 В настройках найдите «Обновления» и нажмите «Создать ASIS.exe для закрепления». Закрепите этот файл на панели задач. Если включена автоматическая проверка, при запуске появится предложение обновиться. Скачивание начнётся после нажатия «Обновить».
 
-Если в старой версии настройки прокручиваются обратно вверх, закройте ASIS и запустите [новый EXE](https://github.com/texnic-customs/ASIS/releases/download/v2.6.5/ASIS-2.6.5-Windows-x64.exe) из папки загрузок.
+Если в старой версии настройки прокручиваются обратно вверх, закройте ASIS и запустите [новый EXE](https://github.com/texnic-customs/ASIS/releases/download/v2.6.6/ASIS-2.6.6-Windows-x64.exe) из папки загрузок.
 
 </details>
 
@@ -74,9 +72,9 @@ ASIS подбирает версии без цензуры из трёх кат�
 
 | Формат | Как установить или запустить |
 | --- | --- |
-| DEB для Ubuntu и Debian | `sudo apt install ./ASIS-2.6.5-Linux-x64.deb` |
-| RPM для Fedora | `sudo dnf install ./ASIS-2.6.5-Linux-x64.rpm` |
-| AppImage | `chmod +x ASIS-2.6.5-Linux-x64.AppImage`, затем `./ASIS-2.6.5-Linux-x64.AppImage`. Без FUSE добавьте при запуске `--appimage-extract-and-run`. |
+| DEB для Ubuntu и Debian | `sudo apt install ./ASIS-2.6.6-Linux-x64.deb` |
+| RPM для Fedora | `sudo dnf install ./ASIS-2.6.6-Linux-x64.rpm` |
+| AppImage | `chmod +x ASIS-2.6.6-Linux-x64.AppImage`, затем `./ASIS-2.6.6-Linux-x64.AppImage`. Без FUSE добавьте при запуске `--appimage-extract-and-run`. |
 | tar.gz | Распакуйте архив и запустите `./asis-music` из распакованной папки. |
 
 В командах для ARM64 замените `x64` на `arm64`.
@@ -96,7 +94,7 @@ sudo apt install libasound2t64 libgtk-3-0t64 libdbus-1-3 libwebkit2gtk-4.1-0 lib
 
 Чтобы музыка продолжала играть, сверните окно. Если закрыть его, плеер завершит работу.
 
-[Проверки пакетов Linux 2.6.5 в GitHub Actions](https://github.com/texnic-customs/ASIS/actions/workflows/verify-linux-265.yml)
+[Проверки пакетов Linux 2.6.6 в GitHub Actions](https://github.com/texnic-customs/ASIS/actions/workflows/verify-linux-266.yml)
 
 <details>
 <summary><b>Что делать, если после перезапуска снова нужен вход?</b></summary>
@@ -110,7 +108,7 @@ ASIS сохраняет вход в системной связке ключей
 
 <img align="right" src="docs/2.0.0/watch.png" width="170" alt="Круглый плеер Galaxy Watch с лентой">
 
-1. Скачайте [APK для часов](https://github.com/texnic-customs/ASIS/releases/download/v2.6.5/ASIS-Watch-2.6.5.apk) или откройте на телефоне «Настройки → Устройства → Часы Galaxy Watch → Установить APK на часы».
+1. Скачайте [APK для часов](https://github.com/texnic-customs/ASIS/releases/download/v2.6.6/ASIS-Watch-2.6.6.apk) или откройте на телефоне «Настройки → Устройства → Часы Galaxy Watch → Установить APK на часы».
 2. Передайте APK через **WearPlay**. Включите Bluetooth и оставьте раздел часов открытым на телефоне.
 3. На часах нажмите «Связать», сверьте код и подтвердите вход.
 
