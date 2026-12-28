@@ -71,6 +71,8 @@ Vosk анализирует звук плеера локально, без ми�
 
 ## Действия и настройки
 
+В Windows и Linux скачанные записи разделены по аккаунтам. Для загрузок прежних версий ASIS один раз запоминает на устройстве, какому сохранённому профилю они принадлежат. Файлы остаются на месте. Если профиль определить не удалось, плеер не показывает их другому пользователю.
+
 В Windows и Linux ASIS хранит очередь скачивания на устройстве отдельно для каждого аккаунта. В ней записаны только номера треков. Назначенные горячие клавиши также остаются на компьютере.
 
 Для входа, рекомендаций и оценок ASIS обращается к Яндексу. GitHub сообщает число скачиваний файлов в ответе на обычную проверку обновлений. ASIS не регистрирует отдельные установки.
@@ -161,7 +163,7 @@ ASIS читает текст из буфера обмена после нажа�
 <a id="android"></a>
 ## Android
 
-[Код Android 2.6.1](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.6.1) · [Скачать APK 2.6.3](https://github.com/texnic-customs/ASIS/releases/download/v2.6.3/ASIS-2.6.3.apk) · [Wear OS 2.6.0, сборка 166](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.6.0/watch) · [APK часов](https://github.com/texnic-customs/ASIS/releases/download/v2.6.0/ASIS-Watch-2.6.0.apk)
+[Код Android 2.6.1](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.6.1) · [Скачать APK 2.6.4](https://github.com/texnic-customs/ASIS/releases/download/v2.6.4/ASIS-2.6.4.apk) · [Код Wear OS 2.6.0](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.6.0/watch) · [APK часов 2.6.4](https://github.com/texnic-customs/ASIS/releases/download/v2.6.4/ASIS-Watch-2.6.4.apk)
 
 ### Виджеты на телефоне
 
@@ -281,7 +283,7 @@ Vosk анализирует звук плеера локально, без ми�
 
 Чтобы реже повторять одну запись под разными ID, «Моя волна» проверяет локальную историю добавлений за семь суток. Для сопоставления копий используются ID и хеш пары «исполнитель и название». При обновлении с 1.1.5 для прошлых добавлений доступны только ID.
 
-[Код Windows 2.6.1](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.6.1) · [Скачать EXE 2.6.3](https://github.com/texnic-customs/ASIS/releases/download/v2.6.3/ASIS-2.6.3-Windows-x64.exe)
+[Код Windows 2.6.1](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.6.1) · [Скачать EXE 2.6.4](https://github.com/texnic-customs/ASIS/releases/download/v2.6.4/ASIS-2.6.4-Windows-x64.exe)
 
 ### Вход и хранение на компьютере
 
