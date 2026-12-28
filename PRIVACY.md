@@ -163,7 +163,7 @@ ASIS читает текст из буфера обмена после нажа�
 <a id="android"></a>
 ## Android
 
-[Код Android 2.6.1](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.6.1) · [Скачать APK 2.6.4](https://github.com/texnic-customs/ASIS/releases/download/v2.6.4/ASIS-2.6.4.apk) · [Код Wear OS 2.6.0](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.6.0/watch) · [APK часов 2.6.4](https://github.com/texnic-customs/ASIS/releases/download/v2.6.4/ASIS-Watch-2.6.4.apk)
+[Код Android 2.6.1](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.6.1) · [Скачать APK 2.6.5](https://github.com/texnic-customs/ASIS/releases/download/v2.6.5/ASIS-2.6.5.apk) · [Код Wear OS 2.6.0](https://github.com/texnic-customs/ASIS-Snapshots/tree/v2.6.0/watch) · [APK часов 2.6.5](https://github.com/texnic-customs/ASIS/releases/download/v2.6.5/ASIS-Watch-2.6.5.apk)
 
 ### Виджеты на телефоне
 
@@ -283,7 +283,7 @@ Vosk анализирует звук плеера локально, без ми�
 
 Чтобы реже повторять одну запись под разными ID, «Моя волна» проверяет локальную историю добавлений за семь суток. Для сопоставления копий используются ID и хеш пары «исполнитель и название». При обновлении с 1.1.5 для прошлых добавлений доступны только ID.
 
-[Код Windows 2.6.1](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.6.1) · [Скачать EXE 2.6.4](https://github.com/texnic-customs/ASIS/releases/download/v2.6.4/ASIS-2.6.4-Windows-x64.exe)
+[Код Windows 2.6.1](https://github.com/texnic-customs/ASIS-Snapshots/tree/windows-v2.6.1) · [Скачать EXE 2.6.5](https://github.com/texnic-customs/ASIS/releases/download/v2.6.5/ASIS-2.6.5-Windows-x64.exe)
 
 ### Вход и хранение на компьютере
 
